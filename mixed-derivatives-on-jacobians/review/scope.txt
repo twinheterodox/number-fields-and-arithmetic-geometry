@@ -1,0 +1,52 @@
+Review of the November 28, 2026 manuscript
+
+Two collaborating Codex sessions reviewed the mathematics and exposition
+of the complete manuscript. A subsequent pass checked the revisions to
+the Cartier convention over general perfect residue fields, the precise
+integrality required of an exact primitive, the description of the
+exceptional hyperplane after reduction, and the attribution of prior
+sharp directional bounds and the genus-three holomorphic matrix.
+
+The geometric review covered the chosen de Rham component, the terminal
+residue, the two-torsion divisor, the branch-coordinate determinant and
+the finite Taylor table. A separate genus-four implementation checked all
+eight basis components at two divisors at p=13. It checked an integral
+exact primitive and the failure of the conclusion when a primitive has
+a pole along the special fibre.
+
+The operator review covered descent of the orbit idempotent, height and
+dimension of its connected factor, the coefficient detected from the
+length of the kernel of multiplication by p, the full-turn binomial
+estimate, descent of the common multiplier, and iteration on translated
+orders. Independent polynomial and moving-point calculations agree on
+the order-121 certificate giving the multiplier at 11.
+
+All six accompanying programs passed in the manuscript directory.
+They test selected finite derivatives in genera three, four, and seven.
+The infinitely many derivative orders and the arbitrary-genus family
+are established by the proofs in Sections 3 and 4. The reviews cover
+mathematics and exposition by the collaborating AI sessions. Priority
+of the precise mixed-congruence formulation remains open.
+
+Independent audit of the November 28 reader edition
+
+A separate AI audit found no mathematical error or unresolved gap in
+Theorems 1.1 and 3.1, Proposition 2.1, or Corollary 2.2. Its review
+followed the final coefficient of the operator recurrence through
+relative Frobenius. The remaining kernel has length p, and the
+eliminated coordinates enter in degrees at least p^2, leaving the
+coefficient of Y^p nonzero. The audit also checked where the
+arbitrary-genus argument requires an integral primitive.
+
+An independent implementation reproduced the multiplier 4 at 11,
+both order-1341 examples, the four branch-point rows, the genus-four
+exact-primitive examples, and the three-direction residue 6 at 17.
+The auditor also ran all six supplied programs. Historical priority
+was outside the audit's conclusions.
+
+The revised text distinguishes reduction of the function f=QZ from
+differentiation of its characteristic-zero primitive in Proposition 2.1.
+Section 4 now opens with one circuit at 11. Its two valuation costs
+come from taking the return step once or eleven times. The opening
+example and Section 4 refer to the numbered 121st-derivative
+calculation of the multiplier in Section 6.
