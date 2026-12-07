@@ -2,6 +2,8 @@
 
 Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
 
+[Tenth-discriminant papers and source files](tenth-discriminant/)
+
 ## Arithmetic geometry
 
 - [Mixed derivative congruences on cyclotomic Jacobians](mixed-derivatives-on-jacobians/output/pdf/mixed-derivatives-on-jacobians.pdf) · [Source and checks](mixed-derivatives-on-jacobians/)
