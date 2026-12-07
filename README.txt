@@ -9,24 +9,24 @@ v3 expanded: versions/v3.1/README.md
     26 arithmetic checks, 22 finite sanity cases, and an exhaustive scan
     of all 124,999 remaining candidates pass.
     Independent mathematical cross-check pending.
-    https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.3.1
+    https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.3.1
 
 v3: versions/v3/README.md
     Direct split-prime proof: versions/v3/output/pdf/proof.pdf
     26 exact arithmetic checks and 22 finite sanity cases pass.
     Independent mathematical cross-check pending.
-    https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.3.0
+    https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.3.0
 
 v2: versions/v2/README.md
     Complete cumulative paper: versions/v2/output/pdf/proof.pdf
     Mathematical cross-check with a different frontier model passed.
     23 exact arithmetic checks pass. See REVIEW.md for the current record.
-    https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.2.0
+    https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.2.0
 
 v1: versions/v1/README.md
     Original cutoff q < 10^10. Exact snapshot of commit b305496.
     Cross-check with a different frontier model reported by the owner.
-    https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.1.0
+    https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.1.0
 
 See CHANGELOG.md for mathematical changes and REVIEW.md for review scope.
 The v2 cross-check passed after publication, as confirmed on 20 October

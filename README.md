@@ -1,4 +1,12 @@
-# Tenth-discriminant bounds
+# Number fields and arithmetic geometry
+
+Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
+
+## Arithmetic geometry
+
+- [Mixed derivative congruences on cyclotomic Jacobians](mixed-derivatives-on-jacobians/output/pdf/mixed-derivatives-on-jacobians.pdf) · [Source and checks](mixed-derivatives-on-jacobians/)
+
+## Tenth-discriminant bounds
 
 AI-assisted contributions to [Terence Tao's tenth-discriminant challenge](https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/)
 and related estimates for general quadratic fields. The original challenge
@@ -18,10 +26,10 @@ release series, alongside the classification papers.
 
 | Paper and purpose | Result | Read and reproduce | Review status |
 |---|---|---|---|
-| **General quadratic fields** — inert-prime interval bounds and consequences; 11 pages | Explicit interval bound, all quadratic fields | [PDF](notes/quadratic-intervals/output/pdf/quadratic-intervals.pdf) · [Source](notes/quadratic-intervals/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/quadratic-intervals-v0.1.0) | Model cross-check passed; subsequent clarifications recorded ([scope](notes/quadratic-intervals/REVIEW.md)) |
-| **V7: optimized proof** — strongest bound in the numbered series; 23 pages | **`q < 570`** | [PDF](versions/v7/output/pdf/proof.pdf) · [Source](versions/v7/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.7.0) | Model cross-check passed ([record](versions/v7/REVIEW.md)) |
-| **Elementary companion** — simpler proof; 8 pages | **`q < 32,768`** | [PDF](companions/elementary/output/pdf/elementary-companion.pdf) · [Source](companions/elementary/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/elementary-v0.1.0) · [Lean adaptation](https://github.com/DrMurphyIsIn/tenth-discriminant/tree/f0995bf604056a98f0af0d182ed152c6bd996419/determinant) | Model cross-check passed ([record](companions/elementary/REVIEW.md)) |
-| **Historical companion** — Weber reconstruction with proposed date 1891; 14 pages | **`q < 196`** | [PDF](companions/historical/output/pdf/historical-1891.pdf) · [Source](companions/historical/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/historical-v0.1.0) | No independent audit recorded ([scope](companions/historical/REVIEW.md)) |
+| **General quadratic fields** — inert-prime interval bounds and consequences; 11 pages | Explicit interval bound, all quadratic fields | [PDF](notes/quadratic-intervals/output/pdf/quadratic-intervals.pdf) · [Source](notes/quadratic-intervals/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/quadratic-intervals-v0.1.0) | Model cross-check passed; subsequent clarifications recorded ([scope](notes/quadratic-intervals/REVIEW.md)) |
+| **V7: optimized proof** — strongest bound in the numbered series; 23 pages | **`q < 570`** | [PDF](versions/v7/output/pdf/proof.pdf) · [Source](versions/v7/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.7.0) | Model cross-check passed ([record](versions/v7/REVIEW.md)) |
+| **Elementary companion** — simpler proof; 8 pages | **`q < 32,768`** | [PDF](companions/elementary/output/pdf/elementary-companion.pdf) · [Source](companions/elementary/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/elementary-v0.1.0) · [Lean adaptation](https://github.com/DrMurphyIsIn/tenth-discriminant/tree/f0995bf604056a98f0af0d182ed152c6bd996419/determinant) | Model cross-check passed ([record](companions/elementary/REVIEW.md)) |
+| **Historical companion** — Weber reconstruction with proposed date 1891; 14 pages | **`q < 196`** | [PDF](companions/historical/output/pdf/historical-1891.pdf) · [Source](companions/historical/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/historical-v0.1.0) | No independent audit recorded ([scope](companions/historical/REVIEW.md)) |
 
 The optimized and elementary proofs avoid Heegner's methods. The historical
 variant permits Weber's modular approach, including ingredients later used
@@ -101,14 +109,14 @@ for comparison and citation.
 
 | Version | Analytic cutoff | Main development | Files |
 |---|---|---|---|
-| v6.1 · v0.6.1 | `q < 570` | Revised v6 exposition | [PDF](versions/v6.1/output/pdf/proof.pdf) · [Source](versions/v6.1/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.6.1) |
-| v6 · v0.6.0 | `q < 570` | Smoothed determinant, factorial refinements, positive kernel | [PDF](versions/v6/output/pdf/proof.pdf) · [Source](versions/v6/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.6.0) |
-| v5 · v0.5.0 | `q < 2,000` | Averaging and the primitive-norm Euler product | [PDF](versions/v5/output/pdf/proof.pdf) · [Source](versions/v5/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.5.0) |
-| v4 · v0.4.0 | `q < 4,000` | Derivative determinant with sharper rank and size estimates | [PDF](versions/v4/output/pdf/proof.pdf) · [Source](versions/v4/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.4.0) |
-| v3 expanded · v0.3.1 | `q < 10⁶` | Expanded exposition and complete finite verification | [PDF](versions/v3.1/output/pdf/proof.pdf) · [Source](versions/v3.1/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.3.1) |
-| v3 · v0.3.0 | `q < 10⁶` | Direct split-prime count and Banks's determinant | [PDF](versions/v3/output/pdf/proof.pdf) · [Source](versions/v3/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.3.0) |
-| v2 · v0.2.0 | `q < 5 × 10⁷` | Refined use of Banks's zero-free estimate | [PDF](versions/v2/output/pdf/proof.pdf) · [Source](versions/v2/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.2.0) |
-| v1 · v0.1.0 | `q < 10¹⁰` | Theta-integral argument using Banks's theorem | [PDF](versions/v1/output/pdf/proof.pdf) · [Source](versions/v1/README.md) · [Release](https://github.com/twinheterodox/tenth-discriminant/releases/tag/v0.1.0) |
+| v6.1 · v0.6.1 | `q < 570` | Revised v6 exposition | [PDF](versions/v6.1/output/pdf/proof.pdf) · [Source](versions/v6.1/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.6.1) |
+| v6 · v0.6.0 | `q < 570` | Smoothed determinant, factorial refinements, positive kernel | [PDF](versions/v6/output/pdf/proof.pdf) · [Source](versions/v6/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.6.0) |
+| v5 · v0.5.0 | `q < 2,000` | Averaging and the primitive-norm Euler product | [PDF](versions/v5/output/pdf/proof.pdf) · [Source](versions/v5/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.5.0) |
+| v4 · v0.4.0 | `q < 4,000` | Derivative determinant with sharper rank and size estimates | [PDF](versions/v4/output/pdf/proof.pdf) · [Source](versions/v4/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.4.0) |
+| v3 expanded · v0.3.1 | `q < 10⁶` | Expanded exposition and complete finite verification | [PDF](versions/v3.1/output/pdf/proof.pdf) · [Source](versions/v3.1/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.3.1) |
+| v3 · v0.3.0 | `q < 10⁶` | Direct split-prime count and Banks's determinant | [PDF](versions/v3/output/pdf/proof.pdf) · [Source](versions/v3/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.3.0) |
+| v2 · v0.2.0 | `q < 5 × 10⁷` | Refined use of Banks's zero-free estimate | [PDF](versions/v2/output/pdf/proof.pdf) · [Source](versions/v2/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.2.0) |
+| v1 · v0.1.0 | `q < 10¹⁰` | Theta-integral argument using Banks's theorem | [PDF](versions/v1/output/pdf/proof.pdf) · [Source](versions/v1/README.md) · [Release](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/releases/tag/v0.1.0) |
 
 The [mathematical changelog](CHANGELOG.md) records the changes and dependencies.
 The [elementary](companions/elementary/CHANGELOG.md) and
@@ -150,4 +158,4 @@ and [v7 consolidation record](versions/v7/CONSOLIDATION.md) document the develop
 <a id="original-readme--v1-as-published"></a>
 
 The [original v1 README](versions/v1/README.md) is preserved in its archive,
-along with the [original publication snapshot](https://github.com/twinheterodox/tenth-discriminant/tree/v0.1.0).
+along with the [original publication snapshot](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/v0.1.0).

@@ -1,7 +1,7 @@
 # Licensing
 
 All project-owned material in
-[twinheterodox/tenth-discriminant](https://github.com/twinheterodox/tenth-discriminant)
+[twinheterodox/tenth-discriminant](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry)
 is licensed under the [Apache License, Version 2.0](LICENSE).
 This includes the papers, PDFs, LaTeX sources, figures, tables, documentation,
 verification programs, build and configuration files, computational
