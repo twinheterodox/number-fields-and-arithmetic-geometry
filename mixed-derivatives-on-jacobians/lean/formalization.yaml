@@ -1,0 +1,211 @@
+version: v0.4
+project:
+  name: Mixed derivative congruences on cyclotomic Jacobians
+  description: Iteration and full-period congruences for commuting integral operators, the
+    mixed normalized residue and the exact valuation criterion under the geometric input identities
+    of the cyclotomic Jacobian paper.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  msc2020:
+  - 11G10
+  - 14L05
+  - 14H40
+sources:
+- title: Mixed derivative congruences on cyclotomic Jacobians
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01311v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Divisibility of invariant derivatives on formal groups of every height, on a question
+    of Katz
+  authors:
+  - F. Alderliefste
+  id: https://hexagonmath.org/pdf/2611.00938v2
+  type: paper
+  relationship: background
+  note: Directional estimates and method for the full-period recurrence.
+- title: Une nouvelle opération sur les formes différentielles
+  authors:
+  - P. Cartier
+  id: https://www.ihes.fr/wp-content/uploads/2024/09/CartierCRAS57.pdf
+  type: paper
+  relationship: background
+  note: Contraction identity giving the starting relations assumed here.
+- title: The formal group of the Jacobian of an algebraic curve
+  authors:
+  - M. N. Freije
+  id: https://doi.org/10.2140/pjm.1993.157.241
+  type: paper
+  relationship: background
+  note: Background on Jacobian formal groups and logarithms.
+- title: On the Jacobian variety of the algebraic curve y²=1−xˡ over a field of characteristic
+    p>0
+  authors:
+  - T. Honda
+  id: https://ocu-omu.repo.nii.ac.jp/records/2008073
+  type: paper
+  relationship: background
+  note: Background on these curves in prime degree.
+- title: On the formal structure of the Jacobian variety of the Fermat curve over a p-adic
+    integer ring
+  authors:
+  - T. Honda
+  id: https://rin.io/images/wp-content/uploads/2019/11/jacobian_of_fermat_honda.pdf
+  type: paper
+  relationship: background
+  note: Formal group character decompositions.
+- title: Formal groups and p-adic interpolation
+  authors:
+  - N. M. Katz
+  id: https://www.numdam.org/item/AST_1977__41-42__55_0/
+  type: paper
+  relationship: background
+  note: Trace-zero estimates for invariant derivatives.
+- title: Divisibilities, congruences, and Cartier duality
+  authors:
+  - N. M. Katz
+  id: https://web.math.princeton.edu/~nmk/old/divcongCartier.pdf
+  type: paper
+  relationship: background
+  note: Translation identity underlying the short and long input identities.
+- title: Generalized Bernoulli–Hurwitz numbers and the universal Bernoulli numbers
+  authors:
+  - Y. Ônishi
+  id: https://doi.org/10.1070/RM2011v066n05ABEH004763
+  type: paper
+  relationship: background
+  note: Background on one-coordinate congruences.
+- title: On the Jacobian varieties of hyperelliptic curves over fields of characteristic p>2
+  authors:
+  - N. Yui
+  id: https://doi.org/10.1016/0021-8693(78)90247-8
+  type: paper
+  relationship: background
+  note: Cartier coefficients in the genus-three case.
+- title: On the Jacobian variety of the Fermat curve
+  authors:
+  - N. Yui
+  id: https://doi.org/10.1016/0021-8693(80)90236-7
+  type: paper
+  relationship: background
+  note: Comparison with Fermat Jacobians.
+status:
+  scope: Sixteen targets. Includes nonvanishing of the binomial coefficients, divisibility
+    bounds, the iteration lemma, the full-turn operator congruence, mixed propagation, and
+    the residue and valuation conclusions assuming the specified geometric identities. Also
+    includes the genus-three row and the numerical lattice at eleven under its starting and
+    operator inputs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof, manuscript and verification
+      programs. Two collaborating sessions reviewed mathematics and exposition. A separate
+      AI audit reproduced the numerical examples. See https://hexagonmath.org/2611.01311v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Work in a commutative ring of integral operators with additive evaluations into
+    a coefficient ring. The last axis is l = h − 1. Short, Long, the restricted power on the
+    last axis and CartierData are hypotheses. They encode consequences of translation and of
+    Cartier contraction after applying the next derivative. The geometric realization on the
+    Jacobian, the formal group length argument, the primitive and the choice of regular mark
+    remain external. The numerical result at eleven takes the short and long multipliers and
+    the starting contraction as inputs. Taylor denominators and the coordinate computations
+    are outside the target statements. Only the separate Challenge has placeholders.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: MixedDerivatives
+  statements:
+  - source: Section 3, nonzero binomial coefficient
+    lean: MixedDerivatives.coeff_unit
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 1.1, units on the doubling orbit
+    lean: MixedDerivatives.doubling
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Lemma 4.1, integral divisibility bound
+    lean: MixedDerivatives.lower
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Lemma 4.1, all translation counts
+    lean: MixedDerivatives.iterate
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, short-link binomial estimate
+    lean: MixedDerivatives.short_power
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, restricted power divisibility
+    lean: MixedDerivatives.restricted
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, one full turn from short and long links
+    lean: MixedDerivatives.full_turn
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, simultaneous iteration on a finite index set
+    lean: MixedDerivatives.lattice
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, evaluation at a mark after normalization
+    lean: MixedDerivatives.normalized
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 3.1, initial residue given Cartier data
+    lean: MixedDerivatives.starting
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 3.1, normalized congruence given input identities
+    lean: MixedDerivatives.orbit
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 3.1, exact valuation criterion given input identities
+    lean: MixedDerivatives.exact_iff
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 1.1, doubling family given operator and contraction inputs
+    lean: MixedDerivatives.family
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Proposition 2.1, first row reduction for an additive evaluation
+    lean: MixedDerivatives.row
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Corollary 2.2, row for the first contraction given links and terminal residue
+    lean: MixedDerivatives.genus_three
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 1, two-parameter numerical law at eleven given links and starting residue
+    lean: MixedDerivatives.eleven
+    module: MixedDerivativesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

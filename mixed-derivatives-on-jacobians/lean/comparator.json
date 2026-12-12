@@ -1,0 +1,28 @@
+{
+  "challenge_module": "MixedDerivativesChallenge",
+  "solution_module": "MixedDerivativesSolution",
+  "theorem_names": [
+    "MixedDerivatives.coeff_unit",
+    "MixedDerivatives.doubling",
+    "MixedDerivatives.lower",
+    "MixedDerivatives.iterate",
+    "MixedDerivatives.short_power",
+    "MixedDerivatives.restricted",
+    "MixedDerivatives.full_turn",
+    "MixedDerivatives.lattice",
+    "MixedDerivatives.normalized",
+    "MixedDerivatives.starting",
+    "MixedDerivatives.orbit",
+    "MixedDerivatives.exact_iff",
+    "MixedDerivatives.family",
+    "MixedDerivatives.row",
+    "MixedDerivatives.genus_three",
+    "MixedDerivatives.eleven"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
