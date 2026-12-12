@@ -9,6 +9,12 @@ How much does the direction of differentiation affect a Taylor coefficient of an
 
 Theorem 1.1 gives examples in arbitrarily many independent directions. Theorem 3.1 identifies the coefficient of the differential's de Rham class that decides whether the predicted valuation is exact.
 
+## Lean formalization
+
+[Hexagon 2611.01311v1](https://hexagonmath.org/2611.01311v1) · [Proof guide and statements](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md)
+
+Lean proves the operator recurrence, the simultaneous valuation criterion and the two-direction formula at 11 under explicit input identities. The geometric derivation of the operator links and starting contractions, and the numerical determination of the long coefficient, remain external.
+
 ## Reproducing the results
 
 Run `make -B` from this directory to rebuild the ten-page PDF with GNU Make and pdfLaTeX. The source uses the AMS packages, Latin Modern, microtype, mathtools, booktabs, geometry, xcolor, hyperref, and bookmark.

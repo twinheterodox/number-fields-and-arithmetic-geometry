@@ -325,7 +325,16 @@ The genus-four curve \(y^2=x^9-1\) at \(p=13\) has orbit \((1,4,7)\), outside th
 \paragraph{Branch points and genus seven.}
 A third implementation inverts \eqref{eq:abel} using divided-power arithmetic and checks the whole row of Proposition~\ref{prop:row} in both embeddings at \(11\) and \(23\). Independently, ordinary Taylor flows recover the restricted-power coefficients in genera three and seven. A direct three-variable calculation in genus seven evaluates \(D_1^{16}D_2^{16}D_4^{16}F\) at \(p=17\). Its value \(6\) agrees with the three Cartier coefficients \(9,11,2\) through \(-9\cdot11\cdot2\equiv6\bmod17\). The proof of \eqref{eq:orbit} covers all translated orders in all dimensions.
 
+\section{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md}{Lean formalization} proves the iteration lemma,
+the full-period recurrence and the mixed valuation criterion.
+The applications, including both shifts at $p=11$, assume the
+operator links, the last restricted power and the starting
+contractions. Their geometric derivation and the computation
+of the long coefficient remain external.
+
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0.35ex}
 \bibitem{Ald} F. Alderliefste, \emph{Divisibility of invariant derivatives on formal groups of every height, on a question of Katz}, preprint (2026), \href{https://hexagonmath.org/pdf/2611.00938v2}{Hexagon 2611.00938v2}.
 \bibitem{Cartier} P. Cartier, \emph{Une nouvelle op\'eration sur les formes diff\'erentielles}, C. R. Acad. Sci. Paris \textbf{244} (1957), \href{https://www.ihes.fr/wp-content/uploads/2024/09/CartierCRAS57.pdf}{426--428}.
 \bibitem{Freije} M. N. Freije, \emph{The formal group of the Jacobian of an algebraic curve}, Pacific J. Math. \textbf{157} (1993), 241--255. \href{https://doi.org/10.2140/pjm.1993.157.241}{doi:10.2140/pjm.1993.157.241}.
