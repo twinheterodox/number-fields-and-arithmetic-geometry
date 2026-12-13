@@ -1,0 +1,33 @@
+Both exact Manin relations hold in each parity.
+Integer interval bounds, S=10^145, M=43, N=276
+s   L(Delta,s)                      I_s                           relative width
+ 1  0.037441281268515541738770316   438.28786072491517105304185   2.22e-66
+ 2  0.14637454209126598941300091    272.70582906789071615611032   3.58e-66
+ 3  0.31524156588099308428693794    186.94871096352863160348884   5.21e-66
+ 4  0.50161764751090221516874299    142.03428597285974799797412   6.86e-66
+ 5  0.66670918843400364382613022    120.18131419083983460224282   8.11e-66
+ 6  0.79212283864603056935594489    113.62742877828779839837930   8.58e-66
+ 7  0.87735412538866091645321844    120.18131419083983460224282   8.11e-66
+ 8  0.93070703029812609420293275    142.03428597285974799797412   6.86e-66
+ 9  0.96212645969442586326631684    186.94871096352863160348884   5.21e-66
+10  0.97980908825122051585762101    272.70582906789071615611032   3.58e-66
+11  0.98943291310033759955536783    438.28786072491517105304185   2.22e-66
+omega+ and omega- (each has a common interval for every index of its parity)
+0.11437902243884895436112153   width < 1.639e-93
+0.0092692761623701632362580347   width < 2.135e-94
+Rational ratios among normalized values, computed from (6.3) of Brown
+pi^10 L(1) / L(11) = 14175/4
+pi^8 L(2) / L(10) = 2835/2
+pi^8 L(3) / L(11) = 24185/8
+pi^6 L(4) / L(10) = 7875/16
+pi^6 L(5) / L(11) = 10365/16
+pi^4 L(6) / L(10) = 315/4
+pi^4 L(7) / L(11) = 691/8
+pi^2 L(8) / L(10) = 75/8
+pi^2 L(9) / L(11) = 691/72
+pi^0 L(10) / L(10) = 1
+pi^0 L(11) / L(11) = 1
+The compact substitution and the cubic differential pass after clearing denominators.
+Maximum relative full span across both computations < 1e-65.
+The coefficient 4 in (2) passes. Multiplying this by 256 fails at every s.
+No numerical test addresses the orbit theorem or algebraic independence.

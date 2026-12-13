@@ -1,0 +1,11 @@
+{
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "source": "paper/period-dimension.tex",
+  "pdf": "output/pdf/period-dimension.pdf",
+  "pages": 20,
+  "author": "twinheterodox",
+  "title": "The dimension of periods and semialgebraic volumes",
+  "passes": 3,
+  "shell_escape": false,
+  "status": "passed"
+}
