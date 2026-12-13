@@ -1,0 +1,13 @@
+Unit reductions: 896 inverse translations: 8162 divisor bounds: 1000 500
+Involution and twist identities: symbolic, both signs. Recovery in dimensions 3 to 8.
+Translation reindexings: 18102 including 8400 changed indices.
+Quadratic Fourier filter permutations: 846
+Single-row recovery with three oldform blocks: 64 patterns.
+Level-two inverse Gram column for Delta: [16/45, 256/45]
+Endpoint interpolation: 52 cases through degree 24.
+E14 / Delta^2, q^-2 to q: [1, 24, -196560, -47709536]
+Brown Delta-prime, q^-1 to q^2: [1, 0, 0, 47709536]
+Direct Kloosterman summation to 144 at weight 12, level 1:
+I(1,1), I(1,2) ~ 293.30580538795806 167632.23898627423
+Absolute residual after multiplying by pi: 2.05959e-21
+Estimated truncation bound (ordinary multiprecision, not intervals): 3.20468e-19

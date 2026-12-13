@@ -1,0 +1,11 @@
+{
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "source": "paper/ono-kloosterman-bessel-sums.tex",
+  "pdf": "output/pdf/ono-kloosterman-bessel-sums.pdf",
+  "pages": 16,
+  "author": "twinheterodox",
+  "title": "Ono's Kloosterman-Bessel sums are zero or transcendental",
+  "passes": 3,
+  "shell_escape": false,
+  "status": "passed"
+}

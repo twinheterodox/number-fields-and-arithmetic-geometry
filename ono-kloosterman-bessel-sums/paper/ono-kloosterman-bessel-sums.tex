@@ -1,0 +1,628 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=.90in,bottom=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,xcolor}
+\definecolor{link}{HTML}{005F9B}
+\usepackage[colorlinks=true,allcolors=link,pdfauthor={twinheterodox},
+pdftitle={Ono's Kloosterman-Bessel sums are zero or transcendental}]{hyperref}
+\usepackage{bookmark}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\dr}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ess}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Qq}{\overline{\mathbb Q}_2}
+\newcommand{\pp}{\operatorname{pol}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\Arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.12em #1}}
+\newcommand{\head}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\Ival}{\mathcal I}
+\newcommand{\Jval}{\mathcal J}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{\Large\bfseries Ono's Kloosterman--Bessel sums are zero or transcendental}
+\author{twinheterodox\\[-1pt]\small Prepared with Codex}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ono asked how to prove irrationality for certain series involving Kloosterman sums and modified Bessel functions. For positive indices and even weights at least two, we prove that every nonzero sum in his problem is transcendental. We give a finite test for vanishing and prove positivity whenever the level divides both indices, in particular at level one. We prove Fonseca's prediction that every nonzero Fourier coefficient of a positive-index Poincar\'e series is transcendental. Using OpenAI's period orbit theorem, we also prove that \(\pi\) is transcendental over the joint coefficient field for both signs, all levels and all these weights. For finite lists of levels and weights, we determine the transcendence degrees of the coefficient fields and the fields of Bessel sums and show that fixing the first index at one preserves these fields.
+\end{abstract}
+
+\section{Ono's question}
+
+Is the following number irrational?
+\[
+   I_{11}(4\pi)+\tfrac12 I_{11}(2\pi)
+        +\tfrac23 I_{11}(4\pi/3)+\cdots
+\]
+Here \(I_\nu\) is the modified Bessel function of the first kind. The multiplier of \(I_{11}(4\pi/c)\) is \(K(-1,1;c)/c\), where the Kloosterman sum is
+\[
+ K(a,b;c)=\sum_{x\in(\Z/c\Z)^\times}
+     \exp\big(2\pi i(ax+bx^{-1})/c\big),\qquad K(a,b;1)=1 .
+\]
+Both units modulo \(3\) are their own inverses, giving the numerator \(2\).
+Ono \cite[Problem~2, p.~8]{Ono} asked for methods of proving irrationality for the family
+\begin{equation}\label{I}
+  \Ival_{k,N}(m,n)=\sum_{\substack{c\ge1\\N\mid c}}
+  \frac{K(-m,n;c)}c I_{k-1}\left(\frac{4\pi\sqrt{mn}}c\right).
+\end{equation}
+We take \(m,n,N\) to be positive integers and \(k\ge2\) even. Our example is \(\Ival_{12,1}(1,1)\). All sums converge absolutely by the Weil bound recalled in Section~\ref{sec:positive} and the power series at zero.
+
+\begin{theorem}\label{th:ono}
+Every nonzero sum \eqref{I} is transcendental. If \(N\mid m\) and \(N\mid n\), the sum is positive. In particular, every sum at level one is transcendental.
+\end{theorem}
+
+Zeros do occur. If \(4\mid N\) and \(m,n\) have different parity, translating a unit by \(c/2\) translates its inverse by \(c/2\) as well. The two terms have opposite signs, so every Kloosterman sum in \eqref{I} vanishes. Section~\ref{sec:test} gives a finite test for all \(m,n\).
+
+\head{Why a factor of \(\pi\) matters}
+Multiplication by \(2\pi\) turns our example into a Fourier coefficient. Even transcendence of this coefficient would allow the original sum to be rational. We prove that \(\pi\) is transcendental over the field of \emph{all} the coefficients by moving \(\pi\) while fixing them.
+
+Once we have separated \(\pi\), we can count the independent parameters in the coefficients themselves. Each newform without complex multiplication contributes two parameters, shared by all its twists. Forms with complex multiplication contribute one parameter per imaginary quadratic field, shared even across weights. Theorem~\ref{th:fields} gives the exact count and separates the two signs of the Poincar\'e series.
+
+For series of positive index, Fonseca \cite[p.~2, after (0.3)]{Fon} expected each nonzero coefficient to be transcendental. We prove this even over \(\K(\pi)\). If we replace the modified Bessel function by the ordinary one and change \(-m\) to \(m\) in the Kloosterman sum, vanishing at \(n=m\) would require a coefficient equal to one. Corollary~\ref{cor:fonseca} rules this out at every level.
+
+\section{Separating \texorpdfstring{\(\pi\)}{pi} from the coefficients}\label{sec:sep}
+
+Write \(q=e^{2\pi iz}\) and \(a_n(F)=[q^n]F\). On \(\Gamma_0(N)\) let \(P_{m,k,N}\) and \(P_{-m,k,N}\) be the classical Poincar\'e series of weight \(k\) with trivial character, using Petersson's regularization at weight two. We use Fonseca's normalization \cite[\S3]{Fon}. For \(m>0\) the first is a cusp form. The second is holomorphic on the upper half-plane, has principal part \(q^{-m}\) at infinity and vanishes at every other cusp. Put
+\[
+ \Jval_{k,N}(m,n)=\sum_{\substack{c\ge1\\ N\mid c}}
+   \frac{K(m,n;c)}{c}J_{k-1}\left(\frac{4\pi\sqrt{mn}}c\right),
+\]
+where \(J_\nu\) is the ordinary Bessel function of the first kind. With level and weight suppressed, the classical Fourier expansions \cite[Proposition~3.6]{Fon} give
+\begin{align}
+ a_n(P_{-m}) &= \pi b_{mn}\Ival_{k,N}(m,n),&
+ a_n(P_m) &= \delta_{mn}+\pi b_{mn}\Jval_{k,N}(m,n),\label{fourier}\\[-2pt]
+ b_{mn} &= 2(-1)^{k/2}(n/m)^{(k-1)/2}.\notag
+\end{align}
+In particular \(b_{mn}\) is a nonzero algebraic number. Let \(A=\K\), and let \(\PP\) be generated over \(A\) by all the \(a_n(P_{\pm m,k,N})\), for all positive \(m,n,N\) and all even \(k\ge2\).
+
+\begin{theorem}\label{th:sep}
+The number \(\pi\) is transcendental over \(\PP\). Every nonzero \(\Ival_{k,N}(m,n)\) or \(\Jval_{k,N}(m,n)\) is transcendental even over \(\PP\).
+\end{theorem}
+
+\subsection{The two comparison maps}
+
+For cohomology over \(\Q\), algebraic differential forms give de Rham coordinates and topological cycles give Betti coordinates. Integration compares them. Write \(P\) for the matrix from de Rham to Betti coordinates in algebraic and rational bases, respectively. The letter \(P\) without a subscript always denotes this matrix. There is also a rational \emph{linear} involution \(C\) on Betti cohomology induced by conjugating complex points. Its matrix in de Rham coordinates is the single-valued involution
+\[
+                         S=P^{-1}CP.
+\]
+The entries of \(S\) are rational functions of the entries of \(P\). When \(P\) varies, we keep \(C\) fixed.
+
+For the Poincar\'e series, the cohomology in question is
+\begin{equation}\label{parabolic}
+ U_{k,N}=H^1_{\rm par}\big(Y_0(N),\operatorname{Sym}^{k-2}R^1p_*\Q\big),
+\end{equation}
+where \(p\) denotes the universal elliptic curve, understood on a fine level cover. The subscript denotes the image of compactly supported cohomology in ordinary cohomology. Fonseca \cite[Theorem~9.3]{Fon} proves that at fixed \(k,N\) the field generated by the coefficients of both signs equals the field generated by the entries of this \(S\). We may extend the base to \(A\).
+
+We explain why the period theorem below applies. For \(k=2\), \eqref{parabolic} is \(H^1(X_0(N))\). For \(k>2\) use Scholl's realization \cite[Theorems~1.2.1 and 1.2.4, \S1.3]{Scholl}. Start at full level divisible by \(N\) and at least three, retaining all components over \(\Q\). On the desingularized compactification of the \((k-2)\)-fold fiber product, the projector selects the first cohomology in each fiber factor. The alternating projector on permutations gives the symmetric power because interchanging degree-one factors already contributes a sign. In degree \(k-1\) this realizes the parabolic cohomology on the cover. Taking finite group invariants gives \(\Gamma_0(N)\). These algebraic correspondences preserve the Betti, de Rham and \(2\)-adic realizations, giving compatibly presented rational systems as in \cite[\S8.1]{OAI}. In the Betti marking the same arithmetic complex conjugation acts by \(C\) on every system.
+
+\subsection{Moving the Tate period}
+
+Let \(G\) denote the identity component of the Zariski closure of the \(2\)-adic Galois image for a finite direct sum of such systems. We also allow the Tate line \(\Q(-1)\), whose comparison entry is \(2\pi i\). OpenAI's period orbit theorem \cite[Theorem~7.3]{OAI} gives a rational group \(G\) in the Betti marking and the implication
+\begin{equation}\label{orbit}
+ R(P)=0\quad\Longrightarrow\quad
+ R(hP)=0\quad\text{for every }h\in G(\C)
+\end{equation}
+for every polynomial \(R\) over \(A\). Our \(P\) is their \(c_U^{-1}\). We use \eqref{orbit} also for rational functions by clearing denominators wherever they stay nonzero.
+
+\begin{lemma}\label{lem:central}
+For any collection of compatibly presented systems over \(\Q\) on which \(C\) comes from one arithmetic complex conjugation, \(\pi\) is transcendental over the field generated over \(A\) by all their single-valued matrices.
+\end{lemma}
+\begin{proof}
+A proposed relation uses finitely many systems. Take their direct sum with \(\Q(-1)\). Write \(\chi:G\to\Gm\) for the action on this line. The cyclotomic image is infinite, so its algebraic closure is the full torus, and passage to the identity component preserves surjectivity.
+
+Replacing \(P\) by \(hP\) replaces \(S\) by \(P^{-1}h^{-1}ChP\). We therefore want \(h\) commuting with \(C\) for which \(\chi(h)\) varies. The element \(C\) belongs to the full Galois closure, so it normalizes \(G\), even if it lies outside \(G\). Its action on the Tate line is scalar. Hence \(\chi(ChC^{-1})=\chi(h)\). These identities pass from the \(2\)-adic marking to \(\C\) since the group, \(C\) and the Tate line are rational.
+
+Choose \(X\in\Lie G_\C\) with \(d\chi(X)\ne0\). Then
+\[
+  Y=\tfrac12(X+CXC^{-1})\quad\text{satisfies}\quad
+  CY=YC,\qquad d\chi(Y)=d\chi(X).
+\]
+Taking \(h=\exp(tY)\) keeps all the single-valued matrices fixed and multiplies \(2\pi i\) by \(\exp(t\,d\chi(Y))\). By \eqref{orbit} a nonzero polynomial in \(2\pi i\) with coefficients in the proposed field would have infinitely many roots.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+Apply Lemma~\ref{lem:central} to \eqref{parabolic} at all levels and weights and use Fonseca's theorem. By \eqref{fourier} each nonzero sum is a nonzero element of \(\PP\) divided by \(\pi\). Algebraicity over \(\PP\) would therefore imply algebraicity of \(\pi\) over \(\PP\).
+\end{proof}
+
+\section{When the first term dominates}\label{sec:positive}
+
+We now prove the positivity assertion of Theorem~\ref{th:ono}. This part is independent of the period theorem. Write \(m=Na,\ n=Nb,\ x=4\pi\sqrt{ab}\) and \(\nu=k-1\). The first term of \eqref{I} is \(\varphi(N)I_\nu(x)/N\). Divide the entire series by \(\varphi(N)/N\) and write the result as
+\[
+ I_\nu(x)+\sum_{j\ge2}u_j I_\nu(x/j),\qquad
+ u_j=\frac{K(-Na,Nb;Nj)}{j\varphi(N)} .
+\]
+We have \(|u_j|\le1\) since \(\varphi(Nj)/(Nj)\le\varphi(N)/N\). Each power \(x^s\) in the Bessel series with \(s\ge3\) contributes at most a quarter of its first term to the absolute tail, since
+\[
+     \sum_{j\ge2}j^{-s}\le 2^{-3}+\int_2^\infty t^{-3}\,dt=\tfrac14 .
+\]
+All coefficients in the series for \(I_\nu\) are positive. This proves the claim for \(k\ge4\).
+
+In weight two only the linear term of \(I_1\) remains to be controlled. Reducing units modulo \(Nj\) to units modulo \(j\) gives equal fibers. The common factors \(N\) in the two indices therefore give
+\[
+ |u_j|=\frac{\varphi(Nj)}{Nj}\frac N{\varphi(N)}
+               \frac{|K(-a,b;j)|}{\varphi(j)}
+       \le\frac{|K(-a,b;j)|}{\varphi(j)} .
+\]
+Write \(g=\gcd(a,b)\) and let \(\tau_0(j)\) be the divisor count. The classical Weil bound \cite[(3.1)]{BKS} is
+\[
+     |K(-a,b;j)|\le\tau_0(j)\sqrt{j\gcd(a,b,j)}.
+\]
+Since \(j/\varphi(j)\le\tau_0(j)\), the absolute tail from the linear term is bounded by
+\[
+ \frac x2\sum_{j\ge2}\frac{|u_j|}{j}
+ \le \frac x2\sqrt g\,\sum_{j\ge1}\frac{\tau_0(j)^2}{j^{3/2}}
+ \le \frac x2\sqrt g\,\zeta(3/2)^4
+ <81\frac x2\sqrt g .
+\]
+Indeed \((e+1)^2\le\binom{e+3}3\) at every prime power, and \(\zeta(3/2)<3\). The seventh-degree term of \(I_1(x)\) alone exceeds four times this bound, since \(x/2>6g\) and
+\[
+              \frac{(x/2)^7}{3!\,4!}>324\,g^6\frac x2 .
+\]
+Together the two parts of the absolute tail are less than half the first term. This finishes the proof of Theorem~\ref{th:ono}.
+
+\section{How many independent sums are there?}\label{sec:count}
+
+For a first example take level one and weight twelve. There is only one normalized newform, Ramanujan's \(\Delta\). At this weight and level all the \(\Ival\)'s together generate a field of transcendence degree two over \(A\). So do all the \(\Jval\)'s. Their union has transcendence degree three. Both families recover \(\pi\), and each contributes one further independent number.
+
+At higher levels even counting the newforms requires care. Fix a nonempty finite list \(\mathcal L\) of pairs \((k,N)\). Take all normalized primitive forms of weight \(k\), trivial character and level dividing \(N\) for some pair in the list. Include every embedding of their Fourier coefficients into \(\C\). An old copy \(f(dz)\) contributes the same primitive form \(f\).
+
+\begin{itemize}
+\item Among forms without complex multiplication (CM), let \(u\) count classes under Dirichlet twist. Forms in a class have the same weight and satisfy \(a_p(f')=\chi(p)a_p(f)\) at almost all primes for a Dirichlet character \(\chi\). By Chebotarev density and the character criterion, these trace identities identify the semisimplified Galois representation of \(f'\) with the twist of that of \(f\). Comparing determinants gives \(\chi^2=1\) since both forms have trivial character.
+\item Among CM forms, let \(h\) count distinct imaginary quadratic fields of complex multiplication. A field occurring in several weights counts just once.
+\end{itemize}
+
+Let \(F^+\) and \(F^-\) be the fields over \(A\) generated by the coefficients of \(q^n\) with \(n>0\) in \(P_m\) and \(P_{-m}\), respectively, for all \(m>0\) and all pairs in \(\mathcal L\). Write \(B_J,B_I\) for the fields over \(A\) generated by the corresponding sums \(\Jval,\Ival\) themselves.
+
+\begin{theorem}\label{th:fields}
+The four fields are purely transcendental over \(A\). Their transcendence degrees and those of their composita are
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{positive index }(F^+,B_J)&\text{negative index }(F^-,B_I)&\text{both}\\
+\midrule
+\text{Fourier coefficients} & u+h & u & 2u+h\\
+\text{Bessel sums} & u+h+1 & u+1 & 2u+h+1\\
+\bottomrule
+\end{array}
+\]
+More precisely,
+\[
+ F^+\cap F^-=A,\qquad B_J=F^+(\pi),\qquad
+ B_I=F^-(\pi),\qquad B_J\cap B_I=A(\pi).
+\]
+All four fields are unchanged if we fix \(m=1\) throughout and vary only \(n\) at each pair \((k,N)\).
+
+For any finite list of individual \(\Ival\)'s, algebraic independence over \(A\) is equivalent to linear independence over \(A\). This also holds for a list mixing \(\Ival\)'s and \(\Jval\)'s if the weight is fixed.
+\end{theorem}
+
+For a single pair of level one, \(u=\dim S_k(\SL_2(\Z))\) and \(h=0\). Indeed a nontrivial primitive twisting character is ramified somewhere. At such a prime use an auxiliary Galois representation of different residue characteristic. The original level-one representation is unramified and its twist is ramified. Equality of traces at almost all primes would identify the semisimple representations, by Chebotarev and the character criterion. This also excludes a CM self-twist. Thus even two distinct coefficient embeddings of one level-one form count separately.
+
+At weight two and level one the cusp space vanishes. Then \(P_1=0\) and \(P_{-1}=-Dj\), where \(D=q\,d/dq\) and \(j=q^{-1}+744+196884q+\cdots\) is the modular invariant \cite[p.~2]{Fon}. Both coefficient fields reduce to \(A\), yet both families of sums recover \(\pi\). Indeed \eqref{fourier} gives
+\[
+             \Jval_{2,1}(1,1)=\frac{1}{2\pi},\qquad
+             \Ival_{2,1}(1,1)=\frac{98\,442}{\pi}.
+\]
+
+At weight twelve and level one we will exhibit three generators for \(B_I B_J\). Two come from the first two values of \(n\) in Ono's sum with \(m=1\). The third uses the ordinary Bessel function with \(m=n=1\).
+
+We first identify two coordinates per primitive form. We then determine which of them are shared, before proving that those left over are independent.
+
+\section{Reading two coordinates from the Fourier expansions}\label{sec:read}
+
+Fix one pair \((k,N)\). Put \(r=k-2,\ \ell=k-1,\ D=q\,d/dq\). A weakly holomorphic form may have poles at the cusps. We use the description of the de Rham space in \eqref{parabolic} as
+\begin{equation}\label{quot}
+  S_k^{!,\infty}/D^\ell M_{2-k}^{!,\infty}.
+\end{equation}
+The superscripts allow poles only at infinity and \(S\) requires zero constant term at every cusp. The description is defined over \(\Q\) by Fonseca \cite[Corollaries~4.5 and 5.4]{Fon}. When poles at other cusps are needed we use the same quotient allowing all cusps \cite[(5.5)]{Fon}. In either description ordinary cusp forms inject.
+
+At \(k=2\) the denominator in \eqref{quot} is the \emph{image} of \(D\). On weight-zero forms \(D\) kills exactly the constants. Thus to make the first map injective in \cite[Theorem~5.1, (5.5) and Corollary~5.4]{Fon} one must take its source modulo constants at this weight. The quotient in \eqref{quot} is unchanged.
+
+\subsection{The coordinates on one plane}
+
+At its primitive level a normalized newform \(f\) gives a two-dimensional plane \(W_f\) in \eqref{parabolic}, cut out by Hecke eigenvalues at good primes. The plane has algebraic bases in both realizations. Its holomorphic line is spanned by the class \(u_f=[f]\). Since the character is trivial, the coefficients of \(f\) are real, and the other Hodge line is its antiholomorphic conjugate. The Betti involution \(C\) preserves the plane and exchanges the lines. This follows from Eichler--Shimura, multiplicity one and the action \(z\mapsto-\bar z\) on the upper half-plane \cite[\S4.2.0]{Scholl}. For weight two use the compact modular curve \cite[\S2.1]{Loe}.
+
+Choose an algebraic complement \(v_f\) in de Rham cohomology. Define \(t_f\ne0\) and \(\beta_f\) by
+\begin{equation}\label{coord}
+    S u_f=t_f^{-1}(v_f+\beta_f u_f).
+\end{equation}
+The parameter \(\beta_f\) determines the antiholomorphic line. The other parameter \(t_f\) records the scale lost by passing to a line. For related coordinates see Brown's formulas \cite[(1.9)]{Brown} and Fonseca's formulas \cite[\S10]{Fon}. Fonseca gives explicit expansions when the entire cusp space is new \cite[Theorem~10.2]{Fon}. Here we need the two families separately even in the presence of oldforms. Our earlier work \cite[\S\S3--5]{Mock} used the line to study coefficients of mock modular forms.
+
+If the primitive level is \(L\mid N\), the maps attached to \(z\mapsto dz\) for \(d\mid N/L\) give copies \(u_{f,d},v_{f,d}\) at level \(N\), with the common scaling \(d^{-\ell}\) chosen so \(u_{f,d}=[f(dz)]\). These maps on the local system use the isogeny of the two universal curves and are defined over \(\Q\). They commute with \(C\), so each copy has exactly the same two parameters. The oldform decomposition supplies a basis of the holomorphic space \cite[Theorem~9.4]{Stein}, with cross-level multiplicity one from \cite[Remarks~6.3.3--6.3.4]{DI}. Applying \(C\) supplies a basis of the other Hodge space. Thus all the transported pairs together form a basis of \eqref{parabolic}. We need no orthogonality between old copies of the same form.
+
+\begin{lemma}\label{lem:fields}
+At this pair \((k,N)\), \(F^+=A(t_f:f)\) and \(F^-=A(\beta_f:f)\), with \(f\) ranging over the primitive forms just described. Each positive-index series has Fourier coefficients linear over \(A\) in the \(t_f\). Each negative-index series has coefficients affine linear over \(A\) in the \(\beta_f\).
+\end{lemma}
+\begin{proof}
+Write \(U,V\) for the rows of all \(u_{f,d},v_{f,d}\), in matching order. Let \(T,B\) be diagonal with the entries \(t_f,\beta_f\) repeated at the corresponding copies. Let \(M_{ij}=\langle u_i,v_j\rangle_{\dR}\) for the alternating pairing of \cite[\S6]{Fon}. The holomorphic subspace is isotropic of half the total dimension, so \(M\) is invertible over \(A\). We have
+\[
+         S U=(V+U B)T^{-1},\qquad
+         Q_m=\frac{r!}{m^\ell}\big(a_m(u_i)\big)_i .
+\]
+Here and below a Fourier coefficient of \(u_i\) means that of the corresponding cusp form. The first column \(Q_1\) has a nonzero entry on the undilated copy of every primitive form.
+
+Write \(P_m=U\lambda_m\), identifying cusp forms with their classes. The Petersson formula of \cite[Corollary~6.5 and (9.3)]{Fon}, in this basis, is
+\[
+ Q_m=-\big(\langle u_i,S[P_m]\rangle_{\dR}\big)_i
+     =-M T^{-1}\lambda_m .
+\]
+Indeed \(P_m\) has real coefficients, and the Hermitian pairing against \(P_m\) is the negative of the alternating pairing against \(S[P_m]\). Consequently
+\begin{equation}\label{pm}
+ \lambda_m=-T M^{-1}Q_m,\qquad
+ [P_{-m}]=-S[P_m]=(V+U B)M^{-1}Q_m ,
+\end{equation}
+where the second equality uses Fonseca's Betti conjugacy formula \cite[Proposition~7.7]{Fon}. The first formula expresses every coefficient of \(P_m\) linearly in the \(t_f\).
+
+Fonseca's proposition includes \(k=2\). The original Maass lift of Bringmann and Ono \cite{BO} assumes \(k>2\). For the two lift identities including weight two see \cite[\S6.2, (6.8) and the following formula]{BOR} or \cite[Theorem~2.4]{Ono}, dividing Ono's lift by \(\Gamma(k)\) for Fonseca's normalization. We also give a direct proof at weight two in Appendix~\ref{app:two}.
+
+To read the second formula on actual forms, choose \(H_m\) over \(A\) with the same principal part and cusp conditions as \(P_{-m}\). Such a choice exists because these are algebraic linear conditions on forms with bounded poles, soluble over \(\C\) by \(P_{-m}\) itself. Express its class as \(U\mu_m+V\nu_m\). Since \(P_{-m}-H_m\) is an ordinary cusp form, comparison of the \(V\) coordinates first gives \(\nu_m=M^{-1}Q_m\). Then comparison of the \(U\) coordinates gives the identity of forms
+\begin{equation}\label{minus}
+               P_{-m}=H_m+U(B\nu_m-\mu_m).
+\end{equation}
+All terms except \(B\) on the right have algebraic coordinates or Fourier coefficients. When the cusp space is zero the correction is empty and \(P_{-m}=H_m\).
+
+\head{Why the first index suffices}
+The matrix \(M\) is block diagonal by primitive form. In fact
+\[
+          -M_{ij}/t_{f_j}=(u_i,u_j)_{\dR}
+\]
+is a multiple of the Petersson product \cite[Proposition~6.3]{Fon}. Old copies of distinct primitive forms have different eigenvalues at some good prime. Its Hecke operator is self-adjoint for trivial character, so these copies are orthogonal \cite[\S\S6.2--6.3]{DI}. Within a block the copies can mix, but the block is invertible. Thus \(\nu_1=M^{-1}Q_1\) is nonzero in every block.
+
+Choose a square invertible matrix of Fourier coefficients of the cusp basis \(U\). Such a matrix exists since expansions separate forms. Applying its inverse to the same coefficients of \(P_1\) and \(P_{-1}-H_1\) recovers \(-T\nu_1\) and \(B\nu_1-\mu_1\), respectively. On the block of \(f\) the two recovered vectors are
+\[
+            -t_f\nu_{1,f},\qquad \beta_f\nu_{1,f}-\mu_{1,f}.
+\]
+Thus the same nonzero entry of \(\nu_{1,f}\) lets us read \(t_f\) from the first vector and \(\beta_f\) from the second. This proves the two field equalities already with \(m=1\).
+\end{proof}
+
+\section{Which forms share their parameters?}\label{sec:sharing}
+
+\subsection{Twists}
+
+\begin{lemma}\label{lem:twist}
+If \(f'\) is the primitive quadratic twist of \(f\) by \(\chi\), there are \(b,d\in A\), \(d\ne0\), such that
+\[
+         t_{f'}=\chi(-1)t_f/d,\qquad
+         \beta_{f'}=(\beta_f+b)/d .
+\]
+In particular \(\beta_f\in A\) for every CM form.
+\end{lemma}
+\begin{proof}
+The coefficient twist can introduce oldforms at primes dividing the conductor. We separate the primitive copy after twisting. For a character modulo \(s\), put
+\[
+ {\cal U}_\chi H(z)=\sum_{j\bmod s}b_jH(z+j/s),\qquad
+ b_j=\frac1s\sum_{a\bmod s}\chi(a)e^{-2\pi iaj/s}.
+\]
+This multiplies \(a_n(H)\) by \(\chi(n)\). Take a common level \(M\) divisible by \(Ls^2\) and the level of \(f'\). For \(\gamma=\mat{a}{b_0}{c}{d_0}\in\Gamma_0(M)\), writing \(T_j z=z+j/s\), we have
+\[
+             T_j\gamma T_{-j'}\in\Gamma_0(L)
+             \quad\text{if }j'\equiv d_0^2 j\bmod s .
+\]
+The weights \(b_j\) are invariant under this permutation because \(\chi\) is quadratic. Hence the sum has trivial character at level \(M\).
+
+Rational translations act on the polynomial-valued differentials in \cite[(6.3)]{Fon} by pullback and the corresponding translation of the polynomial variable. They preserve the two Hodge types and the zero constant term condition at cusps. On weakly holomorphic forms the sum commutes with \(D^\ell\), so it induces a map on the quotient allowing all cusps. It is algebraic there by the Fourier expansion principle. On Betti cohomology, conjugation sends the translation \(j\) to \(-j\), and \(b_{-j}=\chi(-1)b_j\). Thus the map intertwines the two involutions up to \(\chi(-1)\).
+
+At good primes the twisted holomorphic vector has the eigenvalues of \(f'\), so it is a sum of copies \(f'(dz)\) by multiplicity one. Its first coefficient is one, forcing the coefficient of \(f'(z)\) to be one. Project to this copy in the direct sum of planes in Section~\ref{sec:read}. The projection is algebraic and commutes with the involution. The resulting map \(R\) satisfies
+\[
+ Ru_f=u_{f'},\qquad Rv_f=b u_{f'}+d v_{f'},\qquad
+ R S_f=\chi(-1)S_{f'}R .
+\]
+Substituting \eqref{coord} first gives \(d/t_f=\chi(-1)/t_{f'}\), then the claimed formula for \(\beta_{f'}\).
+
+A CM form is its own twist by the odd character of its imaginary quadratic field, as one sees from its coefficients at split and inert primes. Use the same basis on both sides. Then \(d=-1\) and \(\beta_f=-b/2\).
+\end{proof}
+
+\subsection{One scale for each imaginary quadratic field}
+
+Two Hecke characters of the same imaginary quadratic field need not be related by a Dirichlet twist. To compare their scales we measure both against one elliptic period. Write \(\alpha\sim\alpha'\) when the quotient belongs to \(A^\times\). For each imaginary quadratic field \(K\) choose \(\Omega_K\) such that \(\Omega_K{\cal O}_K\) is the period lattice of an elliptic curve with invariant differential over \(A\). Such a choice exists by the algebraicity of the CM \(j\)-invariant. For any fractional ideal \(\mathfrak a\), the lattice \(\Omega_K\mathfrak a\) also comes from such a pair, since the lattices are commensurable and the isogenies use finite groups of algebraic torsion points.
+
+\begin{lemma}\label{lem:cm}
+If \(f\) has CM by \(K\), then
+\[
+         t_f\sim X_K^{\,k-1},\qquad
+         X_K=\frac{2\pi i}{\Omega_K^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(P^{(f)}=P|_{W_f}\) in algebraic bases with first de Rham vector \(u_f\), and put \(w=P^{(f)}u_f\). The alternating pairing is nondegenerate on the plane. Indeed the pairing of \(u_f\) with \(S u_f\) is nonzero by the Petersson norm formula \cite[Proposition~6.3]{Fon}. The pairing takes values in \(\Q(-\ell)\), so comparison of the two alternating matrices gives \(\det P^{(f)}\sim(2\pi i)^\ell\). Since \(\det[w,Cw]=t_f^{-1}\det P^{(f)}\), it suffices to prove
+\begin{equation}\label{cmcolumn}
+                     w\in\Omega_K^\ell A^2 .
+\end{equation}
+Indeed \(C\) is linear over \(A\), and \(w,Cw\) are independent, so \eqref{cmcolumn} gives \(\det[w,Cw]\sim\Omega_K^{2\ell}\).
+
+How can we recover a whole column of periods from special values at just one critical point? Each path we use gives a polynomial of degree at most \(r\). The special value gives only its evaluation at the starting cusp. We first put all these values on the same scale. We then use the cocycle identity to get enough evaluations of \emph{one} polynomial to interpolate it.
+
+\head{An additive twist at the top critical point}
+For \(x\in\Q\), put \(L_x(f,s)=\sum_{n\ge1}a_n(f)e^{2\pi inx}n^{-s}\) initially for large real part. We claim
+\begin{equation}\label{additive}
+                           L_x(f,\ell)\in\Omega_K^\ell A .
+\end{equation}
+We give the lattice argument to include weight two and denominators of \(x\) sharing primes with the level. We use the torsion-value version of Damerell's argument \cite[Theorem~1]{Damerell} developed by Bannai and Kobayashi \cite[Corollaries~2.10--2.11]{BK}. For period relations involving powers of a given Hecke character see also \cite[Theorem~3.4.7]{RS}.
+
+Write \(f=\sum_{\mathfrak b}\psi(\mathfrak b)q^{\Nm\mathfrak b}\) in the Hecke description of CM newforms \cite[\S2.2]{ELS}, over integral ideals prime to the conductor \(\mathfrak f\). Choose the embedding so that \(\psi((\alpha))=\alpha^\ell\) for \(\alpha\equiv1\bmod\mathfrak f\). In each ideal class choose an integral representative \(\mathfrak a\) prime to \(\mathfrak f\). Write \(\mathfrak b=(\alpha)\mathfrak a\), with \(\alpha\in\mathfrak a^{-1}\) nonzero, and divide by the number of units to account for repetitions. Then
+\[
+ \Nm\mathfrak b=(\Nm\mathfrak a)|\alpha|^2,\qquad
+ \psi(\mathfrak b)=\psi(\mathfrak a)\epsilon(\alpha)\alpha^\ell ,
+\]
+where the finite character \(\epsilon\) is extended by zero at nonunits modulo \(\mathfrak f\).
+
+The weight \(\epsilon(\alpha)e^{2\pi ix(\Nm\mathfrak a)|\alpha|^2}\) is algebraic and periodic modulo \(M\mathfrak a^{-1}\) for a suitable positive integer \(M\). Indeed the norm here is an integral quadratic form on \(\mathfrak a^{-1}\), and we can take \(M\) divisible by the denominator of \(x\) with \(M{\cal O}_K\subset\mathfrak f\). Thus up to constants algebraic at \(s=\ell\) we need a finite sum of functions of the form
+\[
+             \sum_{\alpha\in v+M\mathfrak a^{-1}}^{\!*}
+                       \frac{\alpha^\ell}{|\alpha|^{2s}},
+\]
+where the star omits zero. Bannai and Kobayashi \cite[Definition~1.1]{BK} conjugate the variable in the numerator. We therefore sum over \(z=\bar\alpha\) on the conjugate lattice \(\Lambda=M\overline{\mathfrak a^{-1}}\). At the critical point the summand becomes
+\[
+        \frac{\bar z^\ell}{|z|^{2\ell}}
+        =\frac{\alpha^\ell}{|\alpha|^{2\ell}}
+        =\frac{1}{\bar\alpha^\ell}.
+\]
+In their notation the series is \(K_\ell^*(\bar v,0,s;\Lambda)\). It is regular at \(s=\ell\) by \cite[Proposition~1.3]{BK}, and its value there is \(e^*_{0,\ell}(\bar v,0;\Lambda)\).
+
+Scaling the lattice and shift by \(\Omega_K\) thus multiplies the value by \(\Omega_K^{-\ell}\). This scaling law follows first for large \(\Re s\), with factor \(\overline{\Omega_K}^{\,\ell}/|\Omega_K|^{2s}\), then by continuation, also when \(\ell=1\). The scaled shift is torsion and the scaled lattice has algebraic Weierstrass invariants. In \cite[Corollary~2.10]{BK} the area factor has exponent zero since the first index of \(e^*_{0,\ell}\) is zero. The scaled value is therefore algebraic, proving \eqref{additive}.
+
+\head{Recovering a whole column from these values}
+A path between cusps need not itself be a closed cycle. We explain how its values recover a Betti cocycle. By \cite[(6.3)]{Fon}, a representative of \(w\) on \(\Gamma_0(L)\) is
+\[
+ R_\gamma(X)=(2\pi i)^\ell
+          \int_{\gamma^{-1}\infty}^{\infty} f(z)(X-z)^r\,dz .
+\]
+Replacing the base point by infinity changes the cocycle by a coboundary, with convergence by cuspidality. At a finite \(x_\gamma=\gamma^{-1}\infty\), Mellin integration gives
+\[
+            R_\gamma(x_\gamma)=-r!\,L_{x_\gamma}(f,\ell).
+\]
+Here \(r\) is even. One first integrates \(f(x_\gamma+iy)y^{s-1}\) for large \(\Re s\), then continues using exponential decay at both ends. This also justifies the formula when \(\ell=1\).
+
+To evaluate \(R_\delta\) at other points, write \(\delta=\mat{a}{b}{c}{d}\). Splitting a path at \(\delta^{-1}\infty\) gives
+\[
+ R_{\gamma\delta}(X)=(cX+d)^r R_\gamma(\delta X)+R_\delta(X).
+\]
+Take \(X=x_{\gamma\delta}\) with both \(X\) and \(\delta X=x_\gamma\) finite. The terms \(R_{\gamma\delta}(X)\) and \(R_\gamma(\delta X)\) are now evaluated at their own endpoints. By \eqref{additive} we get \(R_\delta(X)\in\Omega_K^\ell A\). For fixed \(\delta\), the possible \(X\)'s fill the orbit of infinity with at most \(\infty\) and \(\delta^{-1}\infty\) removed. The orbit contains \(1/(jL)\) for all positive integers \(j\), so we can choose \(r+1\) distinct rational arguments and interpolate. For every \(\delta\) all its coefficients therefore lie in \(\Omega_K^\ell A\). Passing to the rational cohomology coordinates, then to the algebraic Hecke plane, proves \eqref{cmcolumn}.
+\end{proof}
+
+If the weights occurring for \(K\) give exponents \(\ell_1,\ldots,\ell_s\), set \(g_K=\gcd(\ell_1,\ldots,\ell_s)\). B\'ezout's identity gives
+\[
+                A(t_f:f\text{ has CM by }K)=A(X_K^{g_K}).
+\]
+For example, \((X_K^3)^2/X_K^5=X_K\).
+
+\section{Independence of the remaining parameters}\label{sec:independent}
+
+Choose one representative \(f_i\) of each non-CM twist class, and one CM form \(g_j\) for each of the \(h\) fields \(K_j\). For the lower bound we only need the projective action of the period group on these planes. Scalars cancel from \(P^{-1}CP\).
+
+\begin{lemma}\label{lem:product}
+For the direct sum of the rational systems at the primitive levels of the chosen forms, the connected projective image on the indicated planes, over \(\C\), is a product of \(u\) copies of \(\PGL_2\) and \(h\) one-dimensional tori. On each CM plane the torus fixes the two lines spanned by \(w=P^{(g_j)}u_{g_j}\) and \(Cw\).
+\end{lemma}
+
+\begin{proof}
+We compute first over \(\Qq\), using a single embedding of \(A\) for all eigenvalues. The group of \eqref{orbit} is rational, and the selected planes are defined by algebraic Hecke projectors. Dimensions of the projected Lie algebras are ranks of maps over \(A\) and hence transfer to \(\C\). We detail the argument to distinguish different complex embeddings of a single Hecke field.
+
+\head{The non-CM part}
+For each non-CM form the connected projective image is \(\PGL_2\). This uses the Momose--Ribet open image theorem in the adelic form of Loeffler \cite[Theorems~2.2.2 and 2.3.1]{Loe}, see also \cite[\S3]{Rib}. After finite restriction the image is open in the group with the specified cyclotomic norm. Its norm-one subgroup has, after scalar extension, Lie algebra projecting onto \(\mathfrak{sl}_2\) in the chosen embedding. This argument works at \(2\), which can be a bad prime of the form.
+
+If the connected image on two projective factors were proper, its Lie algebra would be the graph of an isomorphism by simplicity. Every automorphism of \(\mathfrak{sl}_2\) over an algebraically closed field of characteristic zero is inner. Thus after a basis change the connected image would be diagonal. The two projective representations would agree on an open normal subgroup of the absolute Galois group of \(\Q\), and then everywhere. Indeed both images of an arbitrary Galois element induce the same conjugation on the dense common subgroup, whose centralizer is trivial.
+
+This forces equality of the weights. The trace-zero endomorphism representation is a representation of the projective group. Its Hodge--Tate weights are \(-\ell,0,\ell\), since the two original weights are \(0,\ell\). The latter follow from the Hodge--Tate comparison for the smooth projective realization in Section~\ref{sec:sep} and its Hodge types \((0,\ell),(\ell,0)\), using the cohomological convention of \cite[Remark~2.1.2]{Loe}. Equivalently one can use the two possible indices on the rational sum and the determinant on each factor, as in \cite[\S6]{Dim}. For equal weights the two linear representations have the same determinant. They therefore differ by a scalar character of square one. Such a character is a Dirichlet character by the classification of quadratic fields. Taking good-prime traces in the fixed embedding gives exactly a quadratic or trivial twist in our original complex embeddings. This contradicts the choice of representatives.
+
+As in \cite[\S4]{Mock}, pairwise surjectivity suffices here. Induct on the number of factors. The kernel of projection away from the last factor is an ideal of the last simple Lie algebra. If zero, the subalgebra is the graph of a surjection from the preceding sum to the last factor. The summands have commuting ideal images, so just one surjects, contradicting pairwise surjectivity. Thus the kernel is the full last factor.
+
+\head{The CM part}
+On restriction to the absolute Galois group of \(K_j\), the representation splits as the two characters of an induced representation \cite[\S2.4]{Loe}. Their ratio has infinite image. Otherwise the projective image would be finite, whereas the trace-zero endomorphisms have nonzero Hodge--Tate weights. Thus each connected projective image is a one-dimensional torus. Conjugation by the full Galois group on its Lie algebra is the quadratic character of \(K_j\), because the other coset exchanges the two axes.
+
+The Lie algebra of the simultaneous CM image is stable under this conjugation. It projects onto every coordinate, and the characters on the coordinates are distinct. Averaging against any one character over the Galois group of the compositum isolates that coordinate. Hence the subspace contains every coordinate line. This uses only distinctness of the quadratic characters, even if one is a product of others. For instance, the four fields \(\Q(\sqrt{-d})\) for \(d=1,2,3,6\) give four distinct characters whose product is trivial.
+
+In the combined image, taking Lie brackets gives all the non-CM factors with zero torus coordinates. Surjectivity to the torus factors then gives the full product. Over \(\C\) the connected image on a CM plane is again a torus, by scalar extension of the same algebraic group. By \eqref{cmcolumn} the line of \(w\) is defined over \(A\). The linear equations saying that the first comparison column lies on that line persist under \eqref{orbit}. Thus the group preserves this line. It preserves the line of \(Cw\) too, since \(C\) normalizes the group. The lines are distinct by \eqref{coord}.
+\end{proof}
+
+\begin{proposition}\label{prop:ind}
+The \(2u+h\) numbers
+\[
+        t_{f_i},\ \beta_{f_i}\quad(1\le i\le u),\qquad
+        X_{K_j}^{g_{K_j}}\quad(1\le j\le h)
+\]
+are algebraically independent over \(A(\pi)\).
+\end{proposition}
+
+\begin{proof}
+We first work over \(A\) and use \(t_{g_j}\) for the CM coordinates. On a non-CM plane conjugating the involution produces every trace-zero involution, since the eigenvalues are \(1,-1\). In our de Rham basis the part with nonzero lower left entry is
+\[
+                \mat{\beta/t}{t-\beta^2/t}{1/t}{-\beta/t}
+                \qquad(t\ne0,\ \beta\in\C).
+\]
+Thus both coordinates vary freely. On a CM plane let a group element act on \(w,Cw\) by factors \(\lambda,\mu\). Under \(P\mapsto hP\) the vector \(P^{-1}CPu\) is multiplied by \(\lambda/\mu\). This allows \(t\) to take every nonzero value.
+
+Lemma~\ref{lem:product} makes these choices simultaneous. By \eqref{orbit}, a polynomial relation over \(A\) among the coordinates would vanish throughout this open set. It must be zero. By Lemma~\ref{lem:cm}, replacing each \(t_{g_j}\) by \(X_{K_j}^{g_{K_j}}\) amounts to replacing a nonzero algebraic multiple of a positive integral power by its base. This preserves algebraic independence. The resulting coordinates belong to \(\PP\) by Lemma~\ref{lem:fields} and B\'ezout's identity. Theorem~\ref{th:sep} now allows us to adjoin \(\pi\) to \(A\).
+\end{proof}
+
+Consequently the two coefficient fields have the disjoint sets of independent generators
+\begin{equation}\label{generators}
+  F^+=A\big(t_{f_i},X_{K_j}^{g_{K_j}}:i,j\big),\qquad
+  F^-=A\big(\beta_{f_i}:i\big).
+\end{equation}
+Here either group of generators in \(F^+\) may be empty. This proves the first row of Theorem~\ref{th:fields}.
+
+Transcendence of a field generator need not tell us much about a single Fourier coefficient. Here the coefficients are linear in the scales, which lets us prove Fonseca's prediction \cite[p.~2]{Fon} even when many forms contribute.
+
+\begin{corollary}\label{cor:fonseca}
+For all \(m,n,N>0\) and even \(k\ge2\), every nonzero \(a_n(P_{m,k,N})\) is transcendental over \(A(\pi)\). Every diagonal sum \(\Jval_{k,N}(m,m)\) is nonzero and transcendental over \(\PP\).
+\end{corollary}
+\begin{proof}
+Fix \(k,N\). By Lemma~\ref{lem:fields}, \(a_n(P_m)\) is a homogeneous linear form over \(A\) in the scales \(t_f\). Lemmas~\ref{lem:twist} and~\ref{lem:cm} replace these, up to nonzero algebraic factors, by the \(t_{f_i}\) and \(X_K^{k-1}\). At this one weight \(g_K=k-1\), so Proposition~\ref{prop:ind} gives algebraic independence over \(A(\pi)\). A nonzero linear form in these variables is transcendental over that field.
+
+In particular \(a_m(P_m)\) can never equal one, even when \(P_m\) vanishes identically. Equation~\eqref{fourier} therefore gives \(\Jval_{k,N}(m,m)\ne0\), and Theorem~\ref{th:sep} gives its transcendence over \(\PP\).
+\end{proof}
+
+\section{Recovering \texorpdfstring{\(\pi\)}{pi} from either family}\label{sec:recover}
+
+By \eqref{fourier} we have \(B_J\subset F^+(\pi)\) and \(B_I\subset F^-(\pi)\). To reverse the inclusions it is enough to recover \(1/\pi\) from each family. We do this for a single fixed \(m\), in particular for \(m=1\).
+
+The sequences \((a_n(f))_{n\ge1}\) of cusp forms span a finite-dimensional space with an algebraic basis. Consider the two algebraic sequences
+\[
+               (\delta_{mn})_{n\ge1},\qquad (a_n(H_m))_{n\ge1}.
+\]
+Neither belongs to this space. In the first case a cusp form would equal \(q^m\), which tends to one at zero while a cusp form tends to zero there. In the second case \(H_m\) minus a cusp form would be \(q^{-m}\). At \(1/N\), equivalent to infinity by \(\mat{1}{0}{N}{1}\), the left side has a pole in the cusp coordinate and grows exponentially along a vertical line. The right side stays bounded.
+
+For either sequence we can therefore choose a finite linear combination \(L\) of coefficient evaluations at \(n>0\) over \(A\) which kills the cusp space and takes value one on the sequence. Indeed, extend the cusp basis by the chosen sequence and invert a nonsingular finite minor. Applying the respective functionals in \eqref{fourier} gives
+\[
+ L_J\big((b_{mn}\Jval_{k,N}(m,n))_n\big)=-1/\pi,\qquad
+ L_I\big((b_{mn}\Ival_{k,N}(m,n))_n\big)=1/\pi ,
+\]
+since \(P_m\) and \(P_{-m}-H_m\) are cusp forms. We may now recover every Fourier coefficient in the chosen row. Lemma~\ref{lem:fields} gives the entire coefficient fields with just \(m=1\). This proves both field equalities. Their intersection is the field in the shared variable \(\pi\) by Proposition~\ref{prop:ind} and \eqref{generators}.
+
+\head{A level-one basis}
+Put \(d=\dim S_k(\SL_2(\Z))\). The first \(d\) Fourier coefficients separate cusp forms by Miller's lemma \cite[Lemma~2.19]{Stein}. Thus
+\[
+          a_n(P_{1,k,1}),\quad a_n(P_{-1,k,1})\qquad(1\le n\le d)
+\]
+generate \(F^+F^-\) over \(A\). Since the transcendence degree is \(2d\), all these numbers are algebraically independent, even over \(A(\pi)\).
+
+\head{Three explicit generators at weight twelve}
+We claim that the three level-one sums
+\[
+          \Ival_{12,1}(1,1),\qquad
+          \Ival_{12,1}(1,2),\qquad
+          \Jval_{12,1}(1,1)
+\]
+are algebraically independent and generate \(B_I B_J\) over \(A\).
+
+The identity that recovers \(\pi\) follows directly from Brown \cite[Corollary~1.4 and the preceding expansions]{Brown}. His two forms begin
+\[
+     \Delta=q-24q^2+\cdots,\qquad
+     \Delta'=q^{-1}+47\,709\,536q^2+\cdots .
+\]
+For \(n=1,2\) Brown's formula gives, with his period ratio \(\rho\),
+\[
+    2\pi\Ival_{12,1}(1,1)=\rho,\qquad
+    2\pi\,2^{11/2}\Ival_{12,1}(1,2)=47\,709\,536-24\rho .
+\]
+Add \(24\) times the first equation to the second and divide by \(16\pi\). This gives
+\begin{equation}\label{example}
+ 3\Ival_{12,1}(1,1)+4\sqrt{2}\,\Ival_{12,1}(1,2)=\frac{2\,981\,846}{\pi}.
+\end{equation}
+Thus the first two sums recover \(\pi\). Equation~\eqref{fourier} now recovers \(a_1(P_{-1})=\rho\) and \(a_1(P_1)\) from the three sums. These coefficients suffice since \(d=1\). In particular, Brown's \(\rho\) is transcendental over \(A(\pi)\). The three sums generate the joint field, which has transcendence degree three by Theorem~\ref{th:fields}. Hence they are algebraically independent.
+
+\section{A finite test for individual sums}\label{sec:test}
+
+First consider any finite selection of \(\Ival\)'s. By \eqref{minus} and Lemma~\ref{lem:twist} each is a linear form over \(A\) in the numbers
+\begin{equation}\label{normal}
+             1/\pi,\qquad \beta_{f_i}/\pi\quad(1\le i\le u).
+\end{equation}
+These are algebraically independent. The change from \(\pi,\beta_{f_i}\) has a rational inverse. If the weight is fixed, we may include \(\Jval\)'s by adjoining \(t_{f_i}/\pi\) and \(X_K^{k-1}/\pi\) for each occurring \(K\). The enlarged list is again independent, and \eqref{pm} gives linear forms by Lemmas~\ref{lem:twist} and~\ref{lem:cm}. Linear forms in independent variables have transcendence degree equal to their matrix rank, since independent rows extend to a change of coordinates. This completes the proof of Theorem~\ref{th:fields}.
+
+\head{Deciding whether an Ono sum vanishes}
+For \(\Ival\) we describe how to obtain all the entries of the matrix over \(A\). In particular one sum vanishes exactly when its row is zero. No CM elliptic period needs to be evaluated. Here are details of finiteness, without a claim of computational efficiency.
+
+\begin{enumerate}
+\item Compute the ordinary newforms and their old copies at the given levels by modular symbols and Hecke operators \cite[\S9]{Stein}. To find twists between forms of the same weight, test the trivial character and all quadratic characters unramified away from the two levels. There are only finitely many, since a quadratic conductor has odd part squarefree and \(2\)-part at most eight. The ramification argument of Section~\ref{sec:count} excludes other primes. Test whether \({\cal U}_\chi f\) belongs to the span of the copies of \(f'\) at the common level of Lemma~\ref{lem:twist}. This criterion is equivalent to the good-prime twist condition by multiplicity one and the first coefficient. The nontrivial self-twists detect CM \cite[\S2.2]{Loe}.
+
+\item Compute de Rham coordinates using \eqref{quot}. To obtain a basis, increase the allowed pole order at infinity until the quotient has dimension twice the cusp dimension. Subtract the rank of \(D^\ell\) when computing this dimension, remembering the constant kernel at \(k=2\). The search terminates by the surjectivity in \cite[Corollary~5.4]{Fon}. Equality of classes of representatives is a linear system for \(D^\ell H\). At every cusp a negative power keeps its pole order under differentiation in the local parameter, up to a nonzero factor by Bol's identity. Thus \(H\) needs no larger pole bound than the difference of the representatives. This also works in the quotient allowing all cusps, for the translation and degeneracy maps.
+
+For a rational slash map at a target cusp, clear denominators in the matrix and factor it into a cusp matrix in \(\SL_2(\Z)\) and an upper triangular matrix with positive diagonal \(a,d\). A source pole of order \(j\) at a cusp of width \(w\) has leading exponent \(-j/w\) in \(q\). The triangular substitution multiplies this exponent by \(a/d\). At target width \(w'\), a pole bound is therefore \(\lceil jaw'/(dw)\rceil\). For sums take the largest such bound.
+
+Multiplying by a high enough power of \(\Delta\) clears these poles and raises the weight above two. Indeed \(\Delta\) has no zero on the upper half-plane and vanishes to the cusp width at every cusp. Compute expansions of the resulting holomorphic forms at all cusps using products of Eisenstein series as in Cohen \cite[\S\S2.1--2.2]{Cohen}. Impose the cusp conditions by linear algebra and divide back. The valence bound certifies equality from a finite truncation.
+
+\item At primitive level take the common eigenspace of the good Hecke operators for \(f\) in the quotient. It suffices to add good primes until the dimension is two, by multiplicity one. Choose \(v_f\) there and transport both basis vectors to the required levels. Decomposing \({\cal U}_\chi v_f\) in the resulting basis gives the \(b,d\) of Lemma~\ref{lem:twist}. The self-twist gives the algebraic value \(-b/2\) for a CM form. The other twists express all slopes in terms of the chosen representatives.
+
+\item Solve the principal part conditions for \(H_m\) and compute \(\mu_m,\nu_m\). Equations~\eqref{fourier} and~\eqref{minus} give
+\[
+   \pi\Ival_{k,N}(m,n)
+       =\frac{a_n(H_m)-a_n(U)\mu_m+a_n(U)B\nu_m}{b_{mn}}.
+\]
+Substitute the expressions for the slopes in \(B\). The constant term and the coefficients of the remaining slopes give the row in \eqref{normal}. Row reduction gives all linear relations over \(A\), and the rank gives the transcendence degree.
+\end{enumerate}
+
+\appendix
+\section{Betti conjugacy at weight two}\label{app:two}
+
+We give a direct proof of \([P_{-m}]=-S[P_m]\) in \eqref{pm} for \(k=2\). Put \(\omega_j=2\pi iP_{j,2,N}(z)\,dz\). Since \(P_m\) has real Fourier coefficients, pullback by \(z\mapsto-\bar z\) takes \(\omega_m\) to \(\overline{\omega_m}\). It suffices to show that \(\omega_{-m}+\overline{\omega_m}\) has zero periods. We approximate this sum by differentials of invariant functions.
+
+Write \(e(z)=\exp(2\pi iz)\), \(y=\Im z\). In each summand put \(w=\gamma z\), \(v=\Im w\). For real \(s>0\) set
+\[
+  \Phi_s(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma_0(N)}
+             v^s\big(e(-mw)-\overline{e(mw)}\big),
+\]
+where \(\Gamma_\infty\) stabilizes infinity. The difference in parentheses is \(O(v)\) as \(v\to0\). Since \(v=y/|cz+d|^2\) and \(dw=dz/(cz+d)^2\) for bottom row \((c,d)\), the sum and its first derivatives converge absolutely on compact sets for fixed \(s>0\). The sum is invariant by reindexing.
+
+\head{Differentiating the difference}
+Write \(P_j(z,s)\) for the regularized series in \cite[Proposition~3.5]{Fon}, whose summand is \(e(jw)(cz+d)^{-2}|cz+d|^{-2s}\). Differentiating the parentheses contributes
+\[
+       -2\pi i m\, y^s\big(P_{-m}(z,s)\,dz
+                           -\overline{P_m(z,s)}\,d\bar z\big).
+\]
+Differentiating \(v^s\) gives \(s v^s(dw-d\bar w)/(2iv)\). In its \(dw\) term use
+\[
+    \frac{e(-mw)-\overline{e(mw)}}{v}=4\pi m e(-mw)+O(v).
+\]
+For \(d\bar w\) use the same estimate with \(\overline{e(mw)}\) on the right. After summation the main terms give \(s\) times the preceding differential. The errors are \(O(s)\) on compact sets, since their absolute sum is bounded there by a constant times \(s\sum_{(c,d)}|cz+d|^{-4}\) for \(0<s\le1\).
+
+\head{Passing to the limit}
+We check local uniform convergence of \(P_{\pm m}(z,s)\) as \(s\downarrow0\). The identity coset is harmless. For \(c>0\) the top left entry \(a\) satisfies \(a\equiv d^{-1}\pmod c\), and \(w=a/c-1/(c(cz+d))\). Replacing \(e(\pm mw)\) by \(e(\pm ma/c)\) costs \(O(1/(c|cz+d|^3))\) per summand on compact sets, a summable bound. Group the remaining terms by \(d=d_0+jc\). Apart from \(c^{-2-2s}\) the inner sum over \(j\) is the periodization of
+\[
+                   t\longmapsto (z+t)^{-2}|z+t|^{-2s}
+\]
+at \(t=d_0/c\). Its first two derivatives and the sum itself are uniformly bounded on compact \(z\)-sets for \(0\le s\le1\), by comparison with \(\sum_j(1+|j|)^{-2}\). The Fourier coefficients are therefore \(O((1+|n|)^{-2})\) uniformly. Summing a Fourier mode over the units \(d_0\bmod c\) with the exponential factor gives \(K(\pm m,n;c)\), bounded by \(\tau_0(c)\sqrt{mc}\) by Section~\ref{sec:positive}. Thus the sum over \(c\) is dominated by a constant times \(\sum_c\tau_0(c)c^{-3/2}\).
+
+It follows that \(d\Phi_s\to-m(\omega_{-m}+\overline{\omega_m})\) uniformly on compact paths. For each \(\gamma\in\Gamma_0(N)\), the integral from \(z\) to \(\gamma z\) is zero for every \(s>0\). These paths give the periods on the open modular curve. Passing to the limit proves the claimed identity in parabolic cohomology.
+
+\section*{Verification}
+
+From the \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/main/ono-kloosterman-bessel-sums}{paper directory}, run \texttt{python3 checks/verify.py} with SymPy and mpmath. From the extracted Hexagon archive, run \texttt{python3 anc/checks/verify.py} instead. The program tests the finite identities in the first-term estimate, the changes of basis and twists, the endpoint interpolation and the expansion in the weight-twelve example. It also compares \eqref{example} numerically through modulus \(144\).
+
+An independent AI audit of the fourteen-page draft of December 13, 2026 covered the mathematics and exposition and found no proof gap under the stated external results. It included interval calculations for \eqref{example} and a test on the oldforms \(\Delta(z),\Delta(2z)\). The audit checked the application of the period orbit theorem, which we take as an external input. The general theorem lies outside the published Lean Comparator scope described in \cite{OAI}.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{BK} K.~Bannai and S.~Kobayashi, \emph{Algebraic theta functions and the \(p\)-adic interpolation of Eisenstein--Kronecker numbers}, \Arx{math/0610163v4}.
+\bibitem{BKS} T.~D.~Browning, V.~Vinay Kumaraswamy and R.~S.~Steiner, \emph{Twisted Linnik implies optimal covering exponent for \(S^3\)}, \Arx{1609.06097v2}.
+\bibitem{BO} K.~Bringmann and K.~Ono, \href{https://doi.org/10.1073/pnas.0611414104}{\emph{Lifting cusp forms to Maass forms with an application to partitions}}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{104} (2007), 3725--3731.
+\bibitem{Brown} F.~Brown, \emph{A class of non-holomorphic modular forms III: real analytic cusp forms for \(\mathrm{SL}_2(\Z)\)}, \Arx{1710.07912v2}.
+\bibitem{BOR} J.~H.~Bruinier, K.~Ono and R.~C.~Rhoades, \emph{Differential operators for harmonic weak Maass forms and the vanishing of Hecke eigenvalues}, \Arx{0802.0963v3}. See also the \href{https://uva.theopenscholar.com/files/ken-ono/files/124.pdf}{corrigendum}.
+\bibitem{Cohen} H.~Cohen, \emph{Expansions at cusps and Petersson products in Pari/GP}, \Arx{1809.10908v1}.
+\bibitem{Damerell} R.~M.~Damerell, \href{https://doi.org/10.4064/aa-17-3-287-301}{\emph{\(L\)-functions of elliptic curves with complex multiplication, I}}, Acta Arith.\ \textbf{17} (1970), 287--301.
+\bibitem{DI} F.~Diamond and J.~Im, \href{https://wstein.org/msri06/stein/Diamond-Im-Modular_forms_and_modular_curves.pdf}{\emph{Modular forms and modular curves}}, \S6.
+\bibitem{ELS} S.~Ehlen, Y.~Li and M.~Schwagenscheidt, \href{https://doi.org/10.1515/crelle-2024-0036}{\emph{Harmonic Maass forms associated with CM newforms}}, \Arx{2210.07341v2}.
+\bibitem{Fon} T.~J.~Fonseca, \emph{On coefficients of Poincar\'e series and single-valued periods of modular forms}, \href{https://doi.org/10.1007/s40687-020-00232-5}{Res.\ Math.\ Sci.\ \textbf{7} (2020), 33}. Numbering follows \Arx{1912.02277v2}.
+\bibitem{Loe} D.~Loeffler, \emph{Images of adelic Galois representations for modular forms}, \Arx{1411.1789v2}.
+\bibitem{Ono} K.~Ono, \href{https://uva.theopenscholar.com/files/ken-ono/files/110.pdf}{\emph{Algebraicity of harmonic Maass forms}}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}, December 2026, Theorem~7.3 and \S8.1. See the \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{verification scope}.
+\bibitem{Rib} K.~A.~Ribet, \href{https://math.berkeley.edu/~ribet/Articles/rankin.pdf}{\emph{On \(\ell\)-adic representations attached to modular forms II}}, Glasgow Math.\ J.\ \textbf{27} (1985), 185--194.
+\bibitem{Scholl} A.~J.~Scholl, \href{https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf}{\emph{Motives for modular forms}}, Invent.\ Math.\ \textbf{100} (1990), 419--430.
+\bibitem{Stein} W.~A.~Stein, \href{https://wstein.org/msri06/refs/stein-book-on-modular-forms.pdf}{\emph{Explicitly Computing Modular Forms}}, \S\S2.3 and 9.2 in the linked edition.
+\bibitem{Dim} twinheterodox, \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/main/period-dimension/output/pdf/period-dimension.pdf}{\emph{The dimension of periods and semialgebraic volumes}}, 13 December 2026 version.
+\bibitem{RS} A.~Raghuram and F.~Shahidi, \emph{On certain period relations for cusp forms on \(\GL_n\)}, \Arx{0707.1708v1}.
+\bibitem{Mock} twinheterodox, \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/main/mock-modular-classification/output/pdf/mock-modular-classification.pdf}{\emph{Algebraic coefficients of mock modular forms of nonpositive integral weight}}, 13 December 2026 version.
+\end{thebibliography}
+\end{document}
