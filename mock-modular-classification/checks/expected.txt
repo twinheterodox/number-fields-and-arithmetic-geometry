@@ -1,0 +1,5 @@
+5320 jet coefficient checks through degree 18, 836 Bol coefficients and two derivative identities passed
+Symbolic slope, shear and column recovery passed in six pairs of bases
+844 twisting identities for real and non-real characters, and the opposite residue projection
+Delta example through 480 and 804 multiplicative propagation checks passed
+These checks do not prove transcendence or verify the external theorems.

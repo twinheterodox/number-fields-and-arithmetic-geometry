@@ -1,0 +1,11 @@
+{
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "source": "paper/mock-modular-classification.tex",
+  "pdf": "output/pdf/mock-modular-classification.pdf",
+  "pages": 17,
+  "author": "twinheterodox",
+  "title": "Algebraic coefficients of mock modular forms of nonpositive integral weight",
+  "passes": 3,
+  "shell_escape": false,
+  "status": "passed"
+}

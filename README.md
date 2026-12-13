@@ -6,6 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic geometry
 
+- [Algebraic coefficients of mock modular forms of nonpositive integral weight](mock-modular-classification/output/pdf/mock-modular-classification.pdf) · [Source and checks](mock-modular-classification/)
 - [The dimension of periods and semialgebraic volumes](period-dimension/output/pdf/period-dimension.pdf) · [Research draft and checks](period-dimension/)
 - [Mixed derivative congruences on cyclotomic Jacobians](mixed-derivatives-on-jacobians/output/pdf/mixed-derivatives-on-jacobians.pdf) · [Source and checks](mixed-derivatives-on-jacobians/) · [Lean](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md)
 
