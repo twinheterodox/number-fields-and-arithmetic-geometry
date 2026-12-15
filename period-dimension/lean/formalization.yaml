@@ -1,0 +1,131 @@
+version: v0.4
+project:
+  name: A compact solid of volume pi to the nth power
+  description: Lean constructs a compact region defined by polynomial inequalities in n + 1 coordinates
+    and proves that its volume is pi to the nth power. It also derives minimality from a bounded-degree
+    orbit identity.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.AG
+  msc2020:
+  - 11J81
+  - 14P10
+sources:
+- title: The dimension of periods and semialgebraic volumes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01747v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Degrees of periods
+  authors:
+  - J. Wan
+  id: https://arxiv.org/abs/1102.2273v3
+  type: paper
+  relationship: background
+  note: Volume dimension and a three-dimensional example.
+- title: Periods and line arrangements
+  authors:
+  - J. Viu-Sos
+  id: https://theses.fr/2015PAUU3022.pdf
+  type: paper
+  relationship: background
+  note: Chapter IV states the conjecture on powers of pi.
+- title: A semi-canonical reduction for periods of Kontsevich–Zagier
+  authors:
+  - J. Viu-Sos
+  id: https://arxiv.org/abs/1509.01097v4
+  type: paper
+  relationship: background
+  note: Background for the meaning of realization as a volume.
+- title: Monodromy and algebraic relations among periods
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026
+  type: paper
+  relationship: background
+  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked here.
+- title: A relative Schanuel theorem over fields of periods
+  authors:
+  - C. D. Long
+  - A.-A. Le Blanc
+  id: https://hexagonmath.org/2612.01535v1
+  type: paper
+  relationship: background
+  note: Background for relative periods outside the volume calculation.
+status:
+  scope: Selected results only. 7 targets. Lean constructs a compact region defined by polynomial
+    inequalities in n + 1 coordinates and proves that its volume is pi to the nth power. It also derives
+    minimality from a bounded-degree orbit identity. Proof placeholders occur only in the independent
+    Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
+      and checks. An independent AI reviewer checked an earlier draft. See https://hexagonmath.org/2612.01747v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
+      audited the axioms and replayed the proofs with Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: The volume calculation is unconditional. Minimality uses an abstract realization predicate,
+    acceptance of the constructed solid, and a polynomial interpolation hypothesis from slicing and
+    the period orbit argument. The arithmetic proof of that hypothesis, the lower period fields and
+    the modular examples remain outside the proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
+alignment:
+  namespace: PeriodDimension
+  statements:
+  - source: Section 1, one-variable integral by the arctangent
+    lean: PeriodDimension.unit_integral
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 1, product integral on the unit cube
+    lean: PeriodDimension.product_integral
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 1, polynomial inequality for the subgraph
+    lean: PeriodDimension.polynomial_region
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 1, compactness of the solid
+    lean: PeriodDimension.compact_solid
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 1, exact volume in dimension n + 1
+    lean: PeriodDimension.exact_volume
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 4, obstruction to interpolation by lower weights
+    lean: PeriodDimension.weight_obstruction
+    module: PeriodDimensionSolution
+    status: proved
+  - source: Section 4, least positive dimension from realization and bounded weights
+    lean: PeriodDimension.least_dimension
+    module: PeriodDimensionSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
