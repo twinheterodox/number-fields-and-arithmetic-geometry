@@ -1,0 +1,18 @@
+{
+  "challenge_module": "OnoSumsChallenge",
+  "solution_module": "OnoSumsSolution",
+  "theorem_names": [
+    "OnoSums.separation",
+    "OnoSums.cubic_partial",
+    "OnoSums.cubic_tail",
+    "OnoSums.tail_bound",
+    "OnoSums.seventh_term",
+    "OnoSums.weight_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

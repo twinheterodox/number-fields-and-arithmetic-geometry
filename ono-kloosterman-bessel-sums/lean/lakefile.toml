@@ -1,0 +1,24 @@
+name = "ono-kloosterman-bessel-sums"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["OnoSums"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "OnoSums"
+
+[[lean_lib]]
+name = "OnoSumsSolution"
+
+[[lean_lib]]
+name = "OnoSumsChallenge"
