@@ -1,0 +1,22 @@
+name: Palomar preflight for ono kloosterman bessel sums
+
+on:
+  push:
+    branches: [palomar-preflight-onokb-ca3e91d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: ca3e91d23f43da5447c065681dbe8423cc09d224
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: onokbca3e91d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"ono-kloosterman-bessel-sums/lean","comparator_config_path":"ono-kloosterman-bessel-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
