@@ -1,0 +1,16 @@
+{
+  "challenge_module": "MockCoefficientsChallenge",
+  "solution_module": "MockCoefficientsSolution",
+  "theorem_names": [
+    "MockCoefficients.extraction",
+    "MockCoefficients.coefficient_field",
+    "MockCoefficients.classify",
+    "MockCoefficients.coefficient_test"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
