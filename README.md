@@ -8,7 +8,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 - [Ono's Kloosterman–Bessel sums are zero or transcendental](ono-kloosterman-bessel-sums/output/pdf/ono-kloosterman-bessel-sums.pdf) · [Source and checks](ono-kloosterman-bessel-sums/) · [Lean (selected results)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/ca3e91d23f43da5447c065681dbe8423cc09d224/ono-kloosterman-bessel-sums/lean/README.md)
 - [Algebraic coefficients of mock modular forms of nonpositive integral weight](mock-modular-classification/output/pdf/mock-modular-classification.pdf) · [Source and checks](mock-modular-classification/) · [Lean (selected results)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/54f792eee3e3e4528e4ee146df00d9e4d378c273/mock-modular-classification/lean/README.md)
-- [The dimension of periods and semialgebraic volumes](period-dimension/output/pdf/period-dimension.pdf) · [Research draft and checks](period-dimension/)
+- [The dimension of periods and semialgebraic volumes](period-dimension/output/pdf/period-dimension.pdf) · [Research draft and checks](period-dimension/) · [Lean (selected results)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/abb1b1eef5126f762a17c61a952d6d2876f37fa3/period-dimension/lean/README.md)
 - [Mixed derivative congruences on cyclotomic Jacobians](mixed-derivatives-on-jacobians/output/pdf/mixed-derivatives-on-jacobians.pdf) · [Source and checks](mixed-derivatives-on-jacobians/) · [Lean](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md)
 
 ## Tenth-discriminant bounds

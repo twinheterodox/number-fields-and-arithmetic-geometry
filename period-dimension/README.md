@@ -16,6 +16,14 @@ The arithmetic lower bounds use the period orbit bound in [OpenAI, Theorem 7.3](
 
 The two dimension questions differ already for π². Field operations recover it from π. Representing it as a single volume requires a third coordinate. The geometric comparison in Section 2 and the compact constructions giving the upper bounds do not use the orbit theorem.
 
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/abb1b1eef5126f762a17c61a952d6d2876f37fa3/period-dimension/lean/README.md) · [Current project](lean/README.md)
+
+Lean constructs a compact region defined by polynomial inequalities in n + 1 coordinates and proves that its volume is pi to the nth power. It also derives minimality from a bounded-degree orbit identity.
+
+The volume calculation is unconditional. Minimality uses an abstract realization predicate, acceptance of the constructed solid, and a polynomial interpolation hypothesis from slicing and the period orbit argument. The arithmetic proof of that hypothesis, the lower period fields and the modular examples remain outside the proof.
+
 ## Reproduce
 
 Run these commands from this directory. The PDF needs Python 3, pdfLaTeX with Latin Modern, AMS, mathtools, geometry, microtype and hyperref, and Poppler’s pdfinfo and pdftotext. The quadrature check needs mpmath (tested with 1.3.0). The independent interval check uses the Python standard library alone.
