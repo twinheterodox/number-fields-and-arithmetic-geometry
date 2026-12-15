@@ -1,0 +1,22 @@
+name: Palomar preflight for mock modular classification
+
+on:
+  push:
+    branches: [palomar-preflight-mockc-54f792e]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: 54f792eee3e3e4528e4ee146df00d9e4d378c273
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: mockc54f792e
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mock-modular-classification/lean","comparator_config_path":"mock-modular-classification/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
