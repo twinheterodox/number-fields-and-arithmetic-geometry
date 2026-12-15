@@ -34,6 +34,14 @@ Fixing $m=1$ leaves all these fields unchanged. At weight twelve and level one, 
 
 The transcendence results use [OpenAI's period orbit theorem](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf) as an external input. The positivity argument is independent of this theorem.
 
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/ca3e91d23f43da5447c065681dbe8423cc09d224/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
+
+Lean transfers transcendence of pi to a nonzero sum through the Fourier coefficient identity. It bounds a cubic tail and proves positivity at weight two from the stated estimates.
+
+The field, its elements, transcendence of pi over it and the Fourier identity are hypotheses. The period orbit argument, the Kloosterman and Bessel estimates supplying the bounds, and the independence and reconstruction results remain outside the proof.
+
 ## Reproduce the paper
 
 Run these commands from this directory with Python 3, SymPy, mpmath, pdfLaTeX and Poppler installed.
