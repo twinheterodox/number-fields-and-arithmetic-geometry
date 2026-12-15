@@ -541,7 +541,9 @@ The motions in Corollary~\ref{co:lower} fix the holomorphic column \(w\) as well
 From the \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/main/mock-modular-classification}{paper directory}, run \texttt{python3 checks/verify.py} with SymPy to check the Taylor identities through degree 18, the shear and column recovery, the character projections and the \(\Delta\) example through index 480.
 On December 13, 2026, an independent AI reviewer checked the mathematics and exposition of the 15-page draft and found no gap assuming the cited theorems. Corollary~\ref{co:delta} was added after that audit.\par}
 
-\newpage
+\subsection*{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/54f792eee3e3e4528e4ee146df00d9e4d378c273/mock-modular-classification/lean/README.md}{Lean formalization} checks the coefficient-field equality, classification and individual coefficient test given the expansion, polar inclusion, finite left inverse and corresponding separation hypotheses. The modular and period arguments supplying these inputs remain outside the formalization.
+
 \begin{thebibliography}{99}
 \small\setlength{\itemsep}{0.7pt}\setlength{\parsep}{0pt}
 \bibitem{Bei} A.~Beilinson, \emph{\(p\)-adic periods and derived de Rham cohomology}, \Arx{1102.1294v5}.
