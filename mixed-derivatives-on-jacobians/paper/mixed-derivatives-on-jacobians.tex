@@ -326,12 +326,12 @@ The genus-four curve \(y^2=x^9-1\) at \(p=13\) has orbit \((1,4,7)\), outside th
 A third implementation inverts \eqref{eq:abel} using divided-power arithmetic and checks the whole row of Proposition~\ref{prop:row} in both embeddings at \(11\) and \(23\). Independently, ordinary Taylor flows recover the restricted-power coefficients in genera three and seven. A direct three-variable calculation in genus seven evaluates \(D_1^{16}D_2^{16}D_4^{16}F\) at \(p=17\). Its value \(6\) agrees with the three Cartier coefficients \(9,11,2\) through \(-9\cdot11\cdot2\equiv6\bmod17\). The proof of \eqref{eq:orbit} covers all translated orders in all dimensions.
 
 \section{Lean}
-The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md}{Lean formalization} proves the iteration lemma,
-the full-period recurrence and the mixed valuation criterion.
-The applications, including both shifts at $p=11$, assume the
-operator links, the last restricted power and the starting
-contractions. Their geometric derivation and the computation
-of the long coefficient remain external.
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/926bc012e4207339fa9d85e104cd3f3555d19b37/mixed-derivatives-on-jacobians/lean/README.md}{Lean formalization} proves the valuation and residue
+formulas on the ordered divisor chart, including both shifts at $11$
+and the criterion of Theorem~3.1. It derives the operator
+identities from the curve equation and the dual fields. For the return
+coefficient it uses truncated Taylor series modulo $p^2$. The proof
+guide describes the local rings and the treatment of branch points.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0.35ex}

@@ -11,9 +11,9 @@ Theorem 1.1 gives examples in arbitrarily many independent directions. Theorem 3
 
 ## Lean formalization
 
-[Hexagon 2611.01311v1](https://hexagonmath.org/2611.01311v1) · [Proof guide and statements](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/cd22e5e306a8e139e449fddc05411756a2eac14c/mixed-derivatives-on-jacobians/lean/README.md)
+[Hexagon 2611.01311v1](https://hexagonmath.org/2611.01311v1) · [Proof guide and statements](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/926bc012e4207339fa9d85e104cd3f3555d19b37/mixed-derivatives-on-jacobians/lean/README.md)
 
-Lean proves the operator recurrence, the simultaneous valuation criterion and the two-direction formula at 11 under explicit input identities. The geometric derivation of the operator links and starting contractions, and the numerical determination of the long coefficient, remain external.
+Lean proves the valuation and residue formulas on the ordered divisor chart. It derives the operator links and starting residues from the curve equation and dual fields. A truncated Taylor calculation gives the return multiplier, including the value $4$ at $11$.
 
 ## Reproducing the results
 
