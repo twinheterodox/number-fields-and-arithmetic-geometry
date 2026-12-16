@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Mixed derivative congruences on cyclotomic Jacobians
-  description: Iteration and full-period congruences for commuting integral operators, the
-    mixed normalized residue and the exact valuation criterion under the geometric input identities
-    of the cyclotomic Jacobian paper.
+  description: Exact mixed derivative valuations and leading residues on the divisor chart of a
+    cyclotomic Jacobian. The proof derives the operator recurrence and the starting value, including
+    the two shifts at 11 and the family with arbitrarily many directions.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -27,8 +27,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-- title: Divisibility of invariant derivatives on formal groups of every height, on a question
-    of Katz
+- title: Divisibility of invariant derivatives on formal groups of every height, on a question of
+    Katz
   authors:
   - F. Alderliefste
   id: https://hexagonmath.org/pdf/2611.00938v2
@@ -49,16 +49,15 @@ sources:
   type: paper
   relationship: background
   note: Background on Jacobian formal groups and logarithms.
-- title: On the Jacobian variety of the algebraic curve y²=1−xˡ over a field of characteristic
-    p>0
+- title: On the Jacobian variety of the algebraic curve y²=1−xˡ over a field of characteristic p>0
   authors:
   - T. Honda
   id: https://ocu-omu.repo.nii.ac.jp/records/2008073
   type: paper
   relationship: background
   note: Background on these curves in prime degree.
-- title: On the formal structure of the Jacobian variety of the Fermat curve over a p-adic
-    integer ring
+- title: On the formal structure of the Jacobian variety of the Fermat curve over a p-adic integer
+    ring
   authors:
   - T. Honda
   id: https://rin.io/images/wp-content/uploads/2019/11/jacobian_of_fermat_honda.pdf
@@ -101,11 +100,11 @@ sources:
   relationship: background
   note: Comparison with Fermat Jacobians.
 status:
-  scope: Sixteen targets. Includes nonvanishing of the binomial coefficients, divisibility
-    bounds, the iteration lemma, the full-turn operator congruence, mixed propagation, and
-    the residue and valuation conclusions assuming the specified geometric identities. Also
-    includes the genus-three row and the numerical lattice at eleven under its starting and
-    operator inputs.
+  scope: Thirty-five targets cover the product family, both genus-three rows, the two shifted lattices,
+    the general orbit formula, its criterion for exact valuation, the characteristic-p derivative
+    basis, iteration and the branch triple calculation. The geometric results take integral ordered
+    chart coordinates, dual fields and a regular mark. They derive the link and contraction identities
+    used in the intermediate operator theorems.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -118,29 +117,31 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction Codex developed the proof, manuscript and verification
-      programs. Two collaborating sessions reviewed mathematics and exposition. A separate
-      AI audit reproduced the numerical examples. See https://hexagonmath.org/2611.01311v1#provenance
+    tool_setup: Under human direction Codex developed the proof, manuscript and verification programs.
+      Two collaborating sessions reviewed mathematics and exposition. A separate AI audit reproduced
+      the numerical examples. See https://hexagonmath.org/2611.01311v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Codex developed the Lean proof, including a truncated Taylor series calculation
+      of the return coefficient. Lean, Mathlib and Comparator were used to check the formalization.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first entry concerns the original mathematics, manuscript and computation. The second
+    concerns the Lean formalization. The additional manuscript audit was performed by AI. Review
+    of the Lean scope is self-assessed.
 fidelity:
-  divergences: Work in a commutative ring of integral operators with additive evaluations into
-    a coefficient ring. The last axis is l = h − 1. Short, Long, the restricted power on the
-    last axis and CartierData are hypotheses. They encode consequences of translation and of
-    Cartier contraction after applying the next derivative. The geometric realization on the
-    Jacobian, the formal group length argument, the primitive and the choice of regular mark
-    remain external. The numerical result at eleven takes the short and long multipliers and
-    the starting contraction as inputs. Taylor denominators and the coordinate computations
-    are outside the target statements. Only the separate Challenge has placeholders.
+  divergences: The coordinate model starts with the ordered divisor chart after splitting the divisor.
+    Its local rings, evaluation, unramified reductions and dual fields encode the input data. The
+    proof uses the curve equation and a Frobenius lift modulo p squared in place of the formal subgroup
+    argument. It represents primitive derivatives by taking the first derivative and records Taylor
+    valuations by the unit numerator and the factorial multiplicity. It does not construct a global
+    Picard variety or a cup product pairing, or certify the illustrative jet computations. The abstract
+    operator implications are retained alongside the geometric results. Only the independent Challenge
+    has placeholders.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The independent Challenge imports only Mathlib.
+    The scope review and statement comparison concern this formalization.
 alignment:
   namespace: MixedDerivatives
   statements:
@@ -206,6 +207,82 @@ alignment:
     status: proved
   - source: Section 1, two-parameter numerical law at eleven given links and starting residue
     lean: MixedDerivatives.eleven
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 3, terminal component and derivative basis over the kernel
+    lean: MixedDerivatives.Tower.basis_criterion
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Proposition 2.1, both rational function identities
+    lean: MixedDerivatives.Chart.rows
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, nonzero normalized binomial in the return calculation
+    lean: MixedDerivatives.return_unit
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 4, return coefficient at 11
+    lean: MixedDerivatives.long_eleven
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 1.1, shape of the orbit of powers of two
+    lean: MixedDerivatives.doubling_shape
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 2, both prime classes modulo seven
+    lean: MixedDerivatives.seven_shape
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Corollary 2.2, unit row and step multipliers
+    lean: MixedDerivatives.Shape.row_units
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 2, initial and step constants at eleven
+    lean: MixedDerivatives.eleven_constants
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 3.1, integral quotient, normalized residue and exact valuation on the chart
+    lean: MixedDerivatives.Germ.orbit_formula
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 1.1, product of the abscissas in arbitrary dimension
+    lean: MixedDerivatives.Germ.doubling_formula
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Proposition 2.1, the primitive row and factorial valuations through both endpoints
+    lean: MixedDerivatives.Germ.seven_row
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Corollary 2.2, the full lattices for the contraction and primitive
+    lean: MixedDerivatives.Germ.seven_lattice
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 1, exact valuation and first digit of the product at 11 for every pair of shifts
+    lean: MixedDerivatives.Germ.eleven_product
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Theorem 1.1, independence by pairing with the trace differentials
+    lean: MixedDerivatives.independent_directions
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 5, branch triple, quadratic periods and cubic equation
+    lean: MixedDerivatives.branch_divisor
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 5, splitting and simple quadratic roots modulo the two prime classes
+    lean: MixedDerivatives.branch_reduction
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 2, explicit short coefficients at 11
+    lean: MixedDerivatives.eleven_coeff
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 6, initial product residue at 17
+    lean: MixedDerivatives.seventeen_coeff
+    module: MixedDerivativesSolution
+    status: proved
+  - source: Section 1, arbitrarily large primes in the doubling class
+    lean: MixedDerivatives.doubling_primes
     module: MixedDerivativesSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
