@@ -22,3 +22,7 @@ name = "MockCoefficientsSolution"
 
 [[lean_lib]]
 name = "MockCoefficientsChallenge"
+
+[[lean_lib]]
+name = "OAI"
+leanOptions = { autoImplicit = false }

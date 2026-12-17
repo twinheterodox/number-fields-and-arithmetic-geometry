@@ -2,10 +2,10 @@
   "challenge_module": "MockCoefficientsChallenge",
   "solution_module": "MockCoefficientsSolution",
   "theorem_names": [
-    "MockCoefficients.extraction",
-    "MockCoefficients.coefficient_field",
-    "MockCoefficients.classify",
-    "MockCoefficients.coefficient_test"
+    "MockCoefficients.FrameSpan.denominator_theorem",
+    "MockCoefficients.Headline.classify",
+    "MockCoefficients.Headline.coefficient_rank",
+    "MockCoefficients.Headline.progression_density"
   ],
   "definition_names": [],
   "permitted_axioms": [

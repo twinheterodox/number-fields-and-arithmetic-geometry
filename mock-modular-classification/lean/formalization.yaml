@@ -1,9 +1,9 @@
 version: v0.4
 project:
-  name: Recovering a coefficient field from a finite set of rows
-  description: Lean proves the coefficient-field equality and classification for a weighted expansion
-    with a finite left inverse. It also proves a row-wise coefficient test under a parameter separation
-    hypothesis.
+  name: Algebraicity and denominators of mock modular coefficients
+  description: A proof of exponential growth of the least common denominators and conditional reductions
+    of the algebraicity criterion, two transcendence degree formulas and a progression density dichotomy
+    for scalar mock modular forms of nonpositive integral weight.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,6 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+  note: The four abstract claims at version 1. Additional inputs and the scope of each implication
+    are specified below.
 - title: Harmonic Maass forms associated with CM newforms
   authors:
   - S. Ehlen
@@ -48,59 +50,248 @@ sources:
   type: paper
   relationship: background
   note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked here.
+- title: Fourier denominators and monodromy on modular curves
+  authors:
+  - Haowu Wang
+  - Shaoyun Yi
+  - Bohan Zhang
+  id: https://hexagonmath.org/2612.01203v1
+  type: paper
+  relationship: adapts
+  note: Theorem 1.1 and Lemma 2.1 motivate the first-primitive method. The Lean proof establishes
+    the needed growth bound in this setting.
+- title: Differential operators for harmonic weak Maass forms and the vanishing of Hecke eigenvalues
+  authors:
+  - J. H. Bruinier
+  - K. Ono
+  - R. C. Rhoades
+  id: https://arxiv.org/abs/0802.0963v3
+  type: paper
+  relationship: background
+  note: Theorem 1.1 gives the Bol derivative argument used in the paper. The differential identities
+    are proved in the Lean project.
+- title: Modular forms, de Rham cohomology and congruences
+  authors:
+  - M. Kazalicki
+  - A. J. Scholl
+  id: https://arxiv.org/abs/1301.5876v2
+  type: paper
+  relationship: background
+  note: Theorem 5.1 and Remark (ii) provide background to the assumed comparison of weak forms and
+    parabolic classes.
+- title: Motives for modular forms
+  authors:
+  - A. J. Scholl
+  id: https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf
+  type: paper
+  relationship: background
+  note: Theorems 1.2.1 and 1.2.4 underlie the geometric comparison input.
+- title: Harmonic weak Maass forms of integral weight, a geometric approach
+  authors:
+  - L. Candelori
+  id: https://bpb-us-e1.wpmucdn.com/s.wayne.edu/dist/4/26/files/2018/09/HWMF-Final-1izyvzl.pdf
+  type: paper
+  relationship: background
+  note: Sections 2, 5 and 6 explain the comparison and the antiholomorphic line.
+- title: Newforms and functional equations
+  authors:
+  - W.-C. W. Li
+  id: https://doi.org/10.1007/BF01344466
+  type: paper
+  relationship: background
+  note: Newform and degeneracy-space conventions in Sections 2 and 3.
+- title: Images of adelic Galois representations for modular forms
+  authors:
+  - D. Loeffler
+  id: https://arxiv.org/abs/1411.1789v2
+  type: paper
+  relationship: background
+  note: Theorems 2.2.2 and 2.3.1 enter the paper’s joint image argument behind the degree hypothesis.
+- title: Quelques applications du théorème de densité de Chebotarev
+  authors:
+  - J.-P. Serre
+  id: https://www.numdam.org/articles/10.1007/BF02698692/
+  type: paper
+  relationship: background
+  note: Theorem 15 gives the prime estimate. The density reduction uses the resulting convergence
+    as an explicit hypothesis.
+- title: Small gaps in coefficients of L-functions and B-free numbers in short intervals
+  authors:
+  - E. Kowalski
+  - O. Robert
+  - J. Wu
+  id: https://ems.press/content/serial-article-files/38194?nt=1
+  type: paper
+  relationship: background
+  note: Equation (1.2) states the prime-counting estimate that gives reciprocal-prime convergence
+    by partial summation.
 status:
-  scope: Selected results only. 4 targets. Lean proves the coefficient-field equality and classification
-    for a weighted expansion with a finite left inverse. It also proves a row-wise coefficient test
-    under a parameter separation hypothesis. Proof placeholders occur only in the independent Challenge.
+  scope: Theorem 5 is proved at the original width without a period or denominator hypothesis beyond
+    its stated assumptions. The positive-index part of Theorem 1, the two degree conclusions of Theorem
+    2 under algebraic polar terms and the lower density dichotomy of Theorem 4 are conditional on
+    primitive period data, their joint degree and the self-twist criterion. Theorem 4 also assumes
+    Serre’s reciprocal-prime convergence. The whole-series constant term, finer field and coefficient
+    formulas, existence of the density limit for algebraic polar terms, separate lemmas and corollaries,
+    families, residue trichotomy, lower period fields and Ramanujan application are outside this
+    selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
+  main_results:
+  - declaration: MockCoefficients.FrameSpan.denominator_theorem
+    file: MockCoefficients/FrameDenominator.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: MockCoefficients.Headline.classify
+    file: MockCoefficients/HeadlineRank.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - statement: For every primitive form in this weight, a weak form with algebraic Fourier coefficients
+        in the prescribed parabolic class, an equivariant polynomial primitive of the difference
+        of differentials, and compatible comparison columns with the specified determinant and Betti
+        direction (PlaneInput).
+      source: Algebraic coefficients of mock modular forms of nonpositive integral weight, Sections
+        2–3. The realization uses Kazalicki and Scholl, Theorem 5.1, and Scholl, Theorems 1.2.1 and
+        1.2.4. The identification is assumed here.
+    - statement: For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with
+        2πi have transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+      source: Section 4 of the source paper and Monodromy and algebraic relations among periods,
+        Theorem 7.3 and Section 8.1. See also CForms.Claims.trdeg in the linked openai/math source.
+        The specialized formula is an input.
+    - statement: A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+      source: Monodromy and algebraic relations among periods, newform results. See CForms.Claims.self_twist
+        and imaginary in the linked openai/math source.
+  - declaration: MockCoefficients.Headline.coefficient_rank
+    file: MockCoefficients/HeadlineRank.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - statement: For every primitive form in this weight, a weak form with algebraic Fourier coefficients
+        in the prescribed parabolic class, an equivariant polynomial primitive of the difference
+        of differentials, and compatible comparison columns with the specified determinant and Betti
+        direction (PlaneInput).
+      source: Algebraic coefficients of mock modular forms of nonpositive integral weight, Sections
+        2–3. The realization uses Kazalicki and Scholl, Theorem 5.1, and Scholl, Theorems 1.2.1 and
+        1.2.4. The identification is assumed here.
+    - statement: For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with
+        2πi have transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+      source: Section 4 of the source paper and Monodromy and algebraic relations among periods,
+        Theorem 7.3 and Section 8.1. See also CForms.Claims.trdeg in the linked openai/math source.
+        The specialized formula is an input.
+    - statement: A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+      source: Monodromy and algebraic relations among periods, newform results. See CForms.Claims.self_twist
+        and imaginary in the linked openai/math source.
+  - declaration: MockCoefficients.Headline.progression_density
+    file: MockCoefficients/HeadlineDensity.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - statement: For every primitive form in this weight, a weak form with algebraic Fourier coefficients
+        in the prescribed parabolic class, an equivariant polynomial primitive of the difference
+        of differentials, and compatible comparison columns with the specified determinant and Betti
+        direction (PlaneInput).
+      source: Algebraic coefficients of mock modular forms of nonpositive integral weight, Sections
+        2–3. The realization uses Kazalicki and Scholl, Theorem 5.1, and Scholl, Theorems 1.2.1 and
+        1.2.4. The identification is assumed here.
+    - statement: For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with
+        2πi have transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+      source: Section 4 of the source paper and Monodromy and algebraic relations among periods,
+        Theorem 7.3 and Section 8.1. See also CForms.Claims.trdeg in the linked openai/math source.
+        The specialized formula is an input.
+    - statement: A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+      source: Monodromy and algebraic relations among periods, newform results. See CForms.Claims.self_twist
+        and imaginary in the linked openai/math source.
+    - statement: For each non-CM newform the sum of reciprocal primes with vanishing Hecke coefficient
+        converges.
+      source: Serre, Quelques applications du théorème de densité de Chebotarev, Theorem 15 with
+        the zero polynomial, by partial summation as used in Section 7. See Kowalski, Robert and
+        Wu, (1.2).
 automation:
   methods:
   - method: agent
     framework: OpenAI Codex
     models:
     - GPT-6.3-Astra max
-    tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
-      and checks. The independent review used the same model and suggested the reconstruction example.
-      See https://hexagonmath.org/2612.01764v1#provenance
+    tool_setup: Under human direction, developed the mathematics and prepared the manuscript and
+      computational checks. A separate AI review examined the earlier draft and suggested the reconstruction
+      application. That application is outside these targets. See https://hexagonmath.org/2612.01764v1#provenance
+      and ../review/README.md.
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Separate Lean formalization with Codex. Adapted a pinned Lean source selection, developed
+      proofs against Lean and Mathlib 4.36.0, prepared independent statements and ran the build,
+      axiom audit and Comparator checks with independent replay.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the
     subsequent Lean formalization.
 fidelity:
-  divergences: The expansion, inclusion of the polar field and left inverse are explicit inputs. Classification
-    uses nonmembership in the base field. The individual coefficient test uses nonmembership in the
-    field generated by all other parameters. The modular realizations, period orbit theorem, density
-    and denominator arguments remain outside the proof.
+  divergences: Theorem 5 uses a direct Taylor, determinant and Wronskian argument. The three other
+    implications require explicit comparison data and the period-degree and self-twist hypotheses.
+    The density implication also uses reciprocal-prime convergence. Establishing those inputs for
+    the geometric realizations is outside the proof. The whole-series constant term, finer field
+    and coefficient formulas, existence of the density limit for algebraic polar terms, separate
+    lemmas and corollaries, families, residue trichotomy, lower period fields and Ramanujan application
+    are outside this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Self-assessment of the exact Lean statements against version 1. The earlier manuscript audit
+    described in ../review/README.md was separate from the Lean work.
 alignment:
   namespace: MockCoefficients
   statements:
-  - source: Section 6, finite recovery by a left inverse
-    lean: MockCoefficients.extraction
+  - source: Theorem 5. Least common denominator at every cutoff and both exponential growth bounds
+      in the original width.
+    lean: MockCoefficients.FrameSpan.denominator_theorem
     module: MockCoefficientsSolution
     status: proved
-  - source: Section 6, field equality given the expansion and polar inclusion
-    lean: MockCoefficients.coefficient_field
+    hypotheses: []
+  - source: Theorem 1. Algebraicity of all positive coefficients is equivalent to algebraic polar
+      coefficients and CM for every occupied newform.
+    lean: MockCoefficients.Headline.classify
     module: MockCoefficientsSolution
-    status: proved
-  - source: Section 6, classification under nonmembership of each parameter
-    lean: MockCoefficients.classify
+    status: conditional
+    hypotheses:
+    - For every primitive form in this weight, a weak form with algebraic Fourier coefficients in
+      the prescribed parabolic class, an equivariant polynomial primitive of the difference of differentials,
+      and compatible comparison columns with the specified determinant and Betti direction (PlaneInput).
+    - For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with 2πi have
+      transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+    - A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+  - source: Theorem 2. With algebraic polar coefficients, both transcendence degrees equal the number
+      of occupied non-CM twist classes.
+    lean: MockCoefficients.Headline.coefficient_rank
     module: MockCoefficientsSolution
-    status: proved
-  - source: Section 7, vanishing test for an individual row under parameter separation
-    lean: MockCoefficients.coefficient_test
+    status: conditional
+    hypotheses:
+    - For every primitive form in this weight, a weak form with algebraic Fourier coefficients in
+      the prescribed parabolic class, an equivariant polynomial primitive of the difference of differentials,
+      and compatible comparison columns with the specified determinant and Betti direction (PlaneInput).
+    - For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with 2πi have
+      transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+    - A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+  - source: Theorem 4, lower density. In each arithmetic progression, all positive coefficients are
+      algebraic or the transcendental ones have positive lower relative density.
+    lean: MockCoefficients.Headline.progression_density
     module: MockCoefficientsSolution
-    status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+    status: conditional
+    hypotheses:
+    - For every primitive form in this weight, a weak form with algebraic Fourier coefficients in
+      the prescribed parabolic class, an equivariant polynomial primitive of the difference of differentials,
+      and compatible comparison columns with the specified determinant and Betti direction (PlaneInput).
+    - For s pairwise twist-inequivalent non-CM newforms, the chosen period entries with 2πi have
+      transcendence degree 1 + 3s over the algebraic numbers (degreeInput).
+    - A nontrivial Dirichlet self-twist implies the existence of an odd quadratic self-twist.
+    - For each non-CM newform the sum of reciprocal primes with vanishing Hecke coefficient converges.
+acknowledgements: Prepared with Codex, Lean, Mathlib and selected Apache-2.0 modules from openai/math.
+related_formalizations:
+- id: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence
+  relationship: adapts
+  note: The Apache-2.0 OAI source selection supplies results on modular curves, Galois action, Fourier
+    expansions and normalized newforms. See PROVENANCE.md for the adapted files. GroupClaims provides
+    the formulation of period inputs only.
