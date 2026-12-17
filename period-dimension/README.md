@@ -18,7 +18,7 @@ The two dimension questions differ already for π². Field operations recover it
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/23540ef06c28b8ad7f7848f068a6c7b9d07dcffe/period-dimension/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/391cb07cd48163fc94178bdf94159166f5256f40/period-dimension/lean/README.md) · [Current project](lean/README.md)
 
 Lean proves the compact upper bound for every positive integer $n$. It gives integer polynomials defining the solid in $n+1$ coordinates and proves that the volume is $\pi^n$.
 
