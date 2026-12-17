@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: Field separation and tail bounds for Ono sums
-  description: Lean transfers transcendence of pi to a nonzero sum through the Fourier coefficient
-    identity. It bounds a cubic tail and proves positivity at weight two from the stated estimates.
+  name: Separation and positivity for Ono’s Kloosterman–Bessel sums
+  description: A conditional proof of transcendence for nonzero sums of either sign over the joint
+    Fourier coefficient field, with positivity for modified sums at divisible indices.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -24,20 +24,21 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+  note: Theorems 1 and 2 and Lemma 3, with the precise extra inputs recorded below.
 - title: On coefficients of Poincaré series and single-valued periods of modular forms
   authors:
   - T. J. Fonseca
   id: https://arxiv.org/abs/1912.02277v2
   type: paper
   relationship: background
-  note: Period and coefficient comparison behind the expansion used in the paper.
+  note: Proposition 3.6 and the inclusion from Theorem 9.3 are external inputs.
 - title: Monodromy and algebraic relations among periods
   authors:
   - OpenAI
   id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026
   type: paper
   relationship: background
-  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked here.
+  note: Theorem 7.3 with §8.1 supplies the orbit input for the systems, duals and Tate line.
 - title: Twisted Linnik implies optimal covering exponent for S³
   authors:
   - T. D. Browning
@@ -46,17 +47,96 @@ sources:
   id: https://arxiv.org/abs/1609.06097v2
   type: paper
   relationship: background
-  note: Input to the estimates preceding the positivity comparison.
+  note: The Weil estimate in (3.1) is used for positivity in weight two.
+- title: Motives for modular forms
+  authors:
+  - A. J. Scholl
+  id: https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf
+  type: paper
+  relationship: background
+  note: Theorems 1.2.1 and 1.2.4, and §1.3 underlie the geometric realization in higher weight.
+- title: Algebraicity of harmonic Maass forms
+  authors:
+  - K. Ono
+  id: https://uva.theopenscholar.com/files/ken-ono/files/110.pdf
+  type: paper
+  relationship: background
+  note: Problem 2 on page 8 poses the irrationality question.
 status:
-  scope: Selected results only. 6 targets. Lean transfers transcendence of pi to a nonzero sum through
-    the Fourier coefficient identity. It bounds a cubic tail and proves positivity at weight two from
-    the stated estimates. Proof placeholders occur only in the independent Challenge.
+  scope: Theorems 1 and 2 and the central argument of Lemma 3 are conditional reductions. The proof
+    separates π by moving the Tate coordinate under finite period orbits. The applications use the
+    single-valued realization and Fourier formulas of Fonseca. Positivity has no period hypothesis
+    and uses the Weil bound only in weight two. The finite vanishing test, parity examples, parameter
+    counts and sharing, field intersections, reconstruction at fixed index, Fonseca’s prediction
+    for individual coefficients and diagonal nonvanishing are outside this selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
+  main_results:
+  - declaration: OnoSums.central
+    file: OnoSums/Central.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id001
+      statement: Every finite set of comparison matrices and rational involutions has a complex
+        linear space of directions (X,a) stable under (CXC,a) with a surjective Tate differential.
+        Polynomial relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X),
+        exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to
+        the systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+  - declaration: OnoSums.separation_pi
+    file: OnoSums/Separation.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - &id002
+      statement: For each weight and level, the coefficient field of both signs lies in the field
+        of entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl,
+        Theorems 1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+  - declaration: OnoSums.nonzero_sums
+    file: OnoSums/Separation.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - &id003
+      statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1),
+        including the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
+  - declaration: OnoSums.ono
+    file: OnoSums/Positive.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - *id003
+  - declaration: OnoSums.positive
+    file: OnoSums/Positive.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id004
+      statement: Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus
+        j is at most τ(j) √(j gcd(a,b,j)) for all positive a,b,j.
+      source: Browning, Vinay Kumaraswamy and Steiner, arXiv 1609.06097v2, (3.1).
+  - declaration: OnoSums.level_one
+    file: OnoSums/Positive.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
 automation:
   methods:
   - method: agent
@@ -64,49 +144,93 @@ automation:
     models:
     - GPT-6.3-Astra max
     tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
-      and checks. The independent review used the same model and contributed a corollary and the direct
-      weight-two argument. See https://hexagonmath.org/2612.01793v1#provenance
+      and checks. The independent review used the same model and contributed a corollary and the
+      direct weight-two argument. See https://hexagonmath.org/2612.01793v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Separate development of the Lean proofs with Codex, Lean and Mathlib 4.36.0. Independent
+      statements, strict build, axiom audit, Comparator and independent replay.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the
     subsequent Lean formalization.
 fidelity:
-  divergences: The field, its elements, transcendence of pi over it and the Fourier identity are hypotheses.
-    The period orbit argument, the Kloosterman and Bessel estimates supplying the bounds, and the
-    independence and reconstruction results remain outside the proof.
+  divergences: The orbit and realization data and the Fourier formulas remain external. The positivity
+    proof takes the Weil bound in weight two and uses a divisor-pair injection to estimate the series.
+    The finite vanishing test, parity examples, parameter counts and sharing, field intersections,
+    reconstruction at fixed index, Fonseca’s prediction for individual coefficients and diagonal
+    nonvanishing are outside this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Self-assessment of the six statements against Hexagon 2612.01793v1. The independent manuscript
+    audit is separate from Lean verification.
 alignment:
   namespace: OnoSums
   statements:
-  - source: Section 2, separation given the Fourier relation and transcendence of pi
-    lean: OnoSums.separation
+  - source: Lemma 3. Transcendence of π over all single-valued matrix entries in a family.
+    lean: OnoSums.central
     module: OnoSumsSolution
-    status: proved
-  - source: Section 3, telescoping finite bound
-    lean: OnoSums.cubic_partial
+    status: conditional
+    hypotheses:
+    - Every finite set of comparison matrices and rational involutions has a complex linear space
+      of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial relations
+      on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+  - source: Theorem 2. Transcendence of π over the joint coefficient field for both signs and all
+      weights and levels in the question.
+    lean: OnoSums.separation_pi
     module: OnoSumsSolution
-    status: proved
-  - source: Section 3, cubic majorant at most one quarter
-    lean: OnoSums.cubic_tail
+    status: conditional
+    hypotheses:
+    - Every finite set of comparison matrices and rational involutions has a complex linear space
+      of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial relations
+      on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+    - For each weight and level, the coefficient field of both signs lies in the field of entries
+      of QCP for the given comparison data.
+  - source: Theorem 2. Transcendence of each nonzero ordinary or modified sum over the joint coefficient
+      field.
+    lean: OnoSums.nonzero_sums
     module: OnoSumsSolution
-    status: proved
-  - source: Section 3, comparison for nonnegative series with powers at least three
-    lean: OnoSums.tail_bound
+    status: conditional
+    hypotheses:
+    - Every finite set of comparison matrices and rational involutions has a complex linear space
+      of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial relations
+      on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+    - For each weight and level, the coefficient field of both signs lies in the field of entries
+      of QCP for the given comparison data.
+    - The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including the
+      ordinary diagonal term and regularized weight two.
+  - source: Theorem 1. For all positive indices and levels and all even weights at least two, a
+      nonzero modified sum is transcendental.
+    lean: OnoSums.ono
     module: OnoSumsSolution
-    status: proved
-  - source: Section 3, seventh-order term against the linear estimate
-    lean: OnoSums.seventh_term
+    status: conditional
+    hypotheses:
+    - Every finite set of comparison matrices and rational involutions has a complex linear space
+      of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial relations
+      on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+    - For each weight and level, the coefficient field of both signs lies in the field of entries
+      of QCP for the given comparison data.
+    - The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including the
+      ordinary diagonal term and regularized weight two.
+  - source: Theorem 1. The modified sum is positive when the level divides both indices.
+    lean: OnoSums.positive
     module: OnoSumsSolution
-    status: proved
-  - source: Section 3, weight-two positivity from the three bounds
-    lean: OnoSums.weight_two
+    status: conditional
+    hypotheses:
+    - Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus j is at most
+      τ(j) √(j gcd(a,b,j)) for all positive a,b,j.
+  - source: Theorem 1. Every modified sum at level one is transcendental.
+    lean: OnoSums.level_one
     module: OnoSumsSolution
-    status: proved
+    status: conditional
+    hypotheses:
+    - Every finite set of comparison matrices and rational involutions has a complex linear space
+      of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial relations
+      on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+    - For each weight and level, the coefficient field of both signs lies in the field of entries
+      of QCP for the given comparison data.
+    - The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including the
+      ordinary diagonal term and regularized weight two.
+    - Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus j is at most
+      τ(j) √(j gcd(a,b,j)) for all positive a,b,j.
 acknowledgements: Prepared with Codex using Lean and Mathlib.
