@@ -7,5 +7,10 @@
   "title": "Algebraic coefficients of mock modular forms of nonpositive integral weight",
   "passes": 3,
   "shell_escape": false,
-  "status": "passed"
+  "status": "passed",
+  "internal_links_checked": 124,
+  "source_sha256": "538af05c4946f892e681431fa928efa6e473b1dd7fc74c03968bf57be2f22980",
+  "pdf_sha256": "16de2be6c42b1042528bf7f3e4b617b8c336788857f5bb5c91723005e0aeb2d5",
+  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/ddbfb066106c4ba59f48f2257407a79a05bb3c96/mock-modular-classification/lean/README.md",
+  "lean_link_page": 16
 }
