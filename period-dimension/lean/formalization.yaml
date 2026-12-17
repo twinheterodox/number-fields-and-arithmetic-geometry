@@ -1,9 +1,8 @@
 version: v0.4
 project:
-  name: A compact solid of volume pi to the nth power
-  description: Lean constructs a compact region defined by polynomial inequalities in n + 1 coordinates
-    and proves that its volume is pi to the nth power. It also derives minimality from a bounded-degree
-    orbit identity.
+  name: A compact solid of volume π^n and the period obstruction
+  description: Lean constructs a compact basic closed solid of volume π^n and proves a weight obstruction
+    to representing π^n as a linear combination of periods under explicit orbit and weight hypotheses.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,6 +24,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+  note: Theorem 1, upper bound, and the linear obstruction of Section 4 with the hypotheses specified
+    below.
 - title: Degrees of periods
   authors:
   - J. Wan
@@ -52,7 +53,8 @@ sources:
   id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026
   type: paper
   relationship: background
-  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked here.
+  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked
+    here.
 - title: A relative Schanuel theorem over fields of periods
   authors:
   - C. D. Long
@@ -61,17 +63,71 @@ sources:
   type: paper
   relationship: background
   note: Background for relative periods outside the volume calculation.
+- title: Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler varieties
+  authors:
+  - Zhichao Tang
+  - Haitao Zou
+  id: https://www.math.uni-bielefeld.de/~hzou/assets/pdf/MTHK.pdf
+  type: paper
+  relationship: background
+  note: Definition 4.2.2 and Proposition 4.2.3 give the Sen operator input.
+- title: p-adic periods and derived de Rham cohomology
+  authors:
+  - A. Beilinson
+  id: https://arxiv.org/abs/1102.1294v5
+  type: paper
+  relationship: background
+  note: Theorem 3.6 on comparison, used in the weight argument of Section 3.
 status:
-  scope: Selected results only. 7 targets. Lean constructs a compact region defined by polynomial
-    inequalities in n + 1 coordinates and proves that its volume is pi to the nth power. It also derives
-    minimality from a bounded-degree orbit identity. Proof placeholders occur only in the independent
-    Challenge.
+  scope: The compact upper bound for π^n is proved as stated. The linear obstruction uses a matrix
+    coefficient identity and a common weight operator. The Tate application excludes π^n from the
+    lower period span under finite orbit and weight conditions. The geometric comparison, slicing
+    and resolution, minimality for arbitrary semialgebraic volumes including the plane problem,
+    converse realization, field tower, iterated integrals, modular applications and Ramanujan critical
+    values are outside this release.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
+  main_results:
+  - declaration: PeriodDimension.upper
+    file: PeriodDimension/Region.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: PeriodDimension.linear
+    file: PeriodDimension/Spectral.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - statement: For every group element a nonzero matrix coefficient of the simple representation
+        is a linear functional of the lower representation matrix.
+      source: Equation (O) in Section 3 from the period orbit theorem, Theorem 7.3. Section 4 supplies
+        the matrix coefficient interpretation. The Tate application derives this identity.
+    - statement: The joint span of the two representations contains a common operator pair. On the
+        lower system the operator has a spanning family of eigenvectors of weights 0 through d.
+      source: Tang and Zou, Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler
+        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section
+        3 of the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
+        and comparison are external.
+  - declaration: PeriodDimension.pi_obstruction
+    file: PeriodDimension/Tate.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - statement: On each finite set of entries, common comparison data preserve all algebraic polynomial
+        relations under the joint group action. The entries transform by linear forms on the representation
+        matrices and π by the Tate character.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of equation (O) of the paper.
+    - statement: The joint span of the two representations contains a common operator pair. On the
+        lower system the operator has a spanning family of eigenvectors of weights 0 through d.
+        The Tate system of exponent n has operator n times the identity.
+      source: Tang and Zou, Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler
+        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section
+        3 of the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
+        and comparison are external.
 automation:
   methods:
   - method: agent
@@ -83,49 +139,48 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Separate development of the Lean proofs with Codex, Lean and Mathlib 4.36.0. Independent
+      statements, strict build, axiom audit, Comparator and independent replay.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the
     subsequent Lean formalization.
 fidelity:
-  divergences: The volume calculation is unconditional. Minimality uses an abstract realization predicate,
-    acceptance of the constructed solid, and a polynomial interpolation hypothesis from slicing and
-    the period orbit argument. The arithmetic proof of that hypothesis, the lower period fields and
-    the modular examples remain outside the proof.
+  divergences: The proof uses a polynomial in the joint operator in place of the subquotient argument.
+    The Tate result uses external orbit and weight data. The geometric comparison, slicing and resolution,
+    minimality for arbitrary semialgebraic volumes including the plane problem, converse realization,
+    field tower, iterated integrals, modular applications and Ramanujan critical values are outside
+    this release.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Self-assessment of the three statements against Hexagon 2612.01747v1. The independent manuscript
+    audit is separate from Lean verification.
 alignment:
   namespace: PeriodDimension
   statements:
-  - source: Section 1, one-variable integral by the arctangent
-    lean: PeriodDimension.unit_integral
+  - source: Theorem 1, upper bound. A compact basic closed solid of volume π^n in n+1 real coordinates.
+    lean: PeriodDimension.upper
     module: PeriodDimensionSolution
     status: proved
-  - source: Section 1, product integral on the unit cube
-    lean: PeriodDimension.product_integral
+  - source: Section 4, linear obstruction. The eigenvalues on the simple representation lie in the
+      lower weight interval.
+    lean: PeriodDimension.linear
     module: PeriodDimensionSolution
-    status: proved
-  - source: Section 1, polynomial inequality for the subgraph
-    lean: PeriodDimension.polynomial_region
+    status: conditional
+    hypotheses:
+    - For every group element a nonzero matrix coefficient of the simple representation is a linear
+      functional of the lower representation matrix.
+    - The joint span of the two representations contains a common operator pair. On the lower system
+      the operator has a spanning family of eigenvectors of weights 0 through d.
+  - source: Section 4, Tate application. For d<n, π^n lies outside the algebraic linear span of
+      entries with the finite system data.
+    lean: PeriodDimension.pi_obstruction
     module: PeriodDimensionSolution
-    status: proved
-  - source: Section 1, compactness of the solid
-    lean: PeriodDimension.compact_solid
-    module: PeriodDimensionSolution
-    status: proved
-  - source: Section 1, exact volume in dimension n + 1
-    lean: PeriodDimension.exact_volume
-    module: PeriodDimensionSolution
-    status: proved
-  - source: Section 4, obstruction to interpolation by lower weights
-    lean: PeriodDimension.weight_obstruction
-    module: PeriodDimensionSolution
-    status: proved
-  - source: Section 4, least positive dimension from realization and bounded weights
-    lean: PeriodDimension.least_dimension
-    module: PeriodDimensionSolution
-    status: proved
+    status: conditional
+    hypotheses:
+    - On each finite set of entries, common comparison data preserve all algebraic polynomial relations
+      under the joint group action. The entries transform by linear forms on the representation
+      matrices and π by the Tate character.
+    - The joint span of the two representations contains a common operator pair. On the lower system
+      the operator has a spanning family of eigenvectors of weights 0 through d. The Tate system
+      of exponent n has operator n times the identity.
 acknowledgements: Prepared with Codex using Lean and Mathlib.

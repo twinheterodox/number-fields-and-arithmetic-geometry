@@ -2,13 +2,9 @@
   "challenge_module": "PeriodDimensionChallenge",
   "solution_module": "PeriodDimensionSolution",
   "theorem_names": [
-    "PeriodDimension.unit_integral",
-    "PeriodDimension.product_integral",
-    "PeriodDimension.polynomial_region",
-    "PeriodDimension.compact_solid",
-    "PeriodDimension.exact_volume",
-    "PeriodDimension.weight_obstruction",
-    "PeriodDimension.least_dimension"
+    "PeriodDimension.upper",
+    "PeriodDimension.linear",
+    "PeriodDimension.pi_obstruction"
   ],
   "definition_names": [],
   "permitted_axioms": [
