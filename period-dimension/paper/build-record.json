@@ -7,5 +7,10 @@
   "title": "The dimension of periods and semialgebraic volumes",
   "passes": 3,
   "shell_escape": false,
-  "status": "passed"
+  "status": "passed",
+  "internal_links_checked": 102,
+  "source_sha256": "10ab98f3218615534bc85cc3598f026496b7e01127d5a2a1000cd89c13aa28db",
+  "pdf_sha256": "af02dea4e2006b751d0a9da5ad50c1a7cf7bf941e5636dd5cebb2a13bcaecbce",
+  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/23540ef06c28b8ad7f7848f068a6c7b9d07dcffe/period-dimension/lean/README.md",
+  "lean_link_page": 19
 }

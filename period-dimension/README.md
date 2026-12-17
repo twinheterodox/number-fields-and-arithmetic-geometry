@@ -18,11 +18,11 @@ The two dimension questions differ already for π². Field operations recover it
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/abb1b1eef5126f762a17c61a952d6d2876f37fa3/period-dimension/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/23540ef06c28b8ad7f7848f068a6c7b9d07dcffe/period-dimension/lean/README.md) · [Current project](lean/README.md)
 
-Lean constructs a compact region defined by polynomial inequalities in n + 1 coordinates and proves that its volume is pi to the nth power. It also derives minimality from a bounded-degree orbit identity.
+Lean proves the compact upper bound for every positive integer $n$. It gives integer polynomials defining the solid in $n+1$ coordinates and proves that the volume is $\pi^n$.
 
-The volume calculation is unconditional. Minimality uses an abstract realization predicate, acceptance of the constructed solid, and a polynomial interpolation hypothesis from slicing and the period orbit argument. The arithmetic proof of that hypothesis, the lower period fields and the modular examples remain outside the proof.
+The arithmetic argument for the lower bound is conditional. Lean proves a linear obstruction and excludes $\pi^n$ from a span of periods under finite orbit and weight hypotheses. The geometric presentations and the passage from volumes to periods remain outside Lean. This leaves the general minimality and area assertions, the period fields and the modular examples outside this formalization.
 
 ## Reproduce
 
