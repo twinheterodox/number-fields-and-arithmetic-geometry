@@ -36,11 +36,13 @@ The transcendence results use [OpenAI's period orbit theorem](https://github.com
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/ca3e91d23f43da5447c065681dbe8423cc09d224/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/42ff04e82b3b4e9b5698a95c3c9a3bd044a71f07/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
 
-Lean transfers transcendence of pi to a nonzero sum through the Fourier coefficient identity. It bounds a cubic tail and proves positivity at weight two from the stated estimates.
+Lean proves positivity when the level divides both indices. Only weight two needs the Weil bound. The proof derives the divisor estimates and series bounds.
 
-The field, its elements, transcendence of pi over it and the Fourier identity are hypotheses. The period orbit argument, the Kloosterman and Bessel estimates supplying the bounds, and the independence and reconstruction results remain outside the proof.
+For the transcendence results, Lean proves that π is transcendental over the joint coefficient field using finite period orbits and a realization of the coefficients. Fonseca’s Fourier identities then give the conclusions for the nonzero sums. The guide spells out the external hypotheses for each result.
+
+The vanishing test, independence, parameter counts, field intersections, prediction for individual coefficients, diagonal nonvanishing and reconstruction are outside this selection.
 
 ## Reproduce the paper
 
