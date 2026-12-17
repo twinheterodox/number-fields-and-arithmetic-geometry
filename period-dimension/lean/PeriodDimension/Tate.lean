@@ -13,10 +13,8 @@ abbrev EvalPair := Subalgebra A (ℂ × ℂ)
 abbrev MatEnd (m : ℕ) := Module.End ℂ (Fin m → ℂ)
 variable {G ι : Type} [Group G]
 
-def tate (χ : G →* ℂ) (n : ℕ) : G →* Module.End ℂ ℂ where
-  toFun g := (χ g)^n • 1
-  map_one' := by simp
-  map_mul' g h := by simp [mul_pow, smul_smul, mul_comm]
+def tate (χ : G →* ℂ) (n : ℕ) : G →* Module.End ℂ ℂ :=
+  (algebraMap ℂ (Module.End ℂ ℂ)).toMonoidHom.comp (χ ^ n)
 
 theorem line_cyclic (ρ : G →* Module.End ℂ ℂ) : cyclic ρ := by
   intro v hv
@@ -59,7 +57,8 @@ theorem move_sum {z : ι → ℂ} (u : ι →₀ A) {m : ℕ} (σ : G →* MatEn
     · rw [Prod.snd_sum, LinearMap.sum_apply]; rfl
   rw [e] at pair
   apply pair_eq hr _ pair
-  simpa [tate, mul_pow, smul_eq_mul] using R.pow_mem hp n
+  change ((π:ℂ)^n, (χ g)^n * (π:ℂ)^n) ∈ R
+  simpa [mul_pow] using R.pow_mem hp n
 
 /-- The Tate obstruction in the algebraic linear span, for any family. -/
 theorem pi_obstruction (z : ι → ℂ) (d n : ℕ) (h : d < n) (hs : systems z d n) :

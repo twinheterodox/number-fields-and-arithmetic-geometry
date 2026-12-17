@@ -75,10 +75,8 @@ abbrev MatEnd (m : ℕ) := Module.End ℂ (Fin m → ℂ)
 
 variable {G ι : Type} [Group G]
 
-def tate (χ : G →* ℂ) (n : ℕ) : G →* Module.End ℂ ℂ where
-  toFun g := (χ g)^n • 1
-  map_one' := by simp
-  map_mul' g h := by simp [mul_pow, smul_smul, mul_comm]
+def tate (χ : G →* ℂ) (n : ℕ) : G →* Module.End ℂ ℂ :=
+  (algebraMap ℂ (Module.End ℂ ℂ)).toMonoidHom.comp (χ ^ n)
 
 def relations (R : EvalPair) : Prop := ∀ p ∈ R, p.1 = 0 → p.2 = 0
 
