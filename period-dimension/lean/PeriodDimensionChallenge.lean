@@ -36,7 +36,7 @@ def basicClosed {n : ℕ} (K : Set (Point n)) : Prop :=
   ∃ S : Finset (MvPolynomial (Option (Fin n)) ℤ),
     ∀ p, p ∈ K ↔ ∀ q ∈ S, aeval (coord p) q ≤ (0 : ℝ)
 
-/-- Theorem 1, upper bound. A compact basic closed solid in n+1 real coordinates. -/
+/-- Theorem 1.1, upper bound. A compact basic closed solid in n+1 real coordinates. -/
 theorem upper (n : ℕ) :
     basicClosed (solid n) ∧ IsCompact (solid n) ∧
       volume (solid n) = ENNReal.ofReal (π^n) := by

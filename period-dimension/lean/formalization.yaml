@@ -24,7 +24,7 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Theorem 1, upper bound, and the linear obstruction of Section 4 with the hypotheses specified
+  note: Theorem 1.1, upper bound, and the linear obstruction of Section 4 with the hypotheses specified
     below.
 - title: Degrees of periods
   authors:
@@ -157,7 +157,7 @@ review:
 alignment:
   namespace: PeriodDimension
   statements:
-  - source: Theorem 1, upper bound. A compact basic closed solid of volume π^n in n+1 real coordinates.
+  - source: Theorem 1.1, upper bound. A compact basic closed solid of volume π^n in n+1 real coordinates.
     lean: PeriodDimension.upper
     module: PeriodDimensionSolution
     status: proved
