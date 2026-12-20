@@ -18,11 +18,11 @@ The two dimension questions differ already for π². Field operations recover it
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/391cb07cd48163fc94178bdf94159166f5256f40/period-dimension/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/b511a7f4f2473f233c7411c4f8c5ab29d445658f/period-dimension/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves the compact upper bound for every positive integer $n$. It gives integer polynomials defining the solid in $n+1$ coordinates and proves that the volume is $\pi^n$.
+Lean constructs the compact solid of volume $\pi^n$ unconditionally. Under the comparison and weight hypotheses in the guide, it proves the minimum $n+1$ even for unbounded sets of finite volume. This rules out an area of $\pi^2$ in the plane.
 
-The arithmetic argument for the lower bound is conditional. Lean proves a linear obstruction and excludes $\pi^n$ from a span of periods under finite orbit and weight hypotheses. The geometric presentations and the passage from volumes to periods remain outside Lean. This leaves the general minimality and area assertions, the period fields and the modular examples outside this formalization.
+The conditional proofs also give the infinite independent sequence after adjoining curve integrals, the field and parity results for the eleven critical values of Ramanujan’s form, and the effective-period criterion with exact minimum twelve at the last value. The [guide](lean/README.md) specifies the geometric, period, modular and elliptic integral inputs to each result. The arbitrary-twist formula, additional relations and examples lie outside this selection.
 
 ## Reproduce
 

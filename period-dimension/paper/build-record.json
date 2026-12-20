@@ -9,8 +9,8 @@
   "shell_escape": false,
   "status": "passed",
   "internal_links_checked": 102,
-  "source_sha256": "fab921d7adab3fde36a03233e8d43f672d46e93c0665f1623705682310e3d5a9",
-  "pdf_sha256": "52230ceb3c1ce979f1905e78619b6d663db7d52bc90e95b4913fbeda1b77b405",
-  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/391cb07cd48163fc94178bdf94159166f5256f40/period-dimension/lean/README.md",
+  "source_sha256": "c5f586f95ebacef197b5325953ae6fd53a6262a19c2098eec14de29fdcbb3b74",
+  "pdf_sha256": "5f9cabb184271d4bf3753fc38de971b78e786c4d1dfa01dcb95e3796edc6ef59",
+  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/b511a7f4f2473f233c7411c4f8c5ab29d445658f/period-dimension/lean/README.md",
   "lean_link_page": 19
 }
