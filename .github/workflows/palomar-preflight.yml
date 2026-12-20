@@ -1,0 +1,22 @@
+name: Palomar preflight for elliptic-prime-products
+
+on:
+  push:
+    branches: [palomar-preflight-chain-2cd01a2]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: 2cd01a2b180bc51207f46bc640e513178f282f5d
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain2cd01a2
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"elliptic-prime-products/lean","comparator_config_path":"elliptic-prime-products/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
