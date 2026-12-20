@@ -1,8 +1,8 @@
-# Separation and positivity for Ono’s Kloosterman–Bessel sums
+# Transcendence, vanishing and fields of Ono’s Kloosterman–Bessel sums
 
 [Hexagon 2612.01793v1](https://hexagonmath.org/2612.01793v1) · [Manuscript](../output/pdf/ono-kloosterman-bessel-sums.pdf) · [Independent statements](OnoSumsChallenge.lean) · [Solution](OnoSumsSolution.lean) · [Metadata](formalization.yaml)
 
-The formalization gives conditional proofs of Theorems 1 and 2 and the central argument of Lemma 3. It includes even weight two. The [six statements](comparator.json) isolate the external inputs used for each conclusion.
+**Conditional reduction.** The [twelve statements](comparator.json) cover the principal results of the abstract. The last six are proved in [Answer.lean](OnoSums/Answer.lean). The table lists which hypotheses enter each proof. The references in the [metadata](formalization.yaml) identify their sources and the specializations used here.
 
 | Claim | Conclusion | External inputs |
 | --- | --- | --- |
@@ -12,6 +12,12 @@ The formalization gives conditional proofs of Theorems 1 and 2 and the central a
 | [Theorem 1](OnoSums/Positive.lean) · `ono` | Every nonzero modified sum in Ono’s question is transcendental over the rationals. | Orbits, realization and Fourier expansion |
 | [Theorem 1](OnoSums/Positive.lean) · `positive` | The modified sum is positive if the level divides both positive indices. | Weil bound in weight two only |
 | [Theorem 1](OnoSums/Positive.lean) · `level_one` | All modified sums at level one are transcendental. | Orbits, realization, Fourier expansion and the Weil bound in weight two |
+| Theorem 4 · `first_rows` | At first index one all four fields are unchanged. Each sum field recovers π. | Basis, Fourier expansion and cusp expansions |
+| Theorem 4 · `field_degrees` | Six degrees, pure transcendence and two intersections for any nonempty finite list. | Comparison data below, Fourier expansion and cusp expansions |
+| Theorem 4 · `sums_independence` | Linear independence is equivalent to algebraic independence for modified sums, also for both signs at one weight. | Comparison data and Fourier expansion |
+| Corollary 10 · `fonseca_prediction` | Each nonzero positive-index coefficient is transcendental over $A(\pi)$. | Comparison data |
+| Corollary 10 · `diagonal_ordinary` | Each diagonal ordinary sum is nonzero and transcendental over the joint coefficient field. | Comparison data and Fourier expansion |
+| §9 · `vanishing_test` | A modified sum is zero exactly when all entries in its finite algebraic row are zero. | Comparison data and Fourier expansion |
 
 ## What enters the proof
 
@@ -28,7 +34,39 @@ The [definitions](OnoSums/Sums.lean) use positive indices $m,n$, level $N>0$ and
 
 [Reduction of units](OnoSums/Scale.lean) preserves averages. [The divisor estimate](OnoSums/Divisor.lean) encodes two divisors of the same integer by four positive factors. A telescoping bound gives $\sum_{j\ge1}\tau(j)^2/j^{3/2}\le81$. The [Bessel estimates](OnoSums/Bessel.lean) and [tail comparison](OnoSums/Dominance.lean) then prove positivity. In weight two the seventh-degree term controls the additional linear tail.
 
-The selection excludes the finite vanishing test, parity examples, parameter counts, field intersections, recovery at fixed index, Fonseca’s prediction for individual positive coefficients and the diagonal nonvanishing result. See the [source notes](../sources/README.md) for the broader paper.
+## Reading the new results
+
+Write $A$ for the algebraic numbers in $\mathbb C$. For a nonempty finite list of weights and levels, $u$ counts non-CM twist classes across the list and $h$ counts distinct CM fields. All embeddings are included. An old copy retains the parameters of its primitive form. In [FieldTable](OnoSumsChallenge.lean), each entry asserts both the degree over $A$ and generation by an algebraically independent family.
+
+| Field | Ordinary | Modified | Compositum |
+| --- | --- | --- | --- |
+| Fourier coefficients | $u+h$ | $u$ | $2u+h$ |
+| Bessel sums | $u+h+1$ | $u+1$ | $2u+h+1$ |
+
+The two coefficient fields intersect in $A$ and the two sum fields in $A(\pi)$. Each sum field is obtained from its coefficient field by adjoining $\pi$. The Boolean `first` selects all positive first indices when false and only one when true. Empty cusp spaces are allowed. For an individual coefficient or diagonal sum choose the singleton list with its weight and level.
+
+### What the comparison data supply
+
+In the table, **comparison data** include the finite period orbits and coefficient realization above, the basis below, and the three groups of hypotheses on twists, CM periods and group actions. The independent [Challenge](OnoSumsChallenge.lean) spells out all of them, including the coordinate identities required to apply the cited results. Constructing these data for modular forms remains external.
+
+* **Basis.** [BasisData](OnoSums/Basis.lean) takes algebraic oldform Fourier rows $u_n$ which separate forms, common parameters $t,\beta$ on copies with the same good eigenvalues, a normalized copy per block and a perfect self-adjoint pairing matrix $M$. The positive and negative rows are $u_n\lambda_m$ and $H_{mn}+u_n w_m$, with algebraic weak representatives $H_m$ of coordinates $\mu_m,\nu_m$. In addition to $Q_1=(k-2)!u_1$, it takes the Petersson identity $Q_m=-MT^{-1}\lambda_m$ and Betti conjugacy $(\mu_m+w_m,\nu_m)_i=-\lambda_{mi}(\beta_i,1)/t_i$. See [Stein, Theorem 9.4](https://wstein.org/msri06/refs/stein-book-on-modular-forms.pdf), [Diamond and Im, §§6.2–6.3](https://wstein.org/msri06/stein/Diamond-Im-Modular_forms_and_modular_curves.pdf) and [Fonseca, Corollaries 5.4 and 6.5, Propositions 6.3 and 7.7 and (9.3)](https://arxiv.org/abs/1912.02277v2).
+* **Twists.** The partition specifies the classes, fields and representatives. [Pullback](OnoSums/Pullback.lean) takes the normalized Hecke recurrence, quadratic character and projected translations, including the odd CM self-twist. The second columns are algebraic, conjugation reverses translation, and in the desired good eigenspace a square-invariant combination projects to its first coefficient on the undilated copy. These are coordinate hypotheses from the quotient and pullback in Fonseca §§5–6, multiplicity one in Diamond and Im §6.3 and the character description in [Loeffler §§2.2–2.4](https://arxiv.org/abs/1411.1789v2).
+* **CM periods.** For each field fix a common nonzero period $\Omega$. [LatticeData](OnoSums/Lattices.lean) takes the ideal expansion with an integral quadratic norm, finite character and additive phase, the scaled kernel series on residue fibres, analytic continuations to $\ell=k-1$ and algebraic class factors and scaled torsion values there. See [Ehlen, Li and Schwagenscheidt §2.2](https://arxiv.org/abs/2210.07341v2) and [Bannai and Kobayashi, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11](https://arxiv.org/abs/math/0610163v4). [Paths](OnoSums/Cocycle.lean) takes polynomials of degree at most $k-2$, their Mellin endpoint values $-(k-2)!L_x(f,\ell)$, path composition at admissible nodes and the cusps $1/(jL)$ for positive $j$. The comparison column is given by algebraic combinations of polynomial coefficients and the determinant by an algebraic multiple of $(2\pi i)^\ell$. These are the path and pairing inputs of §6.2, using Fonseca (6.3) and §6.
+* **Group actions.** [Monodromy](OnoSums/Monodromy.lean) takes the period orbit on the selected planes, individual projective open images, innerness of algebraic graph automorphisms and normalization by the full Galois action. On CM planes it takes conjugation exchanging the two axes, the induced action by distinct signs and closedness of the algebraic ratio image. [GaloisData](OnoSums/Exclusion.lean) and the CM comparison use adjoint Hodge–Tate weights $0,\pm(k-1)$, conjugacy invariance and the finite-image case. For non-CM forms the data include the scalar projective kernel, equal determinants at equal weight, Frobenius traces, recognition of quadratic scalar characters as Dirichlet characters at good primes, and distinct representatives up to twist. See the orbit theorem above, Scholl §§1.2–1.3 and Loeffler, Remark 2.1.2, Theorems 2.2.2 and 2.3.1 and §2.4. The input includes passage to complex points and the indicated projections.
+
+**Cusp expansions** enter only the first-row and degree statements. [AtZero and AtPole](OnoSums/CuspExpansions.lean) give convergent expansions with decay of cusp forms at zero and, after transformation towards $1/N$, decay of the cusp terms and a principal part $q^{-1}$ with vanishing remainder for $H_1$.
+
+### What the proofs recover
+
+The [basis comparison](OnoSums/Basis.lean) and [coefficient recovery](OnoSums/Recover.lean) derive $\lambda_m=-T\nu_m$ and $w_m=B\nu_m-\mu_m$. A nonzero entry in every first-index block lets us recover both parameters from the corresponding rows. The two cusp arguments separate the diagonal and weak-form offsets from the cusp span and recover $1/\pi$.
+
+[Finite Fourier inversion](OnoSums/Translate.lean) and [Hecke recurrences](OnoSums/Hecke.lean) give the projected twist relation. [The CM calculation](OnoSums/CM.lean) groups the ideals by residues, scales the kernel, continues the identity and interpolates the column. The determinant gives powers of $2\pi i/\Omega^2$. [Sharing](OnoSums/Classification.lean) and [Bézout](OnoSums/Powers.lean) reduce all the exponents for one field to their gcd.
+
+The [projective product argument](OnoSums/Monodromy.lean) rules out graphs via Hodge–Tate weights and quadratic twists, separates torus coordinates by signs, and combines the factors by commutators. Moving the frames gives [joint independence](OnoSums/Independence.lean). The proofs then compute the [intersections](OnoSums/Intersections.lean) and handle [individual coefficients](OnoSums/Individual.lean).
+
+For the [finite test](OnoSums/Answer.lean), take the algebraic second columns $(c_i,d_i)$ of the projected twists. Lean proves that such columns exist and that every such choice works. The constant coordinate is $H_{mn}+\sum_i u_{ni}(b_i\nu_{mi}-\mu_{mi})$, where $b_i=c_i/d_i$ off CM and $-c_i/2$ on CM. For each non-CM class sum $u_{ni}\nu_{mi}/d_i$ over its copies. Vanishing is equivalent to all $1+u$ coordinates being zero. The arithmetic data are inputs to this criterion.
+
+The explicit level-one and parity examples, the alternative weight-two proof, the construction of arithmetic input data by modular symbols and implementation of the test are outside this selection. See the [source notes](../sources/README.md).
 
 ## Reproduce the checks
 

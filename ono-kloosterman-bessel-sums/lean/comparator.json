@@ -7,7 +7,13 @@
     "OnoSums.nonzero_sums",
     "OnoSums.ono",
     "OnoSums.positive",
-    "OnoSums.level_one"
+    "OnoSums.level_one",
+    "OnoSums.first_rows",
+    "OnoSums.field_degrees",
+    "OnoSums.sums_independence",
+    "OnoSums.fonseca_prediction",
+    "OnoSums.diagonal_ordinary",
+    "OnoSums.vanishing_test"
   ],
   "definition_names": [],
   "permitted_axioms": [

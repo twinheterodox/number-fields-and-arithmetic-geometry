@@ -11,6 +11,24 @@ open IntermediateField Polynomial
 abbrev A := algebraicClosure ℚ ℂ
 abbrev Paired := Subalgebra A (ℂ × ℂ)
 
+section
+variable {I : Type} [Fintype I]
+
+/-- A family of coefficient evaluations separating the cusp space. -/
+def Separates (u : ℕ+ → I → A) :=
+  ∀ f : (I → A) →ₗ[A] A, (∀ n, f (u n) = 0) → f = 0
+
+end
+
+/-- Finite algebraic test row. The none entry is the constant term.
+The two projection columns refer to the odd self twist for a CM form. -/
+def vanishingRow {I U H : Type} [Fintype I] [DecidableEq U]
+    (label : I → U ⊕ H) (h : A) (u mu nu c d : I → A) : Option U → A
+  | none => h + ∑ i, u i *
+      (Sum.elim (fun _ => c i / d i) (fun _ => -c i / ((2 : ℕ) : A)) (label i) * nu i - mu i)
+  | some k => ∑ i, (u i * nu i) *
+      (Sum.elim (fun j => Pi.single j (1 / d i)) (fun _ => 0) (label i) : U → A) k
+
 /-- Simultaneous evaluation of polynomial expressions at a point and its translate.
 The first coordinate being zero forces the second to vanish. -/
 def Preserves (R : Paired) : Prop := ∀ z ∈ R, z.1 = 0 → z.2 = 0
