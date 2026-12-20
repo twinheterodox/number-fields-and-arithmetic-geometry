@@ -1,0 +1,221 @@
+version: v0.4
+project:
+  name: Simultaneous crossings of elliptic curve prime products
+  description: For a finite family of elliptic prime products, Lean derives simultaneous crossings and exact local
+    trace recovery from explicit analytic and local hypotheses. The same inputs give the translated product estimate
+    and both dyadic mean formulas.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11G40
+  - 11G05
+  - 11N05
+sources:
+- title: Simultaneous crossings of elliptic curve prime products
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  note: Theorems 1, 2 and 10, Proposition 7 and three finite estimates in Section 4. The source of this version
+    is https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/516ded1472104c3b135bdcc252803666c8158a4c/elliptic-prime-products/paper/elliptic-prime-products.tex
+  id: https://hexagonmath.org/2612.04721v1
+  license: CC-BY-4.0
+- title: Notes on elliptic curves II
+  authors:
+  - B. J. Birch
+  - H. P. F. Swinnerton-Dyer
+  id: https://doi.org/10.1515/crll.1965.218.79
+  type: paper
+  relationship: background
+  note: Formula (1.2) and conjecture (A) introduce the prime product. The present normalization omits bad primes.
+- title: On the modularity of elliptic curves over Q. Wild 3-adic exercises
+  authors:
+  - C. Breuil
+  - B. Conrad
+  - F. Diamond
+  - R. Taylor
+  id: https://doi.org/10.1090/S0894-0347-01-00370-8
+  type: paper
+  relationship: background
+  note: Theorem A supplies the modular form used in the analytic specialization.
+- title: The Riemann hypothesis for elliptic curves over Q and their symmetric powers
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf
+  type: paper
+  relationship: background
+  note: The paper invokes Theorem 1.1 for the zero data. Lean takes the specialized analytic hypotheses as inputs.
+- title: On the Birch and Swinnerton-Dyer conjecture for elliptic curves over Q
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf
+  type: paper
+  relationship: background
+  note: Theorem 1.1 identifies the analytic rank with the algebraic rank in the manuscript. The Lean interface
+    takes the rank as data.
+- title: Screw functions of Dirichlet series in the extended Selberg class
+  authors:
+  - M. Suzuki
+  id: https://doi.org/10.1142/S1793042125500885
+  type: paper
+  relationship: background
+  note: Equation (2.5), Section 3.1 and Theorem 4.1 give the background for the kernel bound and integrated identity.
+    Their specialized forms are explicit inputs.
+- title: Highly uniform prime number theorems
+  authors:
+  - I. Kaneko
+  - J. Thorner
+  id: https://doi.org/10.5802/aif.3698
+  type: paper
+  relationship: background
+  note: Theorem 2.5 underlies the two assumed coefficient estimates for the trivial pair and the newform paired
+    with its dual.
+- title: Euler product asymptotics for L-functions of elliptic curves
+  authors:
+  - A. Sheth
+  id: https://doi.org/10.1093/imrn/rnaf214
+  type: paper
+  relationship: background
+  note: Section 1 and Theorem B give the local factors and qualitative convergence used for normalization after
+    removal of bad primes.
+- title: Oscillation of error terms. Littlewood's result
+  authors:
+  - T. Titichetrakun
+  id: https://www.math.ubc.ca/~gerg/teaching/613-Winter2011/OscillationErrorTerms.pdf
+  type: paper
+  relationship: background
+  note: Section 3 motivates the signed translations used for the crossing argument.
+status:
+  scope: Conditional reduction for the four numbered results. PrimeBands.Inputs records the local coefficient
+    bounds, positive normalization, zero data and kernel bound, integrated explicit formula, two prime number
+    theorems and qualitative convergence outside a set of finite logarithmic measure. The application of these
+    hypotheses to elliptic curves is external. The finite implications are proved as stated. The conductor comparison,
+    Proposition 8, Corollary 9 and numerical examples are outside the selection. Only the independent Challenge
+    has statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Codex agents carried out the mathematical research, proof development, computational checks and
+      manuscript preparation under the author’s direction. A separate AI auditor suggested retaining the logarithmic
+      denominator and averaging over centers in Section 4.2. See https://hexagonmath.org/2612.04721v1#files and
+      https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/516ded1472104c3b135bdcc252803666c8158a4c/elliptic-prime-products/review/README.md
+    models:
+    - GPT-6.3-Astra max
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean proofs with Mathlib from the revised manuscript. Checked the target axioms
+      and compared the independent statements and proofs on two machines with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The manuscript review and the subsequent Lean verification are separate.
+fidelity:
+  divergences: The proof uses Sheth's qualitative exceptional-set result to identify the constant. It differentiates
+    the integrated formula, uses weighted partial summation to prove the sharp comparison and integrates a kernel
+    bound for the zero count. It chooses T and the width of the offset interval for an arbitrary fixed error η.
+    It recovers the closed width interval in the final result, allowing for null endpoints. The precise hypotheses
+    and source specializations are in lean/README.md.
+review:
+  status: self-assessed
+  notes: Lean 4.36.0 with Mathlib 4.36.0. The Challenge imports only Mathlib modules. No external computation
+    is used as a proof.
+alignment:
+  namespace: PrimeBands
+  statements:
+  - source: Section 4.2, integral estimate before division by the width interval length
+    lean: PrimeBands.weighted_budget
+    module: PrimeBandsSolution
+    status: proved
+  - source: Sections 4.1 and 4.2, signed offset approximation and common choice across centers
+    lean: PrimeBands.common_offsets
+    module: PrimeBandsSolution
+    status: proved
+  - source: Section 4.2, simultaneous rounding and exceptional widths at given centers
+    lean: PrimeBands.common_width
+    module: PrimeBandsSolution
+    status: proved
+  - source: Theorem 1. Simultaneous signed crossings with unbounded pairs, the relative asymptotic, number of
+      centers, both cutoffs and the quantitative gap.
+    lean: PrimeBands.simultaneous_crossings
+    module: PrimeBandsSolution
+    status: conditional
+    hypotheses:
+    - N > 0 and C = √2 exp(r γ_E)/(L* ∏_{p|N}(1-a(p)/p)) > 0. Integer traces satisfy |a(p)| ≤ 2√p at good primes.
+      The sequence c is supported on prime powers for n ≥ 2 with c(p) = −a(p) log(p)/p, c(p²) = (2−a(p)²/p) log(p)/p
+      at good p, and |c(n)| ≤ 2 log(n)/√n.
+    - A positive sequence γ_j with exact finite index sets for γ_j ≤ exp x, counted with multiplicity. For every
+      real u and finite set of indices, ∑ 1/(1+(u−γ_j)²) ≤ log(2+|u|)+C₀ for a fixed C₀ ≥ 0.
+    - For every t > 0, r t²/2 + ∑_j 2(1−cos(γ_j t))/γ_j² = ∑_{2≤n≤exp t} c(n)(t−log n) − B_E t + ∑_{k≥1}(1−exp(−kt))/k²,
+      with B_E = γ_E − log(√N/(2π)).
+    - The classical and Rankin–Selberg coefficient sequences have prime-power support for n ≥ 2, bounds log n
+      and 4 log n, and prime coefficients log p and (at good p) a(p)² log(p)/p. For each sequence d there is K
+      ≥ 0 with |∑_{2≤n≤exp t} d(n) − exp t| ≤ K exp(t)/t² for t ≥ 1.
+    - R(exp t) tends to one as t tends to infinity off a measurable set of finite Lebesgue measure. No rate.
+  - source: Theorem 2. For every growing M with M³ log log log X = o(log log X), the crossings with one common
+      offset and width, exact recovery at all primes through M on both sides, disjoint bands below X and a vanishing
+      exceptional fraction at each center.
+    lean: PrimeBands.trace_recovery
+    module: PrimeBandsSolution
+    status: conditional
+    hypotheses:
+    - N > 0 and C = √2 exp(r γ_E)/(L* ∏_{p|N}(1-a(p)/p)) > 0. Integer traces satisfy |a(p)| ≤ 2√p at good primes.
+      The sequence c is supported on prime powers for n ≥ 2 with c(p) = −a(p) log(p)/p, c(p²) = (2−a(p)²/p) log(p)/p
+      at good p, and |c(n)| ≤ 2 log(n)/√n.
+    - A positive sequence γ_j with exact finite index sets for γ_j ≤ exp x, counted with multiplicity. For every
+      real u and finite set of indices, ∑ 1/(1+(u−γ_j)²) ≤ log(2+|u|)+C₀ for a fixed C₀ ≥ 0.
+    - For every t > 0, r t²/2 + ∑_j 2(1−cos(γ_j t))/γ_j² = ∑_{2≤n≤exp t} c(n)(t−log n) − B_E t + ∑_{k≥1}(1−exp(−kt))/k²,
+      with B_E = γ_E − log(√N/(2π)).
+    - The classical and Rankin–Selberg coefficient sequences have prime-power support for n ≥ 2, bounds log n
+      and 4 log n, and prime coefficients log p and (at good p) a(p)² log(p)/p. For each sequence d there is K
+      ≥ 0 with |∑_{2≤n≤exp t} d(n) − exp t| ≤ K exp(t)/t² for t ≥ 1.
+    - R(exp t) tends to one as t tends to infinity off a measurable set of finite Lebesgue measure. No rate.
+  - source: Proposition 7. Local mean-square approximation of the zero sum and the translated product estimate
+      for every return of unit-interval cost D (log T)²/T with q ≥ 2T and log T ≥ 1.
+    lean: PrimeBands.translated_product
+    module: PrimeBandsSolution
+    status: conditional
+    hypotheses:
+    - N > 0 and C = √2 exp(r γ_E)/(L* ∏_{p|N}(1-a(p)/p)) > 0. Integer traces satisfy |a(p)| ≤ 2√p at good primes.
+      The sequence c is supported on prime powers for n ≥ 2 with c(p) = −a(p) log(p)/p, c(p²) = (2−a(p)²/p) log(p)/p
+      at good p, and |c(n)| ≤ 2 log(n)/√n.
+    - A positive sequence γ_j with exact finite index sets for γ_j ≤ exp x, counted with multiplicity. For every
+      real u and finite set of indices, ∑ 1/(1+(u−γ_j)²) ≤ log(2+|u|)+C₀ for a fixed C₀ ≥ 0.
+    - For every t > 0, r t²/2 + ∑_j 2(1−cos(γ_j t))/γ_j² = ∑_{2≤n≤exp t} c(n)(t−log n) − B_E t + ∑_{k≥1}(1−exp(−kt))/k²,
+      with B_E = γ_E − log(√N/(2π)).
+    - The classical and Rankin–Selberg coefficient sequences have prime-power support for n ≥ 2, bounds log n
+      and 4 log n, and prime coefficients log p and (at good p) a(p)² log(p)/p. For each sequence d there is K
+      ≥ 0 with |∑_{2≤n≤exp t} d(n) − exp t| ≤ K exp(t)/t² for t ≥ 1.
+    - R(exp t) tends to one as t tends to infinity off a measurable set of finite Lebesgue measure. No rate.
+  - source: Theorem 10. Both dyadic estimates for every real 1 ≤ s < 2π, the expansion of the mean ratio with
+      error O(1/(log X)²) and the signed, absolutely convergent nonconstant coefficient.
+    lean: PrimeBands.dyadic_means
+    module: PrimeBandsSolution
+    status: conditional
+    hypotheses:
+    - N > 0 and C = √2 exp(r γ_E)/(L* ∏_{p|N}(1-a(p)/p)) > 0. Integer traces satisfy |a(p)| ≤ 2√p at good primes.
+      The sequence c is supported on prime powers for n ≥ 2 with c(p) = −a(p) log(p)/p, c(p²) = (2−a(p)²/p) log(p)/p
+      at good p, and |c(n)| ≤ 2 log(n)/√n.
+    - A positive sequence γ_j with exact finite index sets for γ_j ≤ exp x, counted with multiplicity. For every
+      real u and finite set of indices, ∑ 1/(1+(u−γ_j)²) ≤ log(2+|u|)+C₀ for a fixed C₀ ≥ 0.
+    - For every t > 0, r t²/2 + ∑_j 2(1−cos(γ_j t))/γ_j² = ∑_{2≤n≤exp t} c(n)(t−log n) − B_E t + ∑_{k≥1}(1−exp(−kt))/k²,
+      with B_E = γ_E − log(√N/(2π)).
+    - The classical and Rankin–Selberg coefficient sequences have prime-power support for n ≥ 2, bounds log n
+      and 4 log n, and prime coefficients log p and (at good p) a(p)² log(p)/p. For each sequence d there is K
+      ≥ 0 with |∑_{2≤n≤exp t} d(n) − exp t| ≤ K exp(t)/t² for t ≥ 1.
+    - R(exp t) tends to one as t tends to infinity off a measurable set of finite Lebesgue measure. No rate.
+acknowledgements: Prepared with Codex using Lean and Mathlib.

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PrimeBandsChallenge",
+  "solution_module": "PrimeBandsSolution",
+  "theorem_names": [
+    "PrimeBands.weighted_budget",
+    "PrimeBands.common_offsets",
+    "PrimeBands.common_width",
+    "PrimeBands.simultaneous_crossings",
+    "PrimeBands.trace_recovery",
+    "PrimeBands.translated_product",
+    "PrimeBands.dyadic_means"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

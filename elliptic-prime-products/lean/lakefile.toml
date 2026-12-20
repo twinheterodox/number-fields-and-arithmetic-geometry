@@ -1,0 +1,138 @@
+name = "elliptic-prime-products"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimeBandsSolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "PrimeBands"
+
+[[lean_lib]]
+name = "PrimeBandsSolution"
+
+[[lean_lib]]
+name = "PrimeBandsChallenge"
+
+[[lean_lib]]
+name = "PrimeBandsDefinitions"
+
+[[lean_lib]]
+name = "Abel"
+
+[[lean_lib]]
+name = "Applications"
+
+[[lean_lib]]
+name = "Arithmetic"
+
+[[lean_lib]]
+name = "Budgets"
+
+[[lean_lib]]
+name = "Centers"
+
+[[lean_lib]]
+name = "Coefficient"
+
+[[lean_lib]]
+name = "Comparison"
+
+[[lean_lib]]
+name = "Counts"
+
+[[lean_lib]]
+name = "Crossings"
+
+[[lean_lib]]
+name = "Deviation"
+
+[[lean_lib]]
+name = "Dyadic"
+
+[[lean_lib]]
+name = "Explicit"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Grid"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Inputs"
+
+[[lean_lib]]
+name = "Integrals"
+
+[[lean_lib]]
+name = "Kernel"
+
+[[lean_lib]]
+name = "Limit"
+
+[[lean_lib]]
+name = "Mean"
+
+[[lean_lib]]
+name = "Moments"
+
+[[lean_lib]]
+name = "Normalize"
+
+[[lean_lib]]
+name = "Oscillation"
+
+[[lean_lib]]
+name = "Pairs"
+
+[[lean_lib]]
+name = "Poisson"
+
+[[lean_lib]]
+name = "Powers"
+
+[[lean_lib]]
+name = "PrimeSum"
+
+[[lean_lib]]
+name = "Primitive"
+
+[[lean_lib]]
+name = "Products"
+
+[[lean_lib]]
+name = "Returns"
+
+[[lean_lib]]
+name = "Shape"
+
+[[lean_lib]]
+name = "Size"
+
+[[lean_lib]]
+name = "Tails"
+
+[[lean_lib]]
+name = "Taylor"
+
+[[lean_lib]]
+name = "Translation"
+
+[[lean_lib]]
+name = "Weighted"
