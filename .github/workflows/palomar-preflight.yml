@@ -1,0 +1,22 @@
+name: Palomar preflight for period dimension
+
+on:
+  push:
+    branches: [palomar-preflight-chain-b511a7f]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: b511a7f4f2473f233c7411c4f8c5ab29d445658f
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chainb511a7f
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"period-dimension/lean","comparator_config_path":"period-dimension/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
