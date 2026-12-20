@@ -1,0 +1,1034 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Simultaneous crossings of elliptic curve prime products},
+ pdfsubject={Oscillation in the original Birch and Swinnerton-Dyer product and recovery of local traces}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eu}{\gamma_{\mathrm{Eu}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\near}[1]{\left\lfloor #1\right\rceil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\meas}{\operatorname{meas}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries Simultaneous crossings of elliptic curve prime products\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+For any finite list of elliptic curves over \(\Q\), we prove that there
+are arbitrarily large cutoffs \(x_-<x_+\) with \(x_+/x_-\to1\) such that
+every Birch and Swinnerton-Dyer prime product on the list lies below
+its prediction at \(x_-\) and above it at \(x_+\).
+On both sides the relative deviations are asymptotic in magnitude to
+\((\log\log\log x)/\log x\). This quantifies an oscillation
+discussed by Kuo and Murty.
+
+We also prove that rounding logarithms of products over distant primes
+recovers the local traces at small primes, and hence the point counts at
+good primes. A single width works for every curve on the list and every
+prime up to a growing bound, at many scales simultaneously. Both results
+use OpenAI's proof of the Riemann hypothesis for elliptic curves over \(\Q\).
+\end{abstract}
+
+\section{Two crossings in the same interval}
+
+For an elliptic curve \(E/\Q\), count its points modulo each good prime
+\(p\), including the point at infinity. Divide each count by \(p\) and
+multiply the results up to \(x\). Omitting the finitely many bad factors,
+the prediction of Birch and Swinnerton-Dyer \cite[pp.~79--81, (A)]{BSD} is
+\[
+ P_E(x)=\prod_{\substack{p\le x\\p\nmid N_E}}\frac{\#E(\F_p)}p
+          \ \sim\ C_E(\log x)^{r_E},
+\]
+where \(N_E\) is the conductor and \(r_E\) is the rank. The authors
+reported that oscillations made it hard to estimate \(C_E\) from the
+product. Can the product eventually stay on one side of its prediction?
+What if we follow several curves at once?
+
+Consider \(E_d\colon y^2=x^3-d^2x\) for \(d=1,5\). One prediction is
+approximately \(2.15741\), the other \(1.13085\log x\). Divide each
+product by its own prediction. Here is a short interval chosen to show
+both ratios moving from below one to above one.
+\begin{center}
+\includegraphics[width=\linewidth]{crossing.pdf}
+\end{center}
+\noindent
+The lines join samples at consecutive primes. Both ratios start near
+\(0.981\) and finish above \(1.018\), although \(x\) increases by less
+than one percent. In this interval \(E_1\) first exceeds its prediction
+at \(1{,}656{,}841\) and \(E_5\) at \(1{,}663{,}873\).
+Section~\ref{sec:check} gives the calculation.
+Theorem~\ref{th:cross} gives simultaneous crossings arbitrarily far out
+for any fixed number of curves. Both the relative interval length and
+the guaranteed deviations tend to zero.
+
+The same construction lets us count the points of \(E_1\) modulo \(5\)
+using only good primes in a narrow interval around five times a suitably
+chosen large number. Theorem~\ref{th:recovery} gives the rounding rule.
+
+\subsection{The prediction and the crossing theorem}
+
+Write \(L(E,s)\) in the normalization with center \(1\). At a good prime
+put \(a_E(p)=p+1-\#E(\F_p)\). At a bad prime use \(1,-1,0\) for split
+multiplicative, nonsplit multiplicative and additive reduction, respectively.
+With \(\eu\) denoting Euler's constant, set
+\begin{equation}\label{eq:norm}
+ r_E=\ord_{s=1}L(E,s),\qquad
+ L_E^*=\frac{L^{(r_E)}(E,1)}{r_E!},\qquad
+ C_E=\frac{\sqrt2\,\ee^{r_E\eu}}
+ {L_E^*\prod_{p\mid N_E}(1-a_E(p)/p)}.
+\end{equation}
+This is Goldfeld's constant \cite{Gold}, in the normalization explained
+by Conrad \cite[Theorem~1.1]{Conrad}, adjusted to omit the bad primes.
+Write \(R_E(x)=P_E(x)/(C_E(\log x)^{r_E})\).
+
+\paragraph{The zeros and the rank.}
+OpenAI \cite[Theorem~1.1]{RH} proves that for every elliptic curve
+\(E/\Q\), all zeros of its completed \(L\)-function have real part \(1\).
+The Euler product is positive for real \(s>3/2\), so \(L(E,s)>0\)
+for all real \(s>1\) by continuity and nonvanishing. Hence \(L_E^*>0\).
+The companion theorem \cite[Theorem~1.1]{Rank} identifies \(r_E\)
+with the Mordell--Weil rank in the original prediction. We assume
+neither the prime-product asymptotic nor any restrictions on the
+multiplicities or rational relations of the zero ordinates.
+
+\begin{theorem}[Simultaneous crossings]\label{th:cross}
+Fix a nonempty finite list of elliptic curves over \(\Q\).
+There are arbitrarily large pairs \(x_-<x_+\) with \(x_+/x_-\to1\)
+such that, for every curve on the list,
+\begin{equation}\label{eq:relative}
+ R_E(x_\pm)=1\ \pm\ (1+o(1))\frac{\log\log\log x_\pm}{\log x_\pm}.
+\end{equation}
+More precisely, take any sufficiently large \(X\). There are
+\((\log X)^{1-o(1)}\) distinct positive integers \(q\) for which one
+can take \(x_\pm=\exp(q\pm t)\) with \(t>0\),
+\[
+  \exp\big(\sqrt{\log X}\big)\le x_-<x_+\le X,\qquad
+  \frac{x_+}{x_-}-1\ll\frac{(\log\log\log X)^6}{\log\log X}.
+\]
+\end{theorem}
+
+The scale \(X\) is a search bound. A pair of this size in every
+\([X,2X]\) would be a stronger assertion. The deviations in
+\eqref{eq:relative} tend to zero, so these crossings are compatible with
+the original conjecture. They exclude a relative error
+\(o((\log\log\log x)/\log x)\) valid for every large \(x\).
+
+\subsection{What the same cutoffs tell us about small primes}
+
+We can choose the centers \(\ee^q\) in Theorem~\ref{th:cross} so
+that \(a_E(p)\) can be read off twice, once near \(p\ee^q\) and once
+near \(\ee^q/p\). All primes used in either calculation tend to infinity.
+
+For a center \(z\) and a logarithmic half-width \(v\) put
+\[
+  P_E(z;v)=\frac{P_E(z\ee^v)}{P_E(z\ee^{-v})}
+      =\prod_{\substack{z\ee^{-v}<\ell\le z\ee^v\\\ell\nmid N_E}}
+                      \frac{\#E(\F_\ell)}{\ell}.
+\]
+Here is a small example found by search. Take \(E_1\), \(q=10\),
+\(v=0.0485\) and \(p=5\). For each band multiply the logarithm of its
+product by \(-pq/\log p\). The endpoints shown are rounded down.
+\[
+\begin{array}{crrr}
+ z & \text{Primes used} & P_{E_1}(z;v) & \text{Scaled logarithm}\\ \hline
+ \ee^{10}/5 &4{,}196<\ell\le4{,}624 &1.051212 &-1.551586\\
+ 5\ee^{10} &104{,}918<\ell\le115{,}605 &1.078373 &-2.344084
+\end{array}
+\]
+Both numbers round to \(-2\), giving \(5+1-(-2)=8\) points.
+The choice of scale matters. With the same \(q,v\), the band around
+\(3\ee^{10}\) gives \(-2\) after rounding, whereas \(a_{E_1}(3)=0\).
+See \texttt{checks/bands.py} in the paper directory.
+
+Write \(\near{u}\) for the nearest integer to \(u\).
+\newpage
+\begin{theorem}[Recovery of the local traces]\label{th:recovery}
+Let the integer \(M=M(X)\) tend to infinity with
+\[
+                  M^3\log\log\log X=o(\log\log X).
+\]
+The \((\log X)^{1-o(1)}\) integers \(q\) in Theorem~\ref{th:cross} can
+be chosen with a common offset \(t\) and a common width
+\(v\in J=[1/(8M),1/(4M)]\) such that
+\begin{equation}\label{eq:round}
+  a_E(p)=
+  \near{-\frac{pq}{\log p}\log P_E(\ee^q p^{\,\pm 1};v)}
+\end{equation}
+simultaneously for both signs, every curve on the list and every prime
+\(p\le M\), including the primes of bad reduction.
+The bands indexed by \((q,p,\pm)\) are pairwise disjoint and lie below
+\(X\). For each selected \(q\), \eqref{eq:round} recovers all these
+traces for a proportion \(1-o(1)\) of the widths in \(J\).
+\end{theorem}
+
+Thus we can use a single width even at different scales. It may differ
+from the offset \(t\) used to see the crossings. Given \(q,v\), recovery
+requires neither the rank nor the leading coefficient. We give no
+efficient procedure for finding \(q\).
+
+\subsection{How the two conclusions are related}\label{sec:story}
+
+For \(E_1\), the crossings and the count modulo \(5\) come from two
+features of one function, a singularity at zero and a jump at \(\log 5\).
+To see them, put \(y=\log x\) and scale the logarithmic error by \(y\),
+\[
+                    Z_E(y)=y\log R_E(\ee^y).
+\]
+Almost everywhere this equals a sum of sine waves \(U_E(y)\) up to
+\(O_E(1/y)\). Their frequencies are the ordinates of the noncentral
+zeros. The sum is odd. On the positive axis we use the representative
+given by the prime powers in \eqref{eq:exact}. Before the first prime,
+\[
+ U_E(t)=-r_Et-B_E-\log(1-\ee^{-t}),\qquad
+ B_E=\log(2\pi/\sqrt{N_E})+\eu,\qquad 0<t<\log 2.
+\]
+Every curve therefore gives the same leading term \(\log(1/t)\) just
+to the right of zero and its negative just to the left. At \(\log p\)
+the right limit minus the left limit is \(-a_E(p)\log p/p\). At
+\(\log 5\) this is \(2\log(5)/5\) for \(E_1\) and zero for \(E_5\),
+which has additive reduction at \(5\). A vanishing step simply means
+that the rounding rule must recover zero. Oddness gives the same
+difference at \(-\log p\), explaining both signs in \eqref{eq:round}.
+
+A long translation \(q\) brings many waves back into phase for all
+curves. Near zero we need the error from the remaining waves to be small
+even on a shrinking interval. At \(\log p\) the error in the step must stay
+below half a unit after scaling by \(p/\log p\). A mean square bound on every unit
+interval does both jobs if we exploit the separation of the steps.
+
+For a single curve we also prove a symmetric limiting law with full
+support for \(Z_E\) and estimate dyadic means of \(R_E\) and its reciprocal
+(Corollary~\ref{cor:law} and Theorem~\ref{th:mean}).
+
+\subsection{Earlier work}
+
+Kuo and Murty \cite[p.~332 and \S4]{KM} write the running
+coefficient as \(c(x)=P_E(x)/(\log x)^{r_E}\). They draw attention
+to its observed oscillation. Assuming the original asymptotic, they
+prove an oscillation theorem for a related remainder, with oscillation
+in their Theorem~4 meaning failure of eventual monotonicity.
+Theorem~\ref{th:cross} gives excursions on both sides of the specified
+constant \(C_E\) for \(c(x)\) itself. Sheth
+\cite[Theorem~B and \S3]{Sheth} deduced from elliptic RH that the
+ratio tends to one off a set of finite logarithmic measure, with bad
+factors included. Theorem~1.1 of \cite{RH} now makes this conclusion
+unconditional.
+
+OpenAI \cite[Corollary~16.1]{Rank} gives an asymptotic without exceptions for
+a weighted sum over prime powers. Our product gives each good prime
+up to the cutoff its full weight.
+
+Following Littlewood \cite{Littlewood} (see \cite[\S3]{Tit}), we
+look on opposite sides of an approximate return of the zero phases. For the ordinary Mertens product,
+see Diamond and Pintz \cite[Theorem~1.1]{DP} and Lamzouri
+\cite[Theorem~1.1]{Lam}. Kaczorowski and Ramar\'e
+\cite[Theorem~1(d,e)]{KR} established almost periodicity in Stepanov
+mean square for explicit-formula errors, including the case of newforms.
+Their zero coefficients involve \(1/(1/2+i\gamma)\) in unitary
+normalization. Here the central normalization gives \(1/(i\gamma)\).
+The difference at nonzero ordinates is absolutely summable.
+We find common returns precise enough to measure the size of the
+singularity and round a growing list of jumps exactly.
+
+\section{The logarithm of the sharp product}\label{sec:shape}
+
+Fix one curve and suppress its subscript. Write \(N=N_E\) and \(r=r_E\).
+By modularity \cite[Theorem~A]{BCDT} the completion
+\[
+ \Lambda(E,s)=\left(\frac{\sqrt N}{2\pi}\right)^s
+                     \Gamma(s)L(E,s)
+\]
+is entire of order one and is even or odd about \(s=1\).
+By \cite[Theorem~1.1]{RH} its zeros are \(1+i\gamma\) with
+\(\gamma\in\R\). Counting zeros with multiplicity, we prove
+\begin{equation}\label{eq:shape}
+ Z(y)=U(y)+O_E(1/y),\qquad
+ U(y)=2\sum_{\gamma>0}\frac{\sin(\gamma y)}{\gamma}
+\end{equation}
+almost everywhere for \(y\ge2\). The series is interpreted in local
+mean square. This convention lets us translate intervals without
+choosing endpoint values at prime powers.
+
+\subsection{Local control of the zero sum}
+
+\begin{lemma}\label{lem:tail}
+Uniformly in real \(b\) and \(T\ge2\), the truncation \(U_{\le T}\)
+at \(0<\gamma\le T\) satisfies
+\begin{equation}\label{eq:tail}
+       \int_b^{b+1}|U(y)-U_{\le T}(y)|^2\dd y
+             \ll_E \frac{\log^2(2T)}{T}.
+\end{equation}
+The full series is bounded in mean square on unit intervals and has
+a bounded primitive.
+\end{lemma}
+
+\begin{proof}
+We use the usual zero counts (compare \cite[Theorem~3.1]{Sheth})
+\begin{equation}\label{eq:zeros}
+ \#\{0<\gamma\le T\}=\frac T\pi\log T+O_E(T),\qquad
+ \#\{\gamma\in[j,j+1)\}\ll_E\log(2+|j|).
+\end{equation}
+To check the leading coefficient, take the real part of the logarithmic
+derivative of the completion at \(2+iu\). Pairing the zeros about the
+center, Stirling's formula and absolute convergence there give
+\[
+ \sum_\gamma\frac{1}{1+(u-\gamma)^2}=\log(2+|u|)+O_E(1),
+\]
+including the central zeros. This proves the local bound. Integrate
+from \(0\) to \(T\). Replacing the integral of each kernel by
+\(\pi\mathbf 1_{0<\gamma\le T}\) costs \(O_E(\log^2(2T))\) in total.
+Indeed for \(|\gamma|\le2T\) the individual error is
+\(O((1+|\gamma|)^{-1}+(1+|T-\gamma|)^{-1})\), and farther out it is
+\(O(T/\gamma^2)\). Sum by unit intervals using the local bound.
+Dividing by \(\pi\) gives the first estimate.
+
+Here is the local estimate behind \eqref{eq:tail}. In a finite sum
+\(V(y)=\sum_\gamma c_\gamma\ee^{i\gamma y}\) let \(b_j\) be the sum
+of \(|c_\gamma|\) in \([j,j+1)\). Then
+\begin{equation}\label{eq:block}
+                 \int_b^{b+1}|V(y)|^2\dd y\ll\sum_{j\in\Z} b_j^2 .
+\end{equation}
+Indeed, majorize the interval indicator by a translate of a fixed
+smooth nonnegative function of compact support. Its Fourier transform
+decays quadratically or faster. After expansion, blocks \(j,k\)
+contribute at most a constant times \(b_jb_k/(1+(j-k)^2)\).
+Use \(2b_jb_k\le b_j^2+b_k^2\) and sum. This is a local version of
+the mean square argument used for high zeros in
+\cite[Lemma~3.3 and Theorem~3.4]{Sheth}.
+
+For the sine series \(b_j\ll_E\log(2+|j|)/(1+|j|)\). Summing the
+squares above \(T\) gives the Cauchy criterion uniformly in \(b\)
+and proves \eqref{eq:tail}. The primitive
+\(-2\sum_{\gamma>0}\cos(\gamma y)/\gamma^2\) converges absolutely
+and uniformly.
+\end{proof}
+
+\subsection{Where the singularity and the jumps come from}
+
+At a good prime write \(a(p)=2\sqrt p\cos\theta_p\). Put
+\[
+ b(p^k)=
+ \begin{cases}
+  2\cos(k\theta_p),&p\nmid N,\\
+  (a(p)/\sqrt p)^k,&p\mid N,
+ \end{cases}
+ \qquad S(t)=-\sum_{p^k\le\ee^t}\frac{b(p^k)\log p}{p^{k/2}}.
+\]
+In particular, the step of \(S\) at \(\log p\) has the same formula
+at every prime, including the bad ones. Throughout, one may use either
+endpoint convention in identities that hold almost everywhere.
+
+\begin{lemma}\label{lem:explicit}
+For almost every \(t>0\),
+\begin{equation}\label{eq:exact}
+             S(t)=rt+B+U(t)+g(t),\qquad g(t)=\log(1-\ee^{-t}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the derivative of the integrated formula of Suzuki
+\cite[\S3.1 and Theorem~4.1]{Suzuki} specialized to this completion.
+See also \cite[proof of Lemma~11.13]{RH}.
+We give a direct transform argument to fix the sign at a jump.
+
+For real \(z>1/2\), absolute convergence gives
+\[
+  \int_0^\infty \ee^{-zt} S(t)\dd t
+    =\frac1z\frac{L'}{L}(E,1+z)
+    =\frac{r}{z^2}+\frac{B}{z}
+       +\sum_{\gamma>0}\frac{2}{z^2+\gamma^2}
+       -\sum_{k\ge1}\frac{1}{k(k+z)}.
+\]
+For the second equality use the Hadamard product centered at \(1\).
+After removal of \(z^r\) the completion is even in \(z\), so pairing
+opposite zeros leaves no linear exponential factor. Removing the
+gamma factor uses
+\(\Gamma'(1+z)/\Gamma(1+z)=-\eu+\sum_{k\ge1}z/(k(k+z))\).
+The last sum with its minus sign is the transform of \(g\).
+Lemma~\ref{lem:tail} permits the transform of the sine series term by
+term, by summing the errors over successive unit intervals with an
+exponential weight. Uniqueness of Laplace transforms gives the claim.
+\end{proof}
+\subsection{From prime powers to primes}
+
+There are two changes of weight between \(S(y)\) and \(\log P(\ee^y)\).
+First divide the summand at a prime power by the logarithm of that
+power. Then replace the restriction on the power by a restriction on
+the prime. The second step produces the factor \(\sqrt2\).
+
+\begin{proposition}\label{prop:sharp}
+Equation~\eqref{eq:shape} holds for the good-prime product with
+the constant in \eqref{eq:norm}.
+\end{proposition}
+\begin{proof}
+For the first step put
+\[
+ D(y)=-\sum_{p^k\le\ee^y}\frac{b(p^k)}{k p^{k/2}}
+     =\frac{S(y)}y+\int_0^y\frac{S(t)}{t^2}\dd t.
+\]
+Use \eqref{eq:exact} above a fixed positive lower limit. The term
+\(B/y\) cancels the upper endpoint contribution of \(B\) in the
+integral. The tail integral of \(U(t)/t^2\) is \(O_E(y^{-2})\)
+by integration by parts with the bounded primitive in
+Lemma~\ref{lem:tail}. The function \(g\) decays exponentially.
+Consequently for some real \(c\),
+\begin{equation}\label{eq:D}
+ D(y)=r\log y+c+U(y)/y+O_E(y^{-2})\qquad\text{a.e. on }[2,\infty).
+\end{equation}
+
+To identify \(c\), take the Laplace transform once more. For
+\(\Re s>1/2\) the Euler product gives
+\[
+     s\int_0^\infty \ee^{-sy}D(y)\dd y=-\log L(E,1+s).
+\]
+The left side is holomorphic for \(\Re s>0\) by
+\eqref{eq:D} and Lemma~\ref{lem:tail}. Since \(L(E,1+s)\) has no zeros
+there \cite[Theorem~1.1]{RH}, its logarithm admits a branch on this
+half-plane that is real for \(s>0\). As real \(s\downarrow0\), the term \(U(y)/y\) on \(y\ge2\)
+contributes \(O_E(s\log(2/s))\), on summing over unit intervals.
+Since \(s\int_0^\infty \ee^{-sy}\log y\dd y=-\log s-\eu\),
+comparison at the center gives \(c=r\eu-\log L_E^*\).
+
+For the second step initially include the bad Euler factors. We need
+all powers with \(p\le\ee^y<p^k\). For \(k\ge3\) their total contribution
+is \(O(\ee^{-y/6})\). For \(p>\ee^{y/3}\) sum \(O(p^{-3/2})\).
+Each smaller prime contributes a geometric tail of size \(O(\ee^{-y/2})\).
+The squares contribute, for large \(y\),
+\begin{equation}\label{eq:squares}
+ -\frac12\sum_{\ee^{y/2}<p\le\ee^y}\frac{a(p)^2/p-2}{p}
+                 =\frac12\log 2+O_E\big(\ee^{-c_E\sqrt y}\big)
+\end{equation}
+with \(c_E>0\). Compare \cite[Example~4.7 and Remark~4.8]{Conrad}.
+We give the error estimate since an unspecified \(o(1)\) would
+obscure the oscillations.
+
+Apply Kaneko and Thorner \cite[Theorem~2.5]{KT} to the unitary
+newform representation paired with its contragredient. The pole is
+simple and the representation is fixed, so a possible term \(x^\beta\)
+with \(\beta<1\) is absorbed into the error. At a good prime the
+Rankin--Selberg logarithmic derivative has prime coefficient \(a(p)^2/p\).
+The higher powers have coefficients bounded by four before multiplication
+by \(\log p\), and contribute \(O(\sqrt x\log^2 x)\) up to \(x\).
+The finitely many bad primes contribute \(O_E(\log x)\) by temperedness
+of the local factors. Thus
+\[
+  \sum_{\substack{p\le x\\p\nmid N}}\frac{a(p)^2}p\log p
+                    =x+O_E\big(x\ee^{-c_E\sqrt{\log x}}\big).
+\]
+Combine this with the classical prime number theorem with its
+zero-free-region error and use partial summation with weight
+\(1/(p\log p)\). The main integral for \eqref{eq:squares} is
+\(\frac12\int_{\ee^{y/2}}^{\ee^y}\dd u/(u\log u)\). We may decrease
+\(c_E\) in the error.
+
+Finally subtract \(\sum_{p\mid N}\log(1-a(p)/p)\) to remove the bad
+factors. Inserting these corrections into~\eqref{eq:D} and multiplying
+the logarithmic error by \(y\) proves~\eqref{eq:shape}.
+\end{proof}
+
+\section{A common translation for all the curves}\label{sec:returns}
+
+The more frequencies we retain, the more finely we can resolve the
+steps at primes, but the fewer common returns we can guarantee. Put
+\(Y=\log X\), \(Q=\log Y\) and choose a truncation height \(T\) with
+\begin{equation}\label{eq:param}
+ \frac{Q}{(\log Q)^2}\le T,\qquad T\log T=o(Q),\qquad
+ \eps=\frac{\log T}{\sqrt T},\qquad h=\frac{(\log T)^4}{T}.
+\end{equation}
+The lower endpoint suffices for Theorem~\ref{th:cross}. We allow
+larger \(T\) to recover more traces in Theorem~\ref{th:recovery}.
+Throughout this range \(\log T\sim\log Q\). The implicit constants
+may depend on the fixed list of curves.
+
+Discarding frequencies above \(T\) costs \(O(\eps)\) in \(L^2\) on a
+unit interval. On an interval of length \(h\) the root mean square
+error is then \(O(\eps/\sqrt h)=O(1/\log T)\). The upper restriction
+on \(T\) leaves enough integers \(q\) to approximate all retained phases.
+
+\begin{lemma}[Common returns]\label{lem:returns}
+There are \(Y^{1-o(1)}\) integers \(q\) in
+\([\sqrt Y+1,Y-2\log T]\) such that, for every curve on the list,
+\begin{equation}\label{eq:recurrence}
+ \sup_{b\in\R}\int_b^{b+1}|U_E(q+t)-U_E(t)|^2\dd t\ll\eps^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a frequency \(\gamma>0\) the coefficient in the zero sum is
+of size \(1/\gamma\). Hence we can tolerate a phase error proportional
+to \(\gamma/T\). This choice keeps the coefficient error \(O(1/T)\)
+while saving on the number of simultaneous approximations.
+
+For each positive ordinate \(\gamma\le T\) of each curve partition the
+circle into \(\lceil T/\gamma\rceil\) equal arcs. For the integers
+\(0\le n\le\lfloor Y\rfloor\), record the arcs containing the phases
+\(\ee^{i\gamma n}\). The logarithm of the number of possible records
+is at most
+\[
+  \sum_E\sum_{0<\gamma\le T}\log(2T/\gamma)
+                 \ll T\log T=o(\log Y).
+\]
+Indeed, the block \(T/2^{j+1}<\gamma\le T/2^j\) has
+\(O((T/2^j)\log(2T))\) entries by \eqref{eq:zeros}, with the constant
+enlarged for the finitely many zeros below one. Each entry costs
+\(O(j+1)\) in the sum.
+
+In the largest class of equal records subtract its least member from
+each member. This gives \(Y^{1-o(1)}\) distinct differences. Removing
+at most \(O(\sqrt Y+\log T)\) outside the stated range leaves the
+claimed count. Every remaining \(q\) satisfies
+\(\abs{\ee^{i\gamma q}-1}\le2\pi\gamma/T\) at every recorded ordinate.
+By \eqref{eq:block} the squared norm of the difference of the two
+truncated sums on any unit interval is
+\[
+ \ll\sum_{0\le j\le T}\left(\frac{\log(2+j)}{T}\right)^2
+          \ll\eps^2.
+\]
+Apply \eqref{eq:tail} to both omitted tails. No independence of phases
+is required.
+\end{proof}
+
+To compare the two ends of a band, divide both products by the
+prediction at the center \(\ee^q\). This removes the rank term from
+the profile we want to read. Write
+\begin{equation}\label{eq:W}
+ W_{E,q}(t)=q\log\frac{P_E(\ee^{q+t})}{C_E q^{r_E}},\qquad
+ F_E(t)=U_E(t)+r_Et.
+\end{equation}
+The function \(F_E\) is odd. By \eqref{eq:exact} it is given on \(t>0\)
+by
+\begin{equation}\label{eq:profile}
+             F_E(t)=S_E(t)-B_E-g(t).
+\end{equation}
+The added \(r_Et\) cancels the linear term in \(U_E(t)\).
+
+\begin{proposition}[Shape of the translated product]\label{prop:translation}
+For each \(q\) in Lemma~\ref{lem:returns} and every interval
+\(I\subset[-\log T,\log T]\) of length at most one,
+\begin{equation}\label{eq:window}
+                \int_I |W_{E,q}(t)-F_E(t)|^2\dd t\ll\eps^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The exact identity
+\[
+ W_{E,q}(t)=\frac{q}{q+t}Z_E(q+t)+r_E q\log(1+t/q)
+\]
+explains the linear term in \(F_E\). On \(I\), replacing \(Z_E(q+t)\)
+by \(U_E(t)\) costs \(O(\eps+1/q)\) in \(L^2\) by
+\eqref{eq:shape} and \eqref{eq:recurrence}. The norm of \(U_E\) there
+is bounded. Replacing \(q/(q+t)\) by one and \(q\log(1+t/q)\) by \(t\)
+therefore costs \(O((\log T)^2/q)=o(\eps)\).
+\end{proof}
+
+\newpage
+\section{Reading the singularity and the jumps}
+
+\subsection{Crossings and their offsets}
+
+\begin{proof}[Proof of Theorem~\ref{th:cross}]
+For each \(q\) given by Lemma~\ref{lem:returns}, use
+Proposition~\ref{prop:translation} on \([h,2h]\) and its reflection.
+For a proportion \(1-O(1/\log T)\) of \(t\in[h,2h]\), all the
+errors in both signs for all the curves are at most
+\((\log T)^{-1/2}\). This follows by Chebyshev's inequality since
+\(\eps^2/h=1/\log^2 T\).
+There are no prime powers before \(2\). Thus \eqref{eq:profile} gives
+\begin{equation}\label{eq:offset}
+       W_{E,q}(\pm t)=\pm\big(\log(1/t)-B_E\big)+o(1)
+\end{equation}
+on this common set. Replacing \(W_{E,q}(\pm t)\) by \(Z_E(q\pm t)\)
+changes this by \(o(1)\), since \(t=o(1)\) and
+\(t\log(1/t)/q=o(1)\).
+
+Uniformly for the \(q,t\) in question,
+\[
+ \log(1/t)\sim\log T\sim\log\log Y
+             \sim\log\log(q\pm t)=\log\log\log x_\pm .
+\]
+Divide by \(q\pm t\) and exponentiate to obtain~\eqref{eq:relative}.
+The range of \(q\) ensures both cutoff bounds. Finally,
+\(\ee^{2t}-1\ll h\ll(\log Q)^6/Q\) by \eqref{eq:param}.
+\end{proof}
+
+The common leading term hides a distinction between the curves.
+For any two of them, subtracting \eqref{eq:offset} gives
+\[
+ (q\pm t)\log\frac{R_{E_i}(x_\pm)}{R_{E_j}(x_\pm)}
+          =\pm\frac12\log\frac{N_{E_i}}{N_{E_j}}+o(1).
+\]
+Consequently curves with distinct conductors appear in reverse order
+of conductor just before the crossing and in order of conductor just
+after it, when ranked by their observed-to-predicted ratios.
+
+\subsection{Recovering the traces}
+
+The step at \(\log p\) is an integer multiple of \((\log p)/p\).
+For \(p\le M\) we multiply by \(p/\log p\ll M/\log M\) to make
+consecutive multiples one unit apart. We also restrict the width
+to \(J\) to isolate a single step. Averaging over \(J\) costs a factor
+\(8M\), so the mean square error is \(O(M^3\eps^2/\log^2 M)\).
+To pay this cost only once for all the primes, we add the integrals
+over disjoint intervals before choosing a width.
+
+\begin{proof}[Proof of Theorem~\ref{th:recovery}]
+We need \(M^3=o(T)\) while \(T\log T=o(Q)\). Since
+\(M^3=o(Q/\log Q)\), the geometric mean of \(M^3\) and \(Q/\log Q\)
+works after imposing the lower bound in \eqref{eq:param}. Take
+\[
+ T=\max\left\{\frac{Q}{(\log Q)^2},\sqrt{\frac{M^3Q}{\log Q}}\right\}.
+\]
+Use Lemma~\ref{lem:returns} at this height and write \(t_p=\log p\).
+For \(p\le M\), every other positive integer \(n\) satisfies
+\(|\log n-t_p|\ge\log(1+1/M)>1/(2M)\). Thus
+\([t_p-v,t_p+v]\) contains just one logarithm of a prime power for
+\(v\in J\). These intervals and their reflections are pairwise
+disjoint, and all lie in \([-\log T,\log T]\) for large \(X\).
+After translating by \(q\) they lie below \(Y\) and above
+\(\sqrt Y-\log T\).
+
+Suppress \(E\). For either \(\sigma\in\{-1,1\}\), the difference of
+the two ideal values is
+\begin{align}
+ F(\sigma t_p+v)-F(\sigma t_p-v)
+  &=-\frac{a(p)\log p}{p}
+             -\big(g(t_p+v)-g(t_p-v)\big) \notag\\
+  &=-\frac{a(p)\log p}{p}+O(v/p).\label{eq:jump}
+\end{align}
+Oddness gives the same difference at the negative center. The error
+bound uses \(g'(t)=1/(\ee^t-1)\ll1/p\) throughout the positive interval,
+also when \(p=2\).
+
+Write \(D_q=W_{E,q}-F_E\). To compare \eqref{eq:jump} with the measured
+difference put
+\[
+  A(v)=\sum_E\sum_{p\le M}\sum_{\sigma,\eta=\pm1}
+              \frac{p^2}{\log^2p}|D_q(\sigma t_p+\eta v)|^2,
+\]
+where \(D_q\) in each summand refers to that curve.
+Fix \(E,\sigma,\eta\) and group the primes by \(j\le t_p<j+1\).
+As \(v\) runs through \(J\), the arguments of \(D_q\) in this block
+sweep disjoint intervals at unit speed. They fit in at most three
+unit intervals, so \eqref{eq:window} bounds the sum of the unweighted
+integrals by \(O(\eps^2)\). The weight satisfies
+\(p^2/\log^2p\ll\ee^{2j}/(1+j)^2\), also for \(j=0\) since \(p\ge2\).
+Splitting at \(\tfrac12\log M\) and summing geometrically gives
+\[
+ \sum_{0\le j\le\log M}\frac{\ee^{2j}}{(1+j)^2}
+       \ll M+\frac{M^2}{\log^2 M}\ll\frac{M^2}{\log^2 M}.
+\]
+Since \(|J|=1/(8M)\), we obtain
+\begin{equation}\label{eq:budget}
+ \frac{1}{|J|}\int_J A(v)\dd v
+       \ll \frac{M^3\eps^2}{\log^2 M}
+       =\frac{M^3}{T}\left(\frac{\log T}{\log M}\right)^2=o(1).
+\end{equation}
+Indeed, for \(M\le T^{1/4}\) the bound is \(O(T^{-1/4}\log^2 T)\),
+and otherwise it is \(O(M^3/T)\). Put \(\rho=M^{3/2}\eps/\log M=o(1)\).
+By \eqref{eq:budget} and Markov's inequality, \(A(v)\le\rho\) outside
+a proportion \(O(\rho)\) of \(J\), uniformly in \(q\).
+Each scaled endpoint error is at most \(\sqrt{A(v)}\).
+The smooth term in \eqref{eq:jump} costs \(O(1/M)\) after scaling.
+
+Finally the measured difference is exactly
+\[
+ W_{E,q}(\sigma t_p+v)-W_{E,q}(\sigma t_p-v)
+           =q\log P_E(\ee^q p^\sigma;v).
+\]
+After multiplication by \(-p/\log p\) this is within \(o(1)\) of
+the integer \(a_E(p)\), uniformly in all indices. For large \(X\)
+the error is strictly less than \(1/2\), proving \eqref{eq:round}.
+
+To separate the bands of different centers, repeatedly keep the least
+available \(q\) and discard all \(q'\) with \(q<q'\le q+2\log T\).
+This costs at most \(O(\log T)\) candidates per selection and leaves
+\(Y^{1-o(1)}\) centers. For each retained \(q\), a proportion
+\(1-o(1)\) of \([h,2h]\times J\) gives both \eqref{eq:offset} and
+\eqref{eq:round}. The mean fraction of failing centers over that rectangle
+is therefore \(o(1)\). Fix a pair \((t,v)\) with at most that fraction
+of failures and keep the centers where it works.
+\end{proof}
+
+\paragraph{Accuracy before rounding.}
+Take \(T=Q/(\log Q)^2\) and
+\(M=\lfloor (T/\log^2 T)^{1/3}\rfloor\). Then
+\[
+ M\sim\frac{(\log\log X)^{1/3}}{(\log\log\log X)^{4/3}}.
+\]
+Since \(\log M\sim(\log T)/3\), the bound in \eqref{eq:budget} is
+\(O(1/\log^2 T)\). For each \(q\), outside a proportion \(O(1/\log T)\)
+of widths, every trace has error \(O((\log T)^{-1/2})\) before rounding.
+Averaging as above gives this accuracy at all selected centers
+for a common width.
+
+\section{How often the products cross}
+
+The preceding theorems make the deviations grow on the scale of
+\(Z_E\). If we ask only to exceed a fixed threshold on that scale,
+we can bound the waiting time in the logarithm of the cutoff.
+
+\begin{proposition}\label{prop:freq}
+Given \(V>0\), there are \(D>1\) and \(c>0\) such that in every
+sufficiently large interval \([X,DX]\), each of the two sets
+\[
+ \left\{x:\ R_E(x)>1+\frac V{\log x}\ \text{for every }E\right\},
+ \qquad
+ \left\{x:\ R_E(x)<1-\frac V{\log x}\ \text{for every }E\right\}
+\]
+has Lebesgue measure at least \(cX\) in that interval.
+\end{proposition}
+
+\begin{proof}
+Choose a fixed \(a\in(0,1/4)\) so small that every \(U_E(t)>V+3\)
+almost everywhere on \([a,2a]\), using \eqref{eq:exact}.
+On the reflected interval every \(U_E(t)<-V-3\).
+Choose a fixed \(T\) large enough in \eqref{eq:tail}, and then
+require all phases up to \(T\) to return sufficiently close to one.
+On both intervals the integral of
+\(\sum_E|U_E(q+t)-U_E(t)|^2\) can in this way be made less than
+\(a/4\) on each return \(q\). Hence the inequalities hold with
+margin two on at least half of each translated interval. For large
+\(q\), \eqref{eq:shape} and exponentiation give the stated inequalities.
+
+Such integer returns have bounded gaps. In the compact closure of the
+two-sided integer phase orbit, finitely many translates of the open
+return neighborhood by orbit points cover the group. Subtracting one
+of the corresponding finitely many integers from any integer gives
+a return. Thus every sufficiently long interval in log time contains
+both translated intervals. Returning to \(x\) multiplies measure by
+at least \(X\) on \([X,DX]\), as required.
+\end{proof}
+
+\begin{corollary}\label{cor:law}
+For a single curve the values of \(Z_E\) on \([Y,Y+H]\), with
+normalized Lebesgue measure, have a symmetric limiting distribution
+as \(H\to\infty\), uniformly in \(Y\ge2\). Its support is all of \(\R\).
+\end{corollary}
+
+\begin{proof}
+For a bounded Lipschitz test function, replacing \(Z_E\) by \(U_E\)
+in the average costs \(O_E(\log(1+H)/H)\) times the Lipschitz constant.
+By \eqref{eq:tail} we may approximate \(U_E\) in mean square by a
+fixed trigonometric polynomial with arbitrarily small error, uniformly
+for \(H\ge1\). The composition of the test function with this polynomial
+is continuous in finitely many phases. Approximate it uniformly on
+their torus by trigonometric polynomials. Each resulting exponential
+has a limiting mean uniformly in the starting point, whether or not
+frequencies coincide. The bounded second moments give tightness and
+hence a probability law. The means for \(U_E\) are uniform over
+\emph{all} starting points, so oddness gives symmetry by reflection.
+Compare the general distribution results in \cite{KR,ANS}.
+
+For full support fix a bounded open interval and a smaller open interval
+whose closure it contains. By the proof of Proposition~\ref{prop:freq}
+the values of \(U_E\) lie above and below the smaller interval
+arbitrarily late. On the positive axis use the representative in
+\eqref{eq:exact}. It is continuous between isolated jumps, and a
+jump at \(y=k\log p\) has size at most \(2y\ee^{-y/2}\).
+Eventually a jump cannot skip the smaller interval. Thus \(U_E\)
+lies in it on some open interval of positive length. Translate a
+subinterval of length less than one by the integer returns of bounded
+gaps from Proposition~\ref{prop:freq}. These translates are disjoint.
+With mean square error small enough, at least half of each translate
+maps into a fixed closed subinterval of the original open interval.
+A Lipschitz function supported in the open interval and equal to one
+on that closed subinterval therefore has positive limiting mean.
+This proves full support and allows atoms in the law.
+\end{proof}
+
+\section{Averages of the products themselves}\label{sec:means}
+
+A small exceptional set for the logarithm can still dominate an average
+after exponentiation. We give two bounds to control it. The first
+bounds the measure of high values. The second uses the spacing of the
+integers to limit their possible height.
+
+\begin{theorem}\label{th:mean}
+For one curve, either sign, and each fixed \(1\le s<2\pi\),
+\begin{equation}\label{eq:mean}
+ \left(\frac1X\int_X^{2X}|R_E(x)^{\pm1}-1|^s\dd x\right)^{1/s}
+                         \ll_{E,s}\frac{1}{\log X}.
+\end{equation}
+More precisely, the mean of the ratio has the expansion
+\begin{equation}\label{eq:second}
+ \frac1X\int_X^{2X}R_E(x)\dd x
+ =1+\frac1{\log X}\sum_{\gamma\ne0}
+ \frac{2^{1+i\gamma}-1}{i\gamma(1+i\gamma)}X^{i\gamma}
+                  +O_E\big((\log X)^{-2}\big).
+\end{equation}
+Here the sum runs over both signs with multiplicity. It converges
+absolutely and is nonconstant as a function of \(\log X\).
+\end{theorem}
+
+\begin{proof}
+Suppress \(E\). For a unit interval \(I\subset[2,\infty)\) we claim
+\begin{equation}\label{eq:exception}
+          \meas\{y\in I:|Z(y)|>V\}\ll_E\exp(-\sqrt{\pi V})
+                  \qquad(V\ge1).
+\end{equation}
+By \eqref{eq:zeros} and partial summation,
+\[
+ \sum_{0<|\gamma|\le T}\frac1{|\gamma|}
+             =\frac{(\log T)^2}{\pi}+O_E(\log T).
+\]
+Take \(\log T=\sqrt{\pi V}-A\) for a sufficiently large fixed \(A\)
+and large \(V\). The finite sum in \eqref{eq:shape} and the error
+term together have absolute value at most \(V-\sqrt V\). Chebyshev's
+inequality applied to \eqref{eq:tail} gives an exceptional measure
+\(O_E(\log^2(2T)/(TV))\), as claimed. Enlarge the constant for bounded
+\(V\).
+
+To turn this into a height bound, consider any \(y\) large enough,
+including the logarithm of a prime. As \(t\) runs from \(y\) to
+\(y+\ee^{-y/2}\), the cutoff \(\ee^t\) passes at most \(O(\ee^{y/2})\)
+integers. Each new factor has logarithm \(O(\ee^{-y/2})\) by Hasse's
+bound. Thus \(\log R(\ee^t)\) differs from \(\log R(\ee^y)\) by a
+bounded amount. Throughout this interval,
+\(\abs{Z(t)}\ge |Z(y)|-C y\) for a fixed \(C\). Applying
+\eqref{eq:exception} on \([y,y+1]\) at the level \(|Z(y)|-Cy-1\),
+when that level is at least one, gives
+\(\ee^{-y/2}\ll_E\exp(-\sqrt{\pi(|Z(y)|-Cy-1)})\). Hence in all cases
+\begin{equation}\label{eq:height}
+                   |Z(y)|\le \frac{y^2}{4\pi}+O_E(y).
+\end{equation}
+
+The Taylor remainder in \(y(\exp(\pm Z(y)/y)-1)\) after its linear
+term is at most \( |Z(y)|^2\exp(|Z(y)|/y)/(2y)\).
+By \eqref{eq:height},
+\(s|Z(y)|/y\le (s/(2\sqrt\pi)+o(1))\sqrt{|Z(y)|}\).
+For \(s<2\pi\) the coefficient stays strictly below \(\sqrt\pi\).
+Thus \eqref{eq:exception} bounds the integral of
+\(|Z|^{2s}\exp(s|Z|/y)\) uniformly over unit intervals, by summing
+over \(n\le\sqrt{|Z|}<n+1\). With \eqref{eq:shape} we obtain
+\begin{equation}\label{eq:nl}
+ \big\|y(R(\ee^y)^{\pm1}-1)\mp U(y)\big\|_{L^s([Y,Y+1])}
+                           \ll_{E,s} 1/Y .
+\end{equation}
+The same tail bound and \eqref{eq:shape} give a uniform local
+\(L^s\) bound for \(U\).
+
+Substitute \(x=X\ee^t\) for \(0\le t\le\log2\) to get
+\eqref{eq:mean}. For the mean itself, replace \(1/(\log X+t)\) by
+\(1/\log X\) with integrated error \(O_E((\log X)^{-2})\).
+The second term is then obtained by integrating the series for
+\(U(\log X+t)\) against \(\ee^t\dd t\), justified by
+Lemma~\ref{lem:tail}. This gives \eqref{eq:second}. The coefficients
+are absolutely summable by \eqref{eq:zeros}. None vanishes and repeated
+ordinates give identical coefficients. Averaging against any one
+conjugate frequency isolates a nonzero coefficient, proving
+nonconstancy.
+\end{proof}
+
+Equation~\eqref{eq:nl} also transfers Corollary~\ref{cor:law} to
+\(y(R_E(\ee^y)-1)\). We claim no optimality for the endpoint \(2\pi\).
+The original pointwise asymptotic would require \(Z_E(y)=o(y)\).
+For fixed \(\delta>0\), the upper bound in \eqref{eq:exception} at
+height \(\delta y\) is of order \(\exp(-\sqrt{\pi\delta y})\).
+This is much larger than the length \(\ee^{-y/2}\) used in proving
+\eqref{eq:height}.
+
+In fact, \(|Z_E(t)-Z_E(y)|=o_E(y)\) uniformly for
+\(|t-y|\le A\ee^{-y/2}\) for fixed \(A>0\). The cutoffs sweep
+an interval of length \(H\sim2A\ee^{y/2}\) containing \(o(H)\) primes.
+Indeed, for any fixed product \(D\) of the first few primes, at most
+\(H\varphi(D)/D+O(D)\) integers there are coprime to \(D\).
+For large \(y\) these include every prime there. Let \(y\)
+tend to infinity first and then take \(D\) through the primorials,
+so \(\varphi(D)/D\to0\). Hasse's bound now gives variation \(o(1)\)
+in the log product, and the log prediction varies by \(o(1)\) too.
+Equation~\eqref{eq:height} controls the change in the prefactor \(t\).
+Even this persistence over every fixed multiple of \(\ee^{-y/2}\)
+leaves open whether peaks of height \(\delta y\) occur arbitrarily late.
+
+\clearpage
+\section{Verification}\label{sec:check}
+
+The first example requires both the rational products and bounds for
+the real constants in \eqref{eq:norm}.
+For \(E_d\) the conductors are \(32d^2\) for \(d=1,5\) (Cremona
+labels \(32\mathrm{a}2\) and \(800\mathrm{a}1\) \cite{Data}).
+All bad primes here are additive. Martin and Ono
+\cite[Theorems~1--3]{MO} give the level \(32\) form
+\(\eta(4z)^2\eta(8z)^2\) for the curve \(y^2=x^3+4x\),
+the quotient of \(E_1\) by the subgroup generated by \((0,0)\).
+The Jacobi product identities give the expansion
+\[
+ \left(\sum_{\substack{u\ge1\\ u\ \mathrm{odd}}}
+       (-1)^{(u-1)/2}u\,z_0^{u^2}\right)
+ \left(\sum_{v\in\Z}(-1)^v z_0^{4v^2}\right),
+ \qquad z_0=\ee^{2\pi i z}.
+\]
+The form for \(E_5\) is its quadratic twist by the character modulo
+\(5\). For each curve write \(a_n\) for its coefficients and
+\(c=2\pi/\sqrt{N_E}\).
+
+For completeness, put \(A(b)=\sum_{n\ge1}(a_n/n)\ee^{-bcn}\).
+Splitting the Mellin integral at \(b>0\) and applying the Fricke
+involution to its lower part gives \(L(E,1)=A(b)+wA(1/b)\),
+where \(w\) is the functional equation sign. Comparing \(b=1\)
+and \(b=2\) excludes one sign in each example. For \(d=1\) we obtain
+\(w=1\) and \(L(E,1)=2A(1)>0\). For \(d=5\) we obtain \(w=-1\) and
+\[
+ L'(E,1)=2\sum_{n\ge1}\frac{a_n}n
+                  \int_{cn}^\infty \frac{\ee^{-u}}u\dd u>0.
+\]
+Indeed, fix the splitting point \(b=1\) and differentiate the completed
+integral with respect to \(s\) at \(s=1\). For \(w=-1\), the derivative
+of \(t^{s-1}-t^{1-s}\) gives \(2\log t\). The derivative of the
+completion factor multiplies \(L(E,1)=0\), and integration by parts
+gives the displayed expression. The strict inequalities are certified numerically using
+\(|a_n|\le\sqrt n\,\tau(n)\le 2n\) to bound the tails, where \(\tau\)
+counts divisors.
+
+Run \texttt{python3 checks/verify.py} from the paper directory with
+\texttt{python-flint} installed. The script checks the coefficients
+through \(997\) by point counting and the Euler recurrences, bounds
+the central quantities by ball arithmetic and verifies the ratios
+at both endpoints. It also checks each ratio against one through its
+first upward crossing in the plot. Between primes the product is
+constant and the prediction is nondecreasing, so no earlier upward
+crossing in this interval is missed.
+
+Run \texttt{python3 checks/bands.py} there to check the second
+example by counting points directly at all \(1{,}526\) primes in its
+three bands. The archive includes both programs and their outputs.
+The certified first-page ratios, rounded to six decimal places, are
+\[
+\begin{array}{rcc}
+ x & R_{E_1}(x) & R_{E_5}(x)\\ \hline
+ 1{,}654{,}157 &0.980855&0.980823\\
+ 1{,}670{,}597 &1.032037&1.018172
+\end{array}
+\]
+
+\paragraph{Independent review.}
+A separate AI auditor checked the proofs and exposition of the
+12-page draft of 20 December 2026 and independently reproduced the
+numerical examples. The wider range and the choice of a common pair
+\((t,v)\) across centers in Theorem~\ref{th:recovery} were added after
+that review. The audit took the cited external theorems as given.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+
+\bibitem{ANS}
+A.~Akbary, N.~Ng and M.~Shahabi,
+\href{https://doi.org/10.1093/qmath/hat059}{Limiting distributions of the classical error terms of prime number theory},
+\emph{Q.~J. Math.} \textbf{65} (2014), 743--780.
+
+\bibitem{BSD}
+B.~J. Birch and H.~P.~F. Swinnerton-Dyer,
+\href{https://doi.org/10.1515/crll.1965.218.79}{Notes on elliptic curves.~II},
+\emph{J. Reine Angew. Math.} \textbf{218} (1965), 79--108.
+
+\bibitem{BCDT}
+C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor,
+\href{https://doi.org/10.1090/S0894-0347-01-00370-8}{On the modularity of elliptic curves over \(\Q\). Wild 3-adic exercises},
+\emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
+
+\bibitem{Conrad}
+K.~Conrad,
+\href{https://doi.org/10.4153/CJM-2005-012-6}{Partial Euler products on the critical line},
+\emph{Canad. J. Math.} \textbf{57} (2005), 267--297.
+
+\bibitem{Data}
+J.~E. Cremona,
+\href{https://github.com/JohnCremona/ecdata/blob/master/allcurves/allcurves.00000-09999}{Elliptic curve data, conductors below 10,000},
+classes \(32\mathrm{a}\) and \(800\mathrm{a}\).
+
+\bibitem{DP}
+H.~G. Diamond and J.~Pintz,
+\href{https://doi.org/10.5802/jtnb.687}{Oscillation of Mertens' product formula},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{21} (2009), 523--533.
+
+\bibitem{Gold}
+D.~Goldfeld, Sur les produits partiels eul\'eriens attach\'es aux courbes
+elliptiques, \emph{C. R. Acad. Sci. Paris S\'er.~I Math.} \textbf{294}
+(1982), 471--474.
+
+\bibitem{KR}
+J.~Kaczorowski and O.~Ramar\'e,
+\href{https://doi.org/10.4064/aa106-3-6}{Almost periodicity of some error terms in prime number theory},
+\emph{Acta Arith.} \textbf{106} (2003), 277--297.
+
+\bibitem{KT}
+I.~Kaneko and J.~Thorner,
+\href{https://doi.org/10.5802/aif.3698}{Highly uniform prime number theorems},
+\emph{Ann. Inst. Fourier} \textbf{75} (2025), 1901--1923.
+
+\bibitem{KM}
+W.~Kuo and M.~R. Murty,
+\href{https://doi.org/10.4153/CJM-2005-014-0}{On a conjecture of Birch and Swinnerton-Dyer},
+\emph{Canad. J. Math.} \textbf{57} (2005), 328--337.
+
+\bibitem{Lam}
+Y.~Lamzouri,
+\href{https://doi.org/10.1142/S1793042116500068}{A bias in Mertens' product formula},
+\emph{Int. J. Number Theory} \textbf{12} (2016), 97--109.
+
+\bibitem{Littlewood}
+J.~E. Littlewood, Sur la distribution des nombres premiers,
+\emph{C. R. Acad. Sci. Paris} \textbf{158} (1914), 1869--1872.
+
+\bibitem{MO}
+Y.~Martin and K.~Ono,
+\href{https://doi.org/10.1090/S0002-9939-97-03928-2}{Eta-quotients and elliptic curves},
+\emph{Proc. Amer. Math. Soc.} \textbf{125} (1997), 3169--3176.
+
+\bibitem{Rank}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{On the Birch and Swinnerton-Dyer conjecture for elliptic curves over \(\Q\)},
+preprint, 19 December 2026.
+
+\bibitem{RH}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{The Riemann hypothesis for elliptic curves over \(\Q\) and their symmetric powers},
+preprint, 19 December 2026.
+
+\bibitem{Sheth}
+A.~Sheth,
+\href{https://doi.org/10.1093/imrn/rnaf214}{Euler product asymptotics for \(L\)-functions of elliptic curves},
+\emph{Int. Math. Res. Not.} (2025), rnaf214.
+Numbering follows \href{https://arxiv.org/abs/2312.05236v4}{arXiv:2312.05236v4}.
+
+\bibitem{Suzuki}
+M.~Suzuki,
+\href{https://doi.org/10.1142/S1793042125500885}{Screw functions of Dirichlet series in the extended Selberg class},
+\emph{Int. J. Number Theory} \textbf{21} (2025), 1815--1823.
+Numbering follows \href{https://arxiv.org/abs/2209.12832v2}{arXiv:2209.12832v2}.
+
+\bibitem{Tit}
+T.~Titichetrakun,
+\href{https://www.math.ubc.ca/~gerg/teaching/613-Winter2011/OscillationErrorTerms.pdf}{Oscillation of error terms. Littlewood's result},
+MATH 613E notes, University of British Columbia, 2011.
+\end{thebibliography}
+\end{document}

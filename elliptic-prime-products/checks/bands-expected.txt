@@ -1,0 +1,4 @@
+p=5  sign=-1  (4196,4624]  primes=50  product=1.051212  scaled=-1.551586  rounded=-2
+p=5  sign=+1  (104918,115605]  primes=906  product=1.078373  scaled=-2.344084  rounded=-2
+p=3  sign=+1  (62951,69363]  primes=570  product=1.056801  scaled=-1.508631  rounded=-2
+direct counts at the small primes  p=5: 8  p=3: 4
