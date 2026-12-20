@@ -36,13 +36,11 @@ The transcendence results use [OpenAI's period orbit theorem](https://github.com
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/42ff04e82b3b4e9b5698a95c3c9a3bd044a71f07/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/6cdc2bdf5b5f59a103fd944d198508df08bb767b/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves positivity when the level divides both indices. Only weight two needs the Weil bound. The proof derives the divisor estimates and series bounds.
+Lean proves positivity when the level divides both indices, using the Weil bound in weight two. The proofs of transcendence use period orbits, a realization of the coefficients and, for the sums, Fourier identities.
 
-For the transcendence results, Lean proves that π is transcendental over the joint coefficient field using finite period orbits and a realization of the coefficients. Fonseca’s Fourier identities then give the conclusions for the nonzero sums. The guide spells out the external hypotheses for each result.
-
-The vanishing test, independence, parameter counts, field intersections, prediction for individual coefficients, diagonal nonvanishing and reconstruction are outside this selection.
+The formalization also covers Fonseca’s prediction, the finite algebraic test for vanishing, the six transcendence degrees and recovery of the fields from the first rows. The guide specifies the period, modular and arithmetic inputs for each result. The test takes arithmetic data as input. The modular-symbol implementation, examples and alternative weight-two argument lie outside this selection.
 
 ## Reproduce the paper
 
