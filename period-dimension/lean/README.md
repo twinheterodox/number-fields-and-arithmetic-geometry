@@ -1,8 +1,21 @@
-# A compact solid of volume $\pi^n$ and the period obstruction
+# The dimension of periods and semialgebraic volumes
 
 [Hexagon 2612.01747v1](https://hexagonmath.org/2612.01747v1) · [Paper](../output/pdf/period-dimension.pdf) · [Statements](PeriodDimensionChallenge.lean) · [Solution](PeriodDimensionSolution.lean) · [Metadata](formalization.yaml)
 
-The [three statements](comparator.json) cover the upper bound in Theorem 1.1 and an arithmetic step in its lower bound. **The least dimension of an arbitrary semialgebraic volume remains outside this formalization.** In particular the Lean results alone do not rule out a plane region of area $\pi^2$.
+**Conditional reduction.** These [ten statements](comparator.json) address the principal results of the abstract. Only the compact upper bound uses no additional input. The [statement file](PeriodDimensionChallenge.lean) gives the exact hypotheses. The [metadata](formalization.yaml) pairs each result with its external inputs and references.
+
+| Result | What Lean proves | Inputs |
+| --- | --- | --- |
+| [upper](PeriodDimension/Region.lean) | Compact solid of volume $\pi^n$ in $n+1$ coordinates | None |
+| [linear](PeriodDimension/Spectral.lean) | A weight bound transfers to the simple representation | Coefficient identity and joint operator |
+| [pi_obstruction](PeriodDimension/Tate.lean) | Exclusion from the lower period span | Finite orbit and weight data |
+| [pi_minimum](PeriodDimension/Minimum.lean) | The minimum is $n+1$ for $n\ge 1$. No plane region has area $\pi^2$. | Cylindrical decomposition, resolution, comparison, Tate orbit and stratum data |
+| [volume_tower](PeriodDimension/Forms.lean) | An independent sequence of compact volumes of exact dimension $d+2$ over the enlarged field for $d+1$ coordinates, $d\ge 1$ | Volume comparison, simplex and subgraph data, curve and modular systems |
+| [critical_field](PeriodDimension/Critical.lean) | All eleven critical values lie in the field generated over the algebraic numbers by twelve-dimensional volumes | Brown’s polynomial, simplex and subgraph data |
+| [critical_parity](PeriodDimension/Critical.lean) | Independence over the enlarged field for eleven coordinates holds exactly at opposite parity | Brown’s polynomial, lower comparison, level-one and curve systems |
+| [critical_compact](PeriodDimension/Twelve.lean) | A compact twelve-dimensional realization of $L(\Delta,11)$ | Jacobi identities |
+| [critical_minimum](PeriodDimension/Twelve.lean) | The last value needs twelve dimensions | Jacobi, Brown, lower comparison and level-one data |
+| [critical_effective](PeriodDimension/Twelve.lean) | Among these values only the last is a volume in any dimension | The preceding inputs and the Tate twist systems |
 
 ## A compact region in $n+1$ coordinates
 
@@ -33,7 +46,33 @@ $$
 
 Lean extracts finite support from a proposed span membership, transports the resulting equation, forms a single functional $L$, and applies the linear argument to the one-dimensional representation $\chi^n$. Its weight $n$ exceeds $d$. In the general linear argument, the matrix coefficient identity and joint operator are hypotheses. In the Tate application, Lean derives the identity from the orbit condition.
 
-The construction of compatible geometric presentations, weight comparison, slicing and resolution that put arbitrary finite volumes in the period span, the converse realization, the field tower, iterated integrals, modular examples and critical values of Ramanujan’s form remain outside this selection.
+## Comparing volumes and periods
+
+[Volumes](PeriodDimension/Volumes.lean) counts the coordinates **before** the final real coordinate. Membership in `volumes d` means finite Lebesgue volume in $d+1$ coordinates. The defining tests are arbitrary Boolean combinations of finitely many weak polynomial inequalities over the real algebraic numbers. The predicate `minimum n` includes a compact witness and excludes every smaller positive dimension, including unbounded sets of finite volume.
+
+In [Slicing](PeriodDimension/Slicing.lean) the external `cylinders` premise supplies interval descriptions of finite fibres and semialgebraicity of the length graph. Lean calculates the lengths and applies Tonelli. The parameter $P(d)$ stands for the relative comparison entries of §2 in dimension at most $d$. The external `Resolution P` supplies resolved chart integrals for the graph, the dimension count, the local normal crossings expression on occupied orthants, and comparison for regular charts. Lean takes an integrable slice, bounds the absolute value of the continuous unit below on a compact interval and rules out every negative order. This yields the inclusion of all finite volumes in the algebraic span of $P(d)$. The geometry of the charts and relative chains is supplied. See [Coste, Theorems 2.6, 2.20 and 3.20](https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf), [Huber and Müller-Stach, §12.2](https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/buch-v2.pdf) and [Huber, Proposition 6.1 and Theorem 7.5](https://arxiv.org/abs/2204.01402v2).
+
+For the reverse direction needed here, the input is a presentation of **holomorphic columns** by integrals of continuous semialgebraic coefficients on compact simplices in the indicated dimension. Scholl’s smooth projective varieties have that dimension. The passage to simplices uses the comparison and triangulation in Huber, Theorem 7.5 and p. 18. One can choose algebraic data for a finite semialgebraic description by real closed field transfer. Given these presentations and quantifier elimination for signed subgraphs, [Integrals](PeriodDimension/Integrals.lean) and [Padding](PeriodDimension/Padding.lean) integrate the positive and negative parts, add unit intervals and put the columns in the span of compact volumes.
+
+## An infinite sequence over the enlarged field
+
+[Curves](PeriodDimension/Curves.lean) uses words of pullback functions and integrates their product on the ordered simplex. Take $W$ to contain the words of all regular algebraic one-forms on smooth affine curves over the algebraic numbers along paths between ordinary algebraic endpoints. Use $D$ for distinct endpoints. The parameterization by functions leaves the geometry external. The Chen concatenation premise lets Lean reduce closed paths to $D$. The base is the algebraic closure inside $\mathbb C$ of the field generated by the algebraic numbers, all finite volumes in $d+1$ coordinates and these integrals.
+
+The [joint data](PeriodDimension/Column.lean) supply compatible orbits on each finite collection. The blocks track a new two-dimensional representation, lower periods, paths and finitely many earlier entries. A basis change puts the new weights in the order $d+1,0$. The lower indices come from smooth projective strata as in §3. For paths the input gives a filtration whose graded infinitesimal actions factor through the lower block. These presentations use [Long and Le Blanc §8.1](https://hexagonmath.org/2612.01535v1), [Deligne and Goncharov §§3.3, 3.11 and Proposition 3.4](https://doi.org/10.1016/j.ansens.2004.11.001), Künneth and the comparison results above. The hypotheses include scalar extension, Lie projection and integration of square-zero directions.
+
+[Forms](PeriodDimension/Forms.lean) uses one fresh prime for each finite set of earlier entries. At weight $d+2$, the newforms have level $q$ for even weight or $4q$ with the character modulo four for odd weight. We use availability for large primes, ramification bounds for finite systems, Scholl columns, conductor data and the individual image dichotomy. See [Ross, Theorem 1.2](https://arxiv.org/abs/2407.08881v2), [Scholl, Theorems 1.2.1 and 1.2.4 and §4.2.0](https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf), [Ribet §4 after Theorem 4.2](https://math.berkeley.edu/~ribet/Articles/motives.pdf) and [Loeffler §§2.2–2.4](https://arxiv.org/abs/1411.1789v2).
+
+[Inertia](PeriodDimension/Inertia.lean) derives a nonidentity unipotent and excludes potential splitting. On the projected new and earlier blocks the supplied equations vanish on its powers. Lean proves they vanish on the entire line and uses the tangent lift. [Brackets](PeriodDimension/Tangent.lean), [weight separation](PeriodDimension/Gap.lean) and [the path filtration](PeriodDimension/Paths.lean) isolate both elementary directions while fixing all three other blocks. [Shears](PeriodDimension/Shears.lean) move a nonzero column. [Polynomial relations](PeriodDimension/Translate.lean) then give independence over the generated field. The [sequence argument](PeriodDimension/Tower.lean) extracts new compact volumes and passes to the relative algebraic closure.
+
+## Ramanujan’s critical values
+
+[Data](PeriodDimension/Data.lean) uses the infinite product on the imaginary axis and the Mellin representation of $L(\Delta,s)$, with Lean index $s-1$. The identification with analytic continuation is external. [Brown’s polynomial](PeriodDimension/Brown.lean) is an input with the two coefficient lists and the twist restored in the column. Lean checks all eleven coefficients, obtains the algebraic factors relating $\pi^{11-s} L(\Delta,s)$ to the two column entries and [transfers independence](PeriodDimension/Scaling.lean) in both directions. See [Brown (6.1)–(6.3) and §6.3](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2120-01.pdf) and [Brown and Hain, Definition 1.5 and Theorem 1.7](https://arxiv.org/abs/1708.00652). The level-one input supplies the nonzero column and full traceless projection. At level one no nontrivial quadratic self-twist can have conductor dividing the level.
+
+[Twist](PeriodDimension/Twist.lean) uses the compatible action of each twist by $1,\ldots,10$, with a cyclic representation and weight-zero vector before twisting. Lean derives the negative weight contradiction. For these positive values `effective` uses the volume characterization from [Viu-Sos, Theorem 1.1](https://arxiv.org/abs/1509.01097v4). Positivity of the classical Mellin integrals and that characterization are external.
+
+The Jacobi premise supplies the bijection $t\mapsto K(1-t)/K(t)$, positivity, the derivative and the eta and theta identities in §7. See [DLMF §§19.4 and 19.7](https://dlmf.nist.gov/19.4), [§§20.4, 20.7 and 20.9](https://dlmf.nist.gov/20.9) and [§§23.15 and 23.17](https://dlmf.nist.gov/23.15). [Jacobi](PeriodDimension/Jacobi.lean) derives the factor $256$ and the normalization $8192/10!$. The [density estimate](PeriodDimension/Density.lean) and [product bound](PeriodDimension/Height.lean) give an explicit [polynomial description](PeriodDimension/SolidEleven.lean) of a compact region. [Twelve](PeriodDimension/Twelve.lean) checks its volume by integration.
+
+The full reverse comparison for arbitrary relative periods, general π twists, the joint transcendence degrees and relation ideal, other examples and further explicit regions lie outside this selection.
 
 ## Reproduce the checks
 

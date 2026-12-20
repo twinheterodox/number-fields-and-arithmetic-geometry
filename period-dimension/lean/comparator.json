@@ -4,7 +4,14 @@
   "theorem_names": [
     "PeriodDimension.upper",
     "PeriodDimension.linear",
-    "PeriodDimension.pi_obstruction"
+    "PeriodDimension.pi_obstruction",
+    "PeriodDimension.pi_minimum",
+    "PeriodDimension.volume_tower",
+    "PeriodDimension.critical_field",
+    "PeriodDimension.critical_parity",
+    "PeriodDimension.critical_compact",
+    "PeriodDimension.critical_minimum",
+    "PeriodDimension.critical_effective"
   ],
   "definition_names": [],
   "permitted_axioms": [

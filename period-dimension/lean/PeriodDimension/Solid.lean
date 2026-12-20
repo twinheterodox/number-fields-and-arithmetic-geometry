@@ -1,16 +1,12 @@
 module
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.Tactic.FunProp
+
+public import PeriodDimension.Data
 
 @[expose] public section
 noncomputable section
 namespace PeriodDimension
 open MeasureTheory Set Real
 
-def f (x : ℝ) := 4/(1+x^2)
 def cube (n : ℕ) : Set (Fin n → ℝ) := univ.pi (fun _ => Icc 0 1)
 def height {n : ℕ} (x : Fin n → ℝ) := ∏ i, f (x i)
 def solid (n : ℕ) : Set ((Fin n → ℝ) × ℝ) :=

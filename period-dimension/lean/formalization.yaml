@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: A compact solid of volume π^n and the period obstruction
-  description: Lean constructs a compact basic closed solid of volume π^n and proves a weight obstruction
-    to representing π^n as a linear combination of periods under explicit orbit and weight hypotheses.
+  name: The dimension of periods and semialgebraic volumes
+  description: Minimum dimensions, independent compact volumes and critical values of Ramanujan’s form,
+    with external hypotheses given for each result.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -24,8 +24,7 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Theorem 1.1, upper bound, and the linear obstruction of Section 4 with the hypotheses specified
-    below.
+  note: Theorem 1.1, Theorem 1.2 and the critical value results in the abstract from Theorem 1.3.
 - title: Degrees of periods
   authors:
   - J. Wan
@@ -46,15 +45,14 @@ sources:
   id: https://arxiv.org/abs/1509.01097v4
   type: paper
   relationship: background
-  note: Background for the meaning of realization as a volume.
+  note: Theorem 1.1 for the volume characterization of positive periods.
 - title: Monodromy and algebraic relations among periods
   authors:
   - OpenAI
   id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026
   type: paper
   relationship: background
-  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked
-    here.
+  note: Theorem 7.3 is an external input to the paper. Only downstream implications are checked here.
 - title: A relative Schanuel theorem over fields of periods
   authors:
   - C. D. Long
@@ -62,7 +60,7 @@ sources:
   id: https://hexagonmath.org/2612.01535v1
   type: paper
   relationship: background
-  note: Background for relative periods outside the volume calculation.
+  note: Section 8.1 on realizing relative periods by suspension.
 - title: Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler varieties
   authors:
   - Zhichao Tang
@@ -78,13 +76,80 @@ sources:
   type: paper
   relationship: background
   note: Theorem 3.6 on comparison, used in the weight argument of Section 3.
+- title: An introduction to semialgebraic geometry
+  authors:
+  - M. Coste
+  id: https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf
+  type: paper
+  relationship: background
+  note: Theorems 2.6, 2.20 and 3.20.
+- title: The period isomorphism in tame geometry
+  authors:
+  - A. Huber
+  id: https://arxiv.org/abs/2204.01402v2
+  type: paper
+  relationship: background
+  note: Proposition 6.1 and Theorem 7.5 on integration and comparison.
+- title: Periods and Nori motives
+  authors:
+  - A. Huber
+  - S. Müller-Stach
+  id: https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/buch-v2.pdf
+  type: paper
+  relationship: background
+  note: Section 12.2 on resolution and periods.
+- title: Groupes fondamentaux motiviques de Tate mixte
+  authors:
+  - P. Deligne
+  - A. B. Goncharov
+  id: https://doi.org/10.1016/j.ansens.2004.11.001
+  type: paper
+  relationship: background
+  note: Sections 3.3 and 3.11 and Proposition 3.4.
+- title: Motives for modular forms
+  authors:
+  - A. J. Scholl
+  id: https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf
+  type: paper
+  relationship: background
+  note: Sections 1.2, 4.1 and 4.2.0.
+- title: Newspaces with nebentypus
+  authors:
+  - E. Ross
+  id: https://arxiv.org/abs/2407.08881v2
+  type: paper
+  relationship: background
+  note: Theorem 1.2.
+- title: Images of adelic Galois representations for modular forms
+  authors:
+  - D. Loeffler
+  id: https://arxiv.org/abs/1411.1789v2
+  type: paper
+  relationship: background
+  note: Sections 2.2–2.4.
+- title: From the Deligne–Ihara conjecture to multiple modular values
+  authors:
+  - F. Brown
+  id: https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2120-01.pdf
+  type: paper
+  relationship: background
+  note: Equations (6.1)–(6.3) and Section 6.3.
+- title: Algebraic de Rham theory for weakly holomorphic modular forms of level one
+  authors:
+  - F. Brown
+  - R. Hain
+  id: https://arxiv.org/abs/1708.00652
+  type: paper
+  relationship: background
+  note: Definition 1.5 and Theorem 1.7.
 status:
-  scope: The compact upper bound for π^n is proved as stated. The linear obstruction uses a matrix
-    coefficient identity and a common weight operator. The Tate application excludes π^n from the
-    lower period span under finite orbit and weight conditions. The geometric comparison, slicing
-    and resolution, minimality for arbitrary semialgebraic volumes including the plane problem,
-    converse realization, field tower, iterated integrals, modular applications and Ramanujan critical
-    values are outside this release.
+  scope: The compact upper bound for π^n is proved as stated. Under explicit geometric comparison, period
+    orbit and weight hypotheses the proof gives the minimum, including the plane exclusion. Modular
+    and path data yield the infinite independent sequence over the enlarged field. The critical value
+    results use Brown’s polynomial, the indicated comparison inputs and, for the last volume, Jacobi
+    identities. Effectivity uses the positive period volume characterization. The full reverse comparison
+    for arbitrary relative periods, general π twists, the joint transcendence degrees and relation ideal,
+    other examples and further explicit regions lie outside this selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -101,15 +166,15 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - statement: For every group element a nonzero matrix coefficient of the simple representation
-        is a linear functional of the lower representation matrix.
+    - statement: For every group element a nonzero matrix coefficient of the simple representation is
+        a linear functional of the lower representation matrix.
       source: Equation (O) in Section 3 from the period orbit theorem, Theorem 7.3. Section 4 supplies
         the matrix coefficient interpretation. The Tate application derives this identity.
-    - statement: The joint span of the two representations contains a common operator pair. On the
-        lower system the operator has a spanning family of eigenvectors of weights 0 through d.
+    - statement: The joint span of the two representations contains a common operator pair. On the lower
+        system the operator has a spanning family of eigenvectors of weights 0 through d.
       source: Tang and Zou, Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler
-        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section
-        3 of the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
+        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section 3 of
+        the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
         and comparison are external.
   - declaration: PeriodDimension.pi_obstruction
     file: PeriodDimension/Tate.lean
@@ -121,13 +186,158 @@ status:
         matrices and π by the Tate character.
       source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
         of equation (O) of the paper.
-    - statement: The joint span of the two representations contains a common operator pair. On the
-        lower system the operator has a spanning family of eigenvectors of weights 0 through d.
-        The Tate system of exponent n has operator n times the identity.
+    - statement: The joint span of the two representations contains a common operator pair. On the lower
+        system the operator has a spanning family of eigenvectors of weights 0 through d. The Tate system
+        of exponent n has operator n times the identity.
       source: Tang and Zou, Monodromy rank and the semisimple Mumford–Tate conjecture for hyper-Kähler
-        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section
-        3 of the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
+        varieties, Definition 4.2.2 and Proposition 4.2.3. The geometric weight bound in Section 3 of
+        the manuscript uses Beilinson, arXiv 1102.1294v5, Theorem 3.6. The geometric specialization
         and comparison are external.
+  - declaration: PeriodDimension.pi_minimum
+    file: PeriodDimension/Minimum.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id001
+      statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+        up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
+        the real algebraic numbers.
+      source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
+        as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
+        2.6 and 2.20, with coefficients in the real algebraic numbers.
+    - &id002
+      statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+        at most the base dimension. At each divisorial order meeting the closure there is an absolutely
+        integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
+        integrals are relative comparison pairings in the specified span.
+      source: Graph dimension via Coste Theorem 3.20. Resolution with change of variables as in Huber
+        and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
+        chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
+        and oriented chain data in §2 are external.
+    - &id003
+      statement: On each finite collection of comparisons, including the indicated high, path or Tate
+        coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
+        are linear readouts of group actions. In the column case require the identity point and stability
+        by square-zero Lie exponentials.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
+        zero and the compatible realizations are external.
+    - &id004
+      statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+        j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
+        The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+      source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
+        the relative alternating complex in §3. Tang and Zou Definition 4.2.2 and Proposition 4.2.3
+        for Sen operators. Scholl §§1.2 and 4.2.0 for the modular weights. Compatible scalar extension
+        and basis choices are supplied.
+  - declaration: PeriodDimension.volume_tower
+    file: PeriodDimension/Forms.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - &id005
+      statement: The positive and negative subgraphs over the domain of a real function with semialgebraic
+        graph are semialgebraic over the same field.
+      source: Real closed field quantifier elimination, Coste, An Introduction to Semialgebraic Geometry,
+        Theorem 2.6 with algebraic coefficients.
+    - &id006
+      statement: The two holomorphic comparison coordinates are algebraic linear combinations of integrals
+        of continuous semialgebraic coefficients over compact simplices in at most the indicated number
+        of variables.
+      source: Scholl Theorems 1.2.1 and 1.2.4 and §4.2.0 for the smooth projective realization. Huber
+        2204.01402v2, Theorem 7.5 and the discussion of C¹ triangulation on p. 18. The simplex presentation
+        over the real algebraic numbers is an input.
+    - &id008
+      statement: The words are pullbacks along the specified paths. The Chen cut formula expresses closed
+        paths through paths with distinct endpoints. In a filtration basis the differential on each
+        graded piece factors linearly through the lower action.
+      source: Chen concatenation for iterated integrals and the relative path model of Deligne and Goncharov,
+        §§3.3, 3.11 and Proposition 3.4. The relative filtration and Künneth identify the graded pieces
+        as subquotients of tensor constructions on curve cohomology, as in §5.
+    - statement: For weight d+2 the specified Scholl data are available at all sufficiently large odd
+        primes q. Their inertia at q has Artin exponent one and determinant one. For every finite earlier
+        comparison system it is unramified above a bound. In the projected new and earlier blocks, equations
+        for the inertia line vanish on powers and containing the line gives a Lie lift. The new inertia
+        splits potentially or the new Lie projection contains all traceless matrices.
+      source: Ross 2407.08881v2 Theorem 1.2 at level q or 4q. Scholl Theorems 1.2.1 and 1.2.4. Conductor
+        theorem recalled by Ribet §4 after Theorem 4.2. Loeffler 1411.1789v2 §§2.2–2.4, especially Theorems
+        2.2.2 and 2.3.1. Finite ramification, closed images and smooth projection onto the algebraic
+        image in characteristic zero are supplied.
+  - declaration: PeriodDimension.critical_field
+    file: PeriodDimension/Critical.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id007
+      statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
+        rational coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two
+        coordinates ω₊ and iω₋.
+      source: Brown, From the Deligne–Ihara conjecture to multiple modular values, (6.1)–(6.3) and §6.3.
+        Brown and Hain 1708.00652 Definition 1.5 and Theorem 1.7, Scholl §§1.2 and 4.1. The comparison
+        bases are chosen to absorb rational normalizations.
+    - *id005
+    - *id006
+  - declaration: PeriodDimension.critical_parity
+    file: PeriodDimension/Critical.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id007
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - &id010
+      statement: The nonzero level-one column has the joint comparison presentation with full traceless
+        Lie projection at weights eleven and zero and the indicated path filtration.
+      source: Scholl §4.2.0 with level invariants. Loeffler 1411.1789v2, §2.2, Theorems 2.2.2 and 2.3.1.
+        At level one there is no nontrivial quadratic self-twist of conductor dividing the level.
+    - *id008
+  - declaration: PeriodDimension.critical_compact
+    file: PeriodDimension/Twelve.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - &id009
+      statement: Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+        At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+      source: NIST DLMF §§19.4, 19.7, 20.4, 20.7, 20.9, 23.15 and 23.17, with parameter t equal to modulus
+        squared. The normalization after substitution is proved in Lean.
+  - declaration: PeriodDimension.critical_minimum
+    file: PeriodDimension/Twelve.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id009
+    - *id007
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id010
+  - declaration: PeriodDimension.critical_effective
+    file: PeriodDimension/Twelve.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+    literature_dependencies:
+    - *id009
+    - *id007
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id010
+    - statement: For each e from one to ten and every finite lower system take the cyclic twisted representation
+        ρ. The untwisted action is χ^e ρ, the original operator has a nonzero weight-zero vector, the
+        twist subtracts e and the lower operator has the stratum presentation. Require joint period
+        orbit data for the original column, π and the lower entries.
+      source: The same orbit theorem, Theorem 7.3 and §8.1, applied to the Scholl and Tate objects.
+        Loeffler Theorems 2.2.2 and 2.3.1 for irreducibility. Tang and Zou Proposition 4.2.3 and Beilinson
+        Theorem 3.6 with the Tate convention of §3.
 automation:
   methods:
   - method: agent
@@ -142,18 +352,22 @@ automation:
     tool_setup: Separate development of the Lean proofs with Codex, Lean and Mathlib 4.36.0. Independent
       statements, strict build, axiom audit, Comparator and independent replay.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers the
-    subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
 fidelity:
-  divergences: The proof uses a polynomial in the joint operator in place of the subquotient argument.
-    The Tate result uses external orbit and weight data. The geometric comparison, slicing and resolution,
-    minimality for arbitrary semialgebraic volumes including the plane problem, converse realization,
-    field tower, iterated integrals, modular applications and Ramanujan critical values are outside
-    this release.
+  divergences: The compact upper bound for π^n is proved as stated. Under explicit geometric comparison,
+    period orbit and weight hypotheses the proof gives the minimum, including the plane exclusion. Modular
+    and path data yield the infinite independent sequence over the enlarged field. The critical value
+    results use Brown’s polynomial, the indicated comparison inputs and, for the last volume, Jacobi
+    identities. Effectivity uses the positive period volume characterization. The full reverse comparison
+    for arbitrary relative periods, general π twists, the joint transcendence degrees and relation ideal,
+    other examples and further explicit regions lie outside this selection. The sequence argument uses
+    one fresh prime for each finite set of previous comparisons. For positive critical values effective
+    means realizable as a finite volume, by Viu-Sos Theorem 1.1.
 review:
   status: self-assessed
-  notes: Self-assessment of the three statements against Hexagon 2612.01747v1. The independent manuscript
-    audit is separate from Lean verification.
+  notes: Self-assessment against Hexagon 2612.01747v1. The independent manuscript audit is separate
+    from Lean verification.
 alignment:
   namespace: PeriodDimension
   statements:
@@ -161,8 +375,8 @@ alignment:
     lean: PeriodDimension.upper
     module: PeriodDimensionSolution
     status: proved
-  - source: Section 4, linear obstruction. The eigenvalues on the simple representation lie in the
-      lower weight interval.
+  - source: Section 4, linear obstruction. The eigenvalues on the simple representation lie in the lower
+      weight interval.
     lean: PeriodDimension.linear
     module: PeriodDimensionSolution
     status: conditional
@@ -171,16 +385,174 @@ alignment:
       functional of the lower representation matrix.
     - The joint span of the two representations contains a common operator pair. On the lower system
       the operator has a spanning family of eigenvectors of weights 0 through d.
-  - source: Section 4, Tate application. For d<n, π^n lies outside the algebraic linear span of
-      entries with the finite system data.
+  - source: Section 4, Tate application. For d<n, π^n lies outside the algebraic linear span of entries
+      with the finite system data.
     lean: PeriodDimension.pi_obstruction
     module: PeriodDimensionSolution
     status: conditional
     hypotheses:
     - On each finite set of entries, common comparison data preserve all algebraic polynomial relations
-      under the joint group action. The entries transform by linear forms on the representation
-      matrices and π by the Tate character.
+      under the joint group action. The entries transform by linear forms on the representation matrices
+      and π by the Tate character.
     - The joint span of the two representations contains a common operator pair. On the lower system
-      the operator has a spanning family of eigenvectors of weights 0 through d. The Tate system
-      of exponent n has operator n times the identity.
+      the operator has a spanning family of eigenvectors of weights 0 through d. The Tate system of
+      exponent n has operator n times the identity.
+  - source: Theorem 1.1. The minimum volume dimension for π^n is n+1 for every n ≥ 1, with a compact
+      witness. In particular no plane set has area π².
+    lean: PeriodDimension.pi_minimum
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Cylindrical decomposition supplies measurability and finitely many disjoint intervals up to null
+      sets on every finite-length fibre. The sum of lengths has semialgebraic graph over the real algebraic
+      numbers.
+    - An integrable semialgebraic graph has a resolved pullback with chart values in dimension at most
+      the base dimension. At each divisorial order meeting the closure there is an absolutely integrable
+      orthant with a power times a continuous unit on transverse intervals. Regular chart integrals
+      are relative comparison pairings in the specified span.
+    - On each finite collection of comparisons, including the indicated high, path or Tate coordinates,
+      algebraic polynomial relations persist on the connected joint orbit. Coordinates are linear readouts
+      of group actions. In the column case require the identity point and stability by square-zero Lie
+      exponentials.
+    - The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with j bounded
+      by the dimension r of a smooth projective stratum and r+a at most the dimension bound. The Tate
+      line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+  - source: Theorem 1.2. For d ≥ 1 infinitely many compact volumes of exact dimension d+2 are algebraically
+      independent over the algebraic closure of the field generated by finite volumes in d+1 coordinates
+      and the curve integrals.
+    lean: PeriodDimension.volume_tower
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Cylindrical decomposition supplies measurability and finitely many disjoint intervals up to null
+      sets on every finite-length fibre. The sum of lengths has semialgebraic graph over the real algebraic
+      numbers.
+    - An integrable semialgebraic graph has a resolved pullback with chart values in dimension at most
+      the base dimension. At each divisorial order meeting the closure there is an absolutely integrable
+      orthant with a power times a continuous unit on transverse intervals. Regular chart integrals
+      are relative comparison pairings in the specified span.
+    - On each finite collection of comparisons, including the indicated high, path or Tate coordinates,
+      algebraic polynomial relations persist on the connected joint orbit. Coordinates are linear readouts
+      of group actions. In the column case require the identity point and stability by square-zero Lie
+      exponentials.
+    - The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with j bounded
+      by the dimension r of a smooth projective stratum and r+a at most the dimension bound. The Tate
+      line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+    - The positive and negative subgraphs over the domain of a real function with semialgebraic graph
+      are semialgebraic over the same field.
+    - The two holomorphic comparison coordinates are algebraic linear combinations of integrals of continuous
+      semialgebraic coefficients over compact simplices in at most the indicated number of variables.
+    - The words are pullbacks along the specified paths. The Chen cut formula expresses closed paths
+      through paths with distinct endpoints. In a filtration basis the differential on each graded piece
+      factors linearly through the lower action.
+    - For weight d+2 the specified Scholl data are available at all sufficiently large odd primes q.
+      Their inertia at q has Artin exponent one and determinant one. For every finite earlier comparison
+      system it is unramified above a bound. In the projected new and earlier blocks, equations for
+      the inertia line vanish on powers and containing the line gives a Lie lift. The new inertia splits
+      potentially or the new Lie projection contains all traceless matrices.
+  - source: Theorem 1.3. All eleven critical values belong to the field generated over the algebraic
+      numbers by twelve-dimensional volumes.
+    lean: PeriodDimension.critical_field
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Use the Mellin normalization of the critical values. Brown’s polynomial has the specified rational
+      coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two coordinates
+      ω₊ and iω₋.
+    - The positive and negative subgraphs over the domain of a real function with semialgebraic graph
+      are semialgebraic over the same field.
+    - The two holomorphic comparison coordinates are algebraic linear combinations of integrals of continuous
+      semialgebraic coefficients over compact simplices in at most the indicated number of variables.
+  - source: Theorem 1.3. Two critical values are independent over the enlarged field for eleven coordinates
+      exactly at opposite parity.
+    lean: PeriodDimension.critical_parity
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Use the Mellin normalization of the critical values. Brown’s polynomial has the specified rational
+      coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two coordinates
+      ω₊ and iω₋.
+    - Cylindrical decomposition supplies measurability and finitely many disjoint intervals up to null
+      sets on every finite-length fibre. The sum of lengths has semialgebraic graph over the real algebraic
+      numbers.
+    - An integrable semialgebraic graph has a resolved pullback with chart values in dimension at most
+      the base dimension. At each divisorial order meeting the closure there is an absolutely integrable
+      orthant with a power times a continuous unit on transverse intervals. Regular chart integrals
+      are relative comparison pairings in the specified span.
+    - On each finite collection of comparisons, including the indicated high, path or Tate coordinates,
+      algebraic polynomial relations persist on the connected joint orbit. Coordinates are linear readouts
+      of group actions. In the column case require the identity point and stability by square-zero Lie
+      exponentials.
+    - The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with j bounded
+      by the dimension r of a smooth projective stratum and r+a at most the dimension bound. The Tate
+      line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+    - The nonzero level-one column has the joint comparison presentation with full traceless Lie projection
+      at weights eleven and zero and the indicated path filtration.
+    - The words are pullbacks along the specified paths. The Chen cut formula expresses closed paths
+      through paths with distinct endpoints. In a filtration basis the differential on each graded piece
+      factors linearly through the lower action.
+  - source: A compact semialgebraic region in twelve coordinates realizes L(Δ,11).
+    lean: PeriodDimension.critical_compact
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+      At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+  - source: Theorem 1.3 at s = 11 and a = 0. The least volume dimension is twelve.
+    lean: PeriodDimension.critical_minimum
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+      At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+    - Use the Mellin normalization of the critical values. Brown’s polynomial has the specified rational
+      coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two coordinates
+      ω₊ and iω₋.
+    - Cylindrical decomposition supplies measurability and finitely many disjoint intervals up to null
+      sets on every finite-length fibre. The sum of lengths has semialgebraic graph over the real algebraic
+      numbers.
+    - An integrable semialgebraic graph has a resolved pullback with chart values in dimension at most
+      the base dimension. At each divisorial order meeting the closure there is an absolutely integrable
+      orthant with a power times a continuous unit on transverse intervals. Regular chart integrals
+      are relative comparison pairings in the specified span.
+    - On each finite collection of comparisons, including the indicated high, path or Tate coordinates,
+      algebraic polynomial relations persist on the connected joint orbit. Coordinates are linear readouts
+      of group actions. In the column case require the identity point and stability by square-zero Lie
+      exponentials.
+    - The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with j bounded
+      by the dimension r of a smooth projective stratum and r+a at most the dimension bound. The Tate
+      line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+    - The nonzero level-one column has the joint comparison presentation with full traceless Lie projection
+      at weights eleven and zero and the indicated path filtration.
+  - source: Theorem 1.3 at a = 0. Among the eleven critical values exactly L(Δ,11) is a volume in some
+      finite dimension, using the volume characterization of positive effective periods.
+    lean: PeriodDimension.critical_effective
+    module: PeriodDimensionSolution
+    status: conditional
+    hypotheses:
+    - Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+      At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+    - Use the Mellin normalization of the critical values. Brown’s polynomial has the specified rational
+      coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two coordinates
+      ω₊ and iω₋.
+    - Cylindrical decomposition supplies measurability and finitely many disjoint intervals up to null
+      sets on every finite-length fibre. The sum of lengths has semialgebraic graph over the real algebraic
+      numbers.
+    - An integrable semialgebraic graph has a resolved pullback with chart values in dimension at most
+      the base dimension. At each divisorial order meeting the closure there is an absolutely integrable
+      orthant with a power times a continuous unit on transverse intervals. Regular chart integrals
+      are relative comparison pairings in the specified span.
+    - On each finite collection of comparisons, including the indicated high, path or Tate coordinates,
+      algebraic polynomial relations persist on the connected joint orbit. Coordinates are linear readouts
+      of group actions. In the column case require the identity point and stability by square-zero Lie
+      exponentials.
+    - The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with j bounded
+      by the dimension r of a smooth projective stratum and r+a at most the dimension bound. The Tate
+      line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+    - The nonzero level-one column has the joint comparison presentation with full traceless Lie projection
+      at weights eleven and zero and the indicated path filtration.
+    - For each e from one to ten and every finite lower system take the cyclic twisted representation
+      ρ. The untwisted action is χ^e ρ, the original operator has a nonzero weight-zero vector, the
+      twist subtracts e and the lower operator has the stratum presentation. Require joint period orbit
+      data for the original column, π and the lower entries.
 acknowledgements: Prepared with Codex using Lean and Mathlib.

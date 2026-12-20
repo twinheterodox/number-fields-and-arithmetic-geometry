@@ -1,6 +1,7 @@
 module
 
 public import PeriodDimension.Spectral
+public import PeriodDimension.Data
 
 @[expose] public section
 noncomputable section
@@ -8,7 +9,6 @@ namespace PeriodDimension
 
 open Submodule Real
 
-abbrev A := algebraicClosure ℚ ℂ
 abbrev EvalPair := Subalgebra A (ℂ × ℂ)
 abbrev MatEnd (m : ℕ) := Module.End ℂ (Fin m → ℂ)
 variable {G ι : Type} [Group G]
@@ -37,6 +37,26 @@ def systems (z : ι → ℂ) (d n : ℕ) : Prop :=
     (χ : G →* ℂ) (L : ι → MatEnd m →ₗ[ℂ] ℂ) (Y : MatEnd m),
     periodOrbit z s σ χ L ∧
     ((n:ℂ) • (1 : Module.End ℂ ℂ), Y) ∈ joint (tate χ n) σ ∧ bounded d Y
+
+/-- A weight from a smooth projective stratum of dimension r and codimension a. -/
+def strata {m : ℕ} (Y : MatEnd m) (d : ℕ) : Prop :=
+  span ℂ {v | ∃ r a j : ℕ, r+a ≤ d ∧ j ≤ r ∧ Y v = ((j+a : ℕ) : ℂ) • v} = ⊤
+
+def tateData (P : ℕ → Set ℂ) : Prop :=
+  ∀ d (n : ℕ) (s : Finset (P d)), ∃ (G : Type) (_ : Group G) (m : ℕ) (σ : G →* MatEnd m)
+    (χ : G →* ℂ) (L : P d → MatEnd m →ₗ[ℂ] ℂ) (Y : MatEnd m),
+    periodOrbit (fun i : P d => i.val) s σ χ L ∧
+    ((n:ℂ) • (1 : Module.End ℂ ℂ), Y) ∈ joint (tate χ n) σ ∧ strata Y d
+
+/-- ρ acts on the twist V(e). The original column is acted on by χ^e ρ.
+The untwisted operator X has weight zero on u. -/
+def twistData (x : Plane) (P : ℕ → Set ℂ) (e : ℕ) : Prop :=
+  ∀ d (s : Finset (P d)), ∃ (G : Type) (_ : Group G) (m : ℕ)
+    (ρ : G →* MatEnd 2) (σ : G →* MatEnd m) (χ : G →* ℂ)
+    (L : P d → MatEnd m →ₗ[ℂ] ℂ) (X : MatEnd 2) (Y : MatEnd m) (u : Plane),
+    cyclic ρ ∧ u ≠ 0 ∧ X u = 0 ∧ (X - (e:ℂ) • (1 : MatEnd 2),Y) ∈ joint ρ σ ∧
+    strata Y d ∧ ∀ g : G, ∃ R : EvalPair, relations R ∧ ((π:ℂ), χ g * (π:ℂ)) ∈ R ∧
+      (∀ i ∈ s, (i.val, L i (σ g)) ∈ R) ∧ ∀ i, (x i,(χ g)^e * ρ g x i) ∈ R
 
 theorem pair_eq {R : EvalPair} (hr : relations R) {a b c : ℂ}
     (h : (a,b) ∈ R) (e : (a,c) ∈ R) : b = c := by
