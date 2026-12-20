@@ -15,9 +15,9 @@
     "bands.py"
   ],
   "sha256": {
-    "paper/elliptic-prime-products.tex": "c3f51f0cdb9b0bef48975bcf2b6f61799c44cb6cf2f4ee8e1226acb8d2b6209b",
+    "paper/elliptic-prime-products.tex": "925adf0549e36635ece838e2023e2d203aa4fa7eaa3ab5f78492dd9913950d07",
     "tools/figure.py": "be16bca74f66a0a65fe9c3525ad6ac2a1084090e87e00fabecffee0463b4006e",
-    "output/pdf/elliptic-prime-products.pdf": "6adb5a6e58a98abc977d8b9be3679aff99203efde74f597c249f16dd4146d65c",
+    "output/pdf/elliptic-prime-products.pdf": "4a71d9e4dc3a9cb9a862a0797725e59c58ae7f7b2b9b6346ff8cd7518cac0907",
     "output/pdf/elliptic-prime-products-checks.zip": "ed07c5b65760b2e6b1fd2719b7fcd4f14d099f0ed3842ab9820395694b26764a"
   }
 }

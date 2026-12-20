@@ -3,7 +3,7 @@
 **twinheterodox**  
 Prepared with Codex
 
-[Read the paper](output/pdf/elliptic-prime-products.pdf) · [LaTeX](paper/elliptic-prime-products.tex) · [Verification archive](output/pdf/elliptic-prime-products-checks.zip) · [Review scope](review/README.md)
+[Read the paper](output/pdf/elliptic-prime-products.pdf) · [LaTeX](paper/elliptic-prime-products.tex) · [Verification archive](output/pdf/elliptic-prime-products-checks.zip) · [Review scope](review/README.md) · [Lean proofs and assumptions](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/2cd01a2b180bc51207f46bc640e513178f282f5d/elliptic-prime-products/lean)
 
 For each prime of good reduction, divide the number of points on a curve by the prime. Multiply the results up to a cutoff. Can this running product eventually stay above its predicted value?
 
@@ -20,6 +20,12 @@ $$
 For all sufficiently large $X$, a single width works for every curve and every prime up to $M$ at $(\log X)^{1-o(1)}$ centers. All the bands are disjoint, even across centers. The same offset works for the crossings at these centers. The proof gives existence and leaves efficient search open.
 
 We use [OpenAI’s theorem on the zeros of elliptic curve $L$-functions](https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf). The [companion rank theorem](https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf) identifies the analytic ranks with the Mordell–Weil ranks. We need no further assumptions about the zeros. The full pointwise asymptotic for the original product remains open in this analysis.
+
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/2cd01a2b180bc51207f46bc640e513178f282f5d/elliptic-prime-products/lean) proves **Theorems 1, 2 and 10 and Proposition 7 conditionally**. It derives the quantitative crossings, trace recovery, translated product estimate and dyadic means from explicit local and analytic hypotheses. They include the zero data and kernel bound, integrated explicit formula, two prime number theorems and qualitative convergence outside an exceptional set. The guide explains where the inputs come from and which steps Lean checks. Supplying them for elliptic curves remains external.
+
+Three finite estimates in Section 4 are also proved as stated. The conductor comparison, frequency result, limiting law and numerical examples are outside the Lean selection.
 
 ## Reproduce
 
