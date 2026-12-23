@@ -1,0 +1,22 @@
+name: Palomar preflight for mixed-derivatives-on-jacobians
+
+on:
+  push:
+    branches: [palomar-preflight-chain-f63be0d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: f63be0da5b6666ad0e11191721463f4ce3e52785
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chainf63be0d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mixed-derivatives-on-jacobians/lean","comparator_config_path":"mixed-derivatives-on-jacobians/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
