@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Mixed derivative congruences on cyclotomic Jacobians
-  description: Exact mixed derivative valuations and leading residues on the divisor chart of a
-    cyclotomic Jacobian. The proof derives the operator recurrence and the starting value, including
-    the two shifts at 11 and the family with arbitrarily many directions.
+  description: Exact mixed derivative valuations and leading residues at integral regular marks
+    on the divisor chart of a cyclotomic Jacobian. The proof derives the operator recurrence and the
+    starting value, including the two shifts at 11 and the family with arbitrarily many directions.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -137,7 +137,10 @@ fidelity:
     valuations by the unit numerator and the factorial multiplicity. It does not construct a global
     Picard variety or a cup product pairing, or certify the illustrative jet computations. The abstract
     operator implications are retained alongside the geometric results. Only the independent Challenge
-    has placeholders.
+    has placeholders. The orbit formula allows a single holomorphic direction and a starting
+    index with a common factor with the degree. Germ.seven_lattice gives a witness for the shifted
+    congruence. At integral marks, injectivity of multiplication by p makes the quotient unique
+    and its nonzero residue certifies exact divisibility. This can fail for residue-field marks.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The independent Challenge imports only Mathlib.
@@ -253,7 +256,7 @@ alignment:
     lean: MixedDerivatives.Germ.seven_row
     module: MixedDerivativesSolution
     status: proved
-  - source: Corollary 2.2, the full lattices for the contraction and primitive
+  - source: Corollary 2.2, existential congruences for the contraction and primitive on both shifted lattices
     lean: MixedDerivatives.Germ.seven_lattice
     module: MixedDerivativesSolution
     status: proved

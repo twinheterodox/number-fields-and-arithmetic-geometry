@@ -2,7 +2,7 @@
 
 [Hexagon 2611.01311v1](https://hexagonmath.org/2611.01311v1) · [Manuscript](../paper/mixed-derivatives-on-jacobians.tex) · [Independent statements](MixedDerivativesChallenge.lean) · [Metadata](formalization.yaml)
 
-For the curve $y^2=x^7-1$ at 11, let $F$ be the product of the three abscissas. At every regular mark, increase the orders of $D_2$ and $D_1$ from $(11,9)$ by $1330k$ and $1330u$. The valuation is exactly $11k+121u$. The first nonzero digit is $5\cdot4^{k+u}$ modulo 11. See [Germ.eleven_product](MixedDerivatives/Example.lean) for the statement with both shifts free.
+For the curve $y^2=x^7-1$ at 11, let $F$ be the product of the three abscissas. At every integral regular mark, increase the orders of $D_2$ and $D_1$ from $(11,9)$ by $1330k$ and $1330u$. The valuation is exactly $11k+121u$. The first nonzero digit is $5\cdot4^{k+u}$ modulo 11. See [Germ.eleven_product](MixedDerivatives/Example.lean) for the statement with both shifts free.
 
 ## Reading the geometric statements
 
@@ -13,16 +13,24 @@ The statements use the paper's ordered divisor chart. Extend the constants to sp
 - [dualAt](MixedDerivatives/Path.lean) specifies the invariant field $D_a$ by pairing it with each holomorphic trace differential. It kills constants. Here $z_i=1/y_i$ belongs to the generic ring. This notation is distinct from the logarithmic coordinates of the paper. No inverse of $y_i$ is needed at the mark. [Regular](MixedDerivatives/Regular.lean), [Charts](MixedDerivatives/Charts.lean) and [Commuting](MixedDerivatives/Commuting.lean) establish regularity, the reduced coordinates and commutation.
 - [specialize](MixedDerivatives/Ordered.lean) evaluates regular elements and has a default value outside $U$. Regularity and saturation under division by $p$ justify its uses. [Exact](MixedDerivatives/Definitions.lean) means divisibility by the indicated power and failure at the next power. Primitive derivatives are expressed by taking one derivative first. Coefficient valuations use the numerator and the factorial denominator separately.
 
+## When the residue determines a valuation
+
+For the two shifts in Corollary 2.2, [Germ.seven_lattice](MixedDerivatives/TwoFields.lean) gives a witness $v$ with $A=p^b v$ and prescribed reduction $\bar v=c$, where $A$ is the evaluated derivative and $b=kp+up^2$. This is an existential congruence. For example, one can evaluate directly in the residue field and reduce by the identity. If $b>0$, then $A=0$ even when $c\ne 0$. The equality alone cannot determine $v$.
+
+At the integral marks of the paper, multiplication by $p$ on $O$ is injective. This additional condition makes $v$ unique. If $p^{b+1}$ divides $A$, cancellation of $p^b$ gives $v\in pO$. Conversely every $v\in pO$ gives this extra divisibility. Since reduction has kernel $pO$, the valuation is exactly $b$ if and only if $c\ne 0$. In that case $c$ is the first nonzero digit. The statements of `Germ.eleven_product` and `Germ.orbit_formula` already take $O$ to be a domain of characteristic zero and include the exact divisibility conclusions.
+
 ## Results
 
 | Paper | Lean proof |
 | --- | --- |
 | Theorem 1.1 | [Germ.doubling_formula](MixedDerivatives/Arithmetic.lean) proves the product law for $h=l+1$ directions. [Product](MixedDerivatives/Product.lean) identifies the contraction. [Example](MixedDerivatives/Example.lean) proves independence and [Primes](MixedDerivatives/Primes.lean) supplies arbitrarily large primes. |
 | Proposition 2.1 | [Chart.rows](MixedDerivatives/Row.lean) gives both rational identities. [Germ.seven_row](MixedDerivatives/TwoFields.lean) computes the unit numerator and the factorial multiplicity for $0\le j\le p$, including both endpoints. |
-| Corollary 2.2 | [Germ.seven_lattice](MixedDerivatives/TwoFields.lean) proves the two shifts for the primitive through $p-2$ and for its contraction through $p-3$. [Seven](MixedDerivatives/Seven.lean) computes the multiplier at 11. |
+| Corollary 2.2 | [Germ.seven_lattice](MixedDerivatives/TwoFields.lean) proves the two existential congruences above for the primitive through $p-2$ and for its contraction through $p-3$. [Seven](MixedDerivatives/Seven.lean) computes the multiplier at 11. |
 | Theorem 3.1 | [Germ.orbit_formula](MixedDerivatives/Arithmetic.lean) proves the residue and the exact valuation criterion for all shifts. The input is the integral presentation of the differential, including the rational primitive of its exact part. [Tower.basis_criterion](MixedDerivatives/ChainBasis.lean) gives the full derivative basis over the constant field and the shortening criterion. |
 | Lemma 4.1 and propagation | [Iterate](MixedDerivatives/Iterate.lean) proves the iteration lemma. [Circuit](MixedDerivatives/Circuit.lean) and [Mixed](MixedDerivatives/Mixed.lean) give the common multiplier and simultaneous iteration. |
 | Section 5 | [Branch](MixedDerivatives/Branch.lean) gives the cubic for the unordered triple, the conjugate period, distinct roots and the split quadratic calculation in the two prime classes. |
+
+The [orbit hypotheses](MixedDerivatives/Model.lean) in `Germ.orbit_formula` extend Theorem 3.1 in two ways. They allow one holomorphic direction ($\ell=0$) and do not require the initial index to be coprime to the degree. For example, at $N=21$ and $p=23$, multiplication by $p$ cycles through $3,6,12$ modulo $21$. The first two indices lie below $21/2$ and the last lies above it.
 
 ## How the return coefficient is obtained
 
