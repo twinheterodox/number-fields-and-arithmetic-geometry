@@ -149,7 +149,13 @@ status:
     results use Brown’s polynomial, the indicated comparison inputs and, for the last volume, Jacobi
     identities. Effectivity uses the positive period volume characterization. The full reverse comparison
     for arbitrary relative periods, general π twists, the joint transcendence degrees and relation ideal,
-    other examples and further explicit regions lie outside this selection.
+    other examples and further explicit regions lie outside this selection. Take W at length r to consist
+    exactly of pullbacks of r regular algebraic one-forms over the algebraic numbers along a common
+    piecewise C¹ path on a smooth affine curve over the algebraic numbers, with ordinary algebraic endpoints.
+    D consists of words admitting such a realization with distinct endpoints. Each pullback is continuous
+    inside each smooth piece with finite one-sided limits, hence bounded. Their product is measurable
+    and bounded on the ordered simplex of finite volume, hence absolutely integrable. The Chen decomposition
+    and the indicated joint orbit and path filtration data remain external for these collections.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -198,15 +204,13 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id001
-      statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+    - statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
         up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
         the real algebraic numbers.
       source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
         as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
         2.6 and 2.20, with coefficients in the real algebraic numbers.
-    - &id002
-      statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+    - statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
         at most the base dimension. At each divisorial order meeting the closure there is an absolutely
         integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
         integrals are relative comparison pairings in the specified span.
@@ -214,16 +218,14 @@ status:
         and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
         chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
         and oriented chain data in §2 are external.
-    - &id003
-      statement: On each finite collection of comparisons, including the indicated high, path or Tate
+    - statement: On each finite collection of comparisons, including the indicated high, path or Tate
         coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
         are linear readouts of group actions. In the column case require the identity point and stability
         by square-zero Lie exponentials.
       source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
         of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
         zero and the compatible realizations are external.
-    - &id004
-      statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+    - statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
         j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
         The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
       source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
@@ -235,26 +237,53 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    - &id005
-      statement: The positive and negative subgraphs over the domain of a real function with semialgebraic
+    - statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+        up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
+        the real algebraic numbers.
+      source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
+        as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
+        2.6 and 2.20, with coefficients in the real algebraic numbers.
+    - statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+        at most the base dimension. At each divisorial order meeting the closure there is an absolutely
+        integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
+        integrals are relative comparison pairings in the specified span.
+      source: Graph dimension via Coste Theorem 3.20. Resolution with change of variables as in Huber
+        and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
+        chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
+        and oriented chain data in §2 are external.
+    - statement: On each finite collection of comparisons, including the indicated high, path or Tate
+        coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
+        are linear readouts of group actions. In the column case require the identity point and stability
+        by square-zero Lie exponentials.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
+        zero and the compatible realizations are external.
+    - statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+        j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
+        The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+      source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
+        the relative alternating complex in §3. Tang and Zou Definition 4.2.2 and Proposition 4.2.3
+        for Sen operators. Scholl §§1.2 and 4.2.0 for the modular weights. Compatible scalar extension
+        and basis choices are supplied.
+    - statement: The positive and negative subgraphs over the domain of a real function with semialgebraic
         graph are semialgebraic over the same field.
       source: Real closed field quantifier elimination, Coste, An Introduction to Semialgebraic Geometry,
         Theorem 2.6 with algebraic coefficients.
-    - &id006
-      statement: The two holomorphic comparison coordinates are algebraic linear combinations of integrals
+    - statement: The two holomorphic comparison coordinates are algebraic linear combinations of integrals
         of continuous semialgebraic coefficients over compact simplices in at most the indicated number
         of variables.
       source: Scholl Theorems 1.2.1 and 1.2.4 and §4.2.0 for the smooth projective realization. Huber
         2204.01402v2, Theorem 7.5 and the discussion of C¹ triangulation on p. 18. The simplex presentation
         over the real algebraic numbers is an input.
-    - &id008
-      statement: The words are pullbacks along the specified paths. The Chen cut formula expresses closed
-        paths through paths with distinct endpoints. In a filtration basis the differential on each
-        graded piece factors linearly through the lower action.
+    - statement: Take W at length r to consist exactly of pullbacks of r regular algebraic one-forms
+        over the algebraic numbers along a common piecewise C¹ path on a smooth affine curve over the
+        algebraic numbers, with ordinary algebraic endpoints. D consists of words admitting such a realization
+        with distinct endpoints. Each pullback is continuous inside each smooth piece with finite one-sided
+        limits, hence bounded. Their product is measurable and bounded on the ordered simplex of finite
+        volume, hence absolutely integrable. The Chen cut formula expresses closed paths through paths
+        with distinct endpoints. In a filtration basis the differential on each graded piece factors
+        linearly through the lower action. ModularFamily requires the stated joint data on lower periods,
+        D integrals and finitely many earlier comparisons at an admissible fresh prime.
       source: Chen concatenation for iterated integrals and the relative path model of Deligne and Goncharov,
         §§3.3, 3.11 and Proposition 3.4. The relative filtration and Künneth identify the graded pieces
         as subquotients of tensor constructions on curve cohomology, as in §5.
@@ -272,38 +301,84 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id007
-      statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
+    - statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
         rational coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two
         coordinates ω₊ and iω₋.
       source: Brown, From the Deligne–Ihara conjecture to multiple modular values, (6.1)–(6.3) and §6.3.
         Brown and Hain 1708.00652 Definition 1.5 and Theorem 1.7, Scholl §§1.2 and 4.1. The comparison
         bases are chosen to absorb rational normalizations.
-    - *id005
-    - *id006
+    - statement: The positive and negative subgraphs over the domain of a real function with semialgebraic
+        graph are semialgebraic over the same field.
+      source: Real closed field quantifier elimination, Coste, An Introduction to Semialgebraic Geometry,
+        Theorem 2.6 with algebraic coefficients.
+    - statement: The two holomorphic comparison coordinates are algebraic linear combinations of integrals
+        of continuous semialgebraic coefficients over compact simplices in at most the indicated number
+        of variables.
+      source: Scholl Theorems 1.2.1 and 1.2.4 and §4.2.0 for the smooth projective realization. Huber
+        2204.01402v2, Theorem 7.5 and the discussion of C¹ triangulation on p. 18. The simplex presentation
+        over the real algebraic numbers is an input.
   - declaration: PeriodDimension.critical_parity
     file: PeriodDimension/Critical.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id007
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    - &id010
-      statement: The nonzero level-one column has the joint comparison presentation with full traceless
+    - statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
+        rational coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two
+        coordinates ω₊ and iω₋.
+      source: Brown, From the Deligne–Ihara conjecture to multiple modular values, (6.1)–(6.3) and §6.3.
+        Brown and Hain 1708.00652 Definition 1.5 and Theorem 1.7, Scholl §§1.2 and 4.1. The comparison
+        bases are chosen to absorb rational normalizations.
+    - statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+        up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
+        the real algebraic numbers.
+      source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
+        as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
+        2.6 and 2.20, with coefficients in the real algebraic numbers.
+    - statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+        at most the base dimension. At each divisorial order meeting the closure there is an absolutely
+        integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
+        integrals are relative comparison pairings in the specified span.
+      source: Graph dimension via Coste Theorem 3.20. Resolution with change of variables as in Huber
+        and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
+        chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
+        and oriented chain data in §2 are external.
+    - statement: On each finite collection of comparisons, including the indicated high, path or Tate
+        coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
+        are linear readouts of group actions. In the column case require the identity point and stability
+        by square-zero Lie exponentials.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
+        zero and the compatible realizations are external.
+    - statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+        j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
+        The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+      source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
+        the relative alternating complex in §3. Tang and Zou Definition 4.2.2 and Proposition 4.2.3
+        for Sen operators. Scholl §§1.2 and 4.2.0 for the modular weights. Compatible scalar extension
+        and basis choices are supplied.
+    - statement: The nonzero level-one column has the joint comparison presentation with full traceless
         Lie projection at weights eleven and zero and the indicated path filtration.
       source: Scholl §4.2.0 with level invariants. Loeffler 1411.1789v2, §2.2, Theorems 2.2.2 and 2.3.1.
         At level one there is no nontrivial quadratic self-twist of conductor dividing the level.
-    - *id008
+    - statement: Take W at length r to consist exactly of pullbacks of r regular algebraic one-forms
+        over the algebraic numbers along a common piecewise C¹ path on a smooth affine curve over the
+        algebraic numbers, with ordinary algebraic endpoints. D consists of words admitting such a realization
+        with distinct endpoints. Each pullback is continuous inside each smooth piece with finite one-sided
+        limits, hence bounded. Their product is measurable and bounded on the ordered simplex of finite
+        volume, hence absolutely integrable. The Chen cut formula expresses closed paths through paths
+        with distinct endpoints. In a filtration basis the differential on each graded piece factors
+        linearly through the lower action. The levelOne hypothesis requires the stated joint data for
+        each finite set of lower periods and D integrals at d = 10. Brown’s polynomial supplies the
+        critical value comparison.
+      source: Chen concatenation for iterated integrals and the relative path model of Deligne and Goncharov,
+        §§3.3, 3.11 and Proposition 3.4. The relative filtration and Künneth identify the graded pieces
+        as subquotients of tensor constructions on curve cohomology, as in §5.
   - declaration: PeriodDimension.critical_compact
     file: PeriodDimension/Twelve.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id009
-      statement: Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+    - statement: Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
         At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
       source: NIST DLMF §§19.4, 19.7, 20.4, 20.7, 20.9, 23.15 and 23.17, with parameter t equal to modulus
         squared. The normalization after substitution is proved in Lean.
@@ -312,25 +387,95 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id009
-    - *id007
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    - *id010
+    - statement: Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+        At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+      source: NIST DLMF §§19.4, 19.7, 20.4, 20.7, 20.9, 23.15 and 23.17, with parameter t equal to modulus
+        squared. The normalization after substitution is proved in Lean.
+    - statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
+        rational coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two
+        coordinates ω₊ and iω₋.
+      source: Brown, From the Deligne–Ihara conjecture to multiple modular values, (6.1)–(6.3) and §6.3.
+        Brown and Hain 1708.00652 Definition 1.5 and Theorem 1.7, Scholl §§1.2 and 4.1. The comparison
+        bases are chosen to absorb rational normalizations.
+    - statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+        up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
+        the real algebraic numbers.
+      source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
+        as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
+        2.6 and 2.20, with coefficients in the real algebraic numbers.
+    - statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+        at most the base dimension. At each divisorial order meeting the closure there is an absolutely
+        integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
+        integrals are relative comparison pairings in the specified span.
+      source: Graph dimension via Coste Theorem 3.20. Resolution with change of variables as in Huber
+        and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
+        chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
+        and oriented chain data in §2 are external.
+    - statement: On each finite collection of comparisons, including the indicated high, path or Tate
+        coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
+        are linear readouts of group actions. In the column case require the identity point and stability
+        by square-zero Lie exponentials.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
+        zero and the compatible realizations are external.
+    - statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+        j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
+        The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+      source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
+        the relative alternating complex in §3. Tang and Zou Definition 4.2.2 and Proposition 4.2.3
+        for Sen operators. Scholl §§1.2 and 4.2.0 for the modular weights. Compatible scalar extension
+        and basis choices are supplied.
+    - statement: The nonzero level-one column has the joint comparison presentation with full traceless
+        Lie projection at weights eleven and zero and the indicated path filtration.
+      source: Scholl §4.2.0 with level invariants. Loeffler 1411.1789v2, §2.2, Theorems 2.2.2 and 2.3.1.
+        At level one there is no nontrivial quadratic self-twist of conductor dividing the level.
   - declaration: PeriodDimension.critical_effective
     file: PeriodDimension/Twelve.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id009
-    - *id007
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    - *id010
+    - statement: Jacobi inversion gives the bijection t ↦ K(1−t)/K(t), positivity and derivative −π/(4t(1−t)K(t)²).
+        At that point take Δ = η²⁴, 2η³ = θ₂θ₃θ₄, θ₂⁴ = tθ₃⁴, θ₄⁴ = (1−t)θ₃⁴ and θ₃² = 2K(t)/π.
+      source: NIST DLMF §§19.4, 19.7, 20.4, 20.7, 20.9, 23.15 and 23.17, with parameter t equal to modulus
+        squared. The normalization after substitution is proved in Lean.
+    - statement: Use the Mellin normalization of the critical values. Brown’s polynomial has the specified
+        rational coefficient vectors and the untwisted holomorphic column x is (2πi)^11 times the two
+        coordinates ω₊ and iω₋.
+      source: Brown, From the Deligne–Ihara conjecture to multiple modular values, (6.1)–(6.3) and §6.3.
+        Brown and Hain 1708.00652 Definition 1.5 and Theorem 1.7, Scholl §§1.2 and 4.1. The comparison
+        bases are chosen to absorb rational normalizations.
+    - statement: Cylindrical decomposition supplies measurability and finitely many disjoint intervals
+        up to null sets on every finite-length fibre. The sum of lengths has semialgebraic graph over
+        the real algebraic numbers.
+      source: Cylindrical algebraic decomposition and real closed field quantifier elimination, applied
+        as in §2, From volume to integral. See Coste, An Introduction to Semialgebraic Geometry, Theorems
+        2.6 and 2.20, with coefficients in the real algebraic numbers.
+    - statement: An integrable semialgebraic graph has a resolved pullback with chart values in dimension
+        at most the base dimension. At each divisorial order meeting the closure there is an absolutely
+        integrable orthant with a power times a continuous unit on transverse intervals. Regular chart
+        integrals are relative comparison pairings in the specified span.
+      source: Graph dimension via Coste Theorem 3.20. Resolution with change of variables as in Huber
+        and Müller-Stach, Periods and Nori Motives, §12.2, proofs of Theorems 12.2.1 and 12.2.4. Relative
+        chain pairing uses Huber 2204.01402v2, Proposition 6.1 and Theorem 7.5. The graph presentation
+        and oriented chain data in §2 are external.
+    - statement: On each finite collection of comparisons, including the indicated high, path or Tate
+        coordinates, algebraic polynomial relations persist on the connected joint orbit. Coordinates
+        are linear readouts of group actions. In the column case require the identity point and stability
+        by square-zero Lie exponentials.
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, in the convention
+        of (O). Relative presentations via Long and Le Blanc 2612.01535v1 §8.1. Lie integration in characteristic
+        zero and the compatible realizations are external.
+    - statement: The joint action has the simultaneous Hodge–Tate operator. Lower weights are j+a with
+        j bounded by the dimension r of a smooth projective stratum and r+a at most the dimension bound.
+        The Tate line has weight one. In the column argument the new rank-two weights are d+1 and zero.
+      source: Beilinson 1102.1294v5 Theorem 3.6, localization and purity for the Gysin filtration and
+        the relative alternating complex in §3. Tang and Zou Definition 4.2.2 and Proposition 4.2.3
+        for Sen operators. Scholl §§1.2 and 4.2.0 for the modular weights. Compatible scalar extension
+        and basis choices are supplied.
+    - statement: The nonzero level-one column has the joint comparison presentation with full traceless
+        Lie projection at weights eleven and zero and the indicated path filtration.
+      source: Scholl §4.2.0 with level invariants. Loeffler 1411.1789v2, §2.2, Theorems 2.2.2 and 2.3.1.
+        At level one there is no nontrivial quadratic self-twist of conductor dividing the level.
     - statement: For each e from one to ten and every finite lower system take the cyclic twisted representation
         ρ. The untwisted action is χ^e ρ, the original operator has a nonzero weight-zero vector, the
         twist subtracts e and the lower operator has the stratum presentation. Require joint period
@@ -363,7 +508,13 @@ fidelity:
     for arbitrary relative periods, general π twists, the joint transcendence degrees and relation ideal,
     other examples and further explicit regions lie outside this selection. The sequence argument uses
     one fresh prime for each finite set of previous comparisons. For positive critical values effective
-    means realizable as a finite volume, by Viu-Sos Theorem 1.1.
+    means realizable as a finite volume, by Viu-Sos Theorem 1.1. Take W at length r to consist exactly
+    of pullbacks of r regular algebraic one-forms over the algebraic numbers along a common piecewise
+    C¹ path on a smooth affine curve over the algebraic numbers, with ordinary algebraic endpoints.
+    D consists of words admitting such a realization with distinct endpoints. Each pullback is continuous
+    inside each smooth piece with finite one-sided limits, hence bounded. Their product is measurable
+    and bounded on the ordered simplex of finite volume, hence absolutely integrable. The Chen decomposition
+    and the indicated joint orbit and path filtration data remain external for these collections.
 review:
   status: self-assessed
   notes: Self-assessment against Hexagon 2612.01747v1. The independent manuscript audit is separate
@@ -442,9 +593,15 @@ alignment:
       are semialgebraic over the same field.
     - The two holomorphic comparison coordinates are algebraic linear combinations of integrals of continuous
       semialgebraic coefficients over compact simplices in at most the indicated number of variables.
-    - The words are pullbacks along the specified paths. The Chen cut formula expresses closed paths
-      through paths with distinct endpoints. In a filtration basis the differential on each graded piece
-      factors linearly through the lower action.
+    - Take W at length r to consist exactly of pullbacks of r regular algebraic one-forms over the algebraic
+      numbers along a common piecewise C¹ path on a smooth affine curve over the algebraic numbers,
+      with ordinary algebraic endpoints. D consists of words admitting such a realization with distinct
+      endpoints. Each pullback is continuous inside each smooth piece with finite one-sided limits,
+      hence bounded. Their product is measurable and bounded on the ordered simplex of finite volume,
+      hence absolutely integrable. The Chen cut formula expresses closed paths through paths with distinct
+      endpoints. In a filtration basis the differential on each graded piece factors linearly through
+      the lower action. ModularFamily requires the stated joint data on lower periods, D integrals and
+      finitely many earlier comparisons at an admissible fresh prime.
     - For weight d+2 the specified Scholl data are available at all sufficiently large odd primes q.
       Their inertia at q has Artin exponent one and determinant one. For every finite earlier comparison
       system it is unramified above a bound. In the projected new and earlier blocks, equations for
@@ -488,9 +645,15 @@ alignment:
       line has weight one. In the column argument the new rank-two weights are d+1 and zero.
     - The nonzero level-one column has the joint comparison presentation with full traceless Lie projection
       at weights eleven and zero and the indicated path filtration.
-    - The words are pullbacks along the specified paths. The Chen cut formula expresses closed paths
-      through paths with distinct endpoints. In a filtration basis the differential on each graded piece
-      factors linearly through the lower action.
+    - Take W at length r to consist exactly of pullbacks of r regular algebraic one-forms over the algebraic
+      numbers along a common piecewise C¹ path on a smooth affine curve over the algebraic numbers,
+      with ordinary algebraic endpoints. D consists of words admitting such a realization with distinct
+      endpoints. Each pullback is continuous inside each smooth piece with finite one-sided limits,
+      hence bounded. Their product is measurable and bounded on the ordered simplex of finite volume,
+      hence absolutely integrable. The Chen cut formula expresses closed paths through paths with distinct
+      endpoints. In a filtration basis the differential on each graded piece factors linearly through
+      the lower action. The levelOne hypothesis requires the stated joint data for each finite set of
+      lower periods and D integrals at d = 10. Brown’s polynomial supplies the critical value comparison.
   - source: A compact semialgebraic region in twelve coordinates realizes L(Δ,11).
     lean: PeriodDimension.critical_compact
     module: PeriodDimensionSolution

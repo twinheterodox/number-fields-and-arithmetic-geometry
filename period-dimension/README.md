@@ -22,7 +22,7 @@ The two dimension questions differ already for π². Field operations recover it
 
 Lean constructs the compact solid of volume $\pi^n$ unconditionally. Under the comparison and weight hypotheses in the guide, it proves the minimum $n+1$ even for unbounded sets of finite volume. This rules out an area of $\pi^2$ in the plane.
 
-The conditional proofs also give the infinite independent sequence after adjoining curve integrals, the field and parity results for the eleven critical values of Ramanujan’s form, and the effective-period criterion with exact minimum twelve at the last value. The [guide](lean/README.md) specifies the geometric, period, modular and elliptic integral inputs to each result. The arbitrary-twist formula, additional relations and examples lie outside this selection.
+The conditional proofs also give the infinite independent sequence after adjoining curve integrals, the field and parity results for the eleven critical values of Ramanujan’s form, and the effective-period criterion with exact minimum twelve at the last value. The [guide](lean/README.md) specifies the geometric, period, modular and elliptic integral inputs to each result. The curve words are precisely pullbacks of regular forms along the stated piecewise C¹ paths. Their products are bounded on the ordered simplices. Chen’s identity and the joint actions on the distinct-endpoint integrals are external inputs. The arbitrary-twist formula, additional relations and examples lie outside this selection.
 
 ## Reproduce
 
