@@ -9,8 +9,8 @@
   "shell_escape": false,
   "status": "passed",
   "internal_links_checked": 124,
-  "source_sha256": "f7391b56bd9d5362259df347d868b5fd5b3de32cc027eb6aa1fbc09c1dd30ba6",
-  "pdf_sha256": "05e1260e02ae88757f168e444c12250b8cd6a02c6ec8026c1492ac20b3fb3992",
-  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/6cdc2bdf5b5f59a103fd944d198508df08bb767b/ono-kloosterman-bessel-sums/lean/README.md",
+  "source_sha256": "f6eec5c2efae3db2e84b376304fea11d295c99824faba2a71baebb2d667c8dc7",
+  "pdf_sha256": "340359e93b5f0007cd05fe14c4eb374ad2e61383ef206088c67e508f85fa5d52",
+  "lean": "https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/4f3d0e35dd060d991d96ed866b8e351198af8fac/ono-kloosterman-bessel-sums/lean/README.md",
   "lean_link_page": 16
 }

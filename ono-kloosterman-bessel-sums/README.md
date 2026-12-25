@@ -36,7 +36,7 @@ The transcendence results use [OpenAI's period orbit theorem](https://github.com
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/6cdc2bdf5b5f59a103fd944d198508df08bb767b/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/4f3d0e35dd060d991d96ed866b8e351198af8fac/ono-kloosterman-bessel-sums/lean/README.md) · [Current project](lean/README.md)
 
 Lean proves positivity when the level divides both indices, using the Weil bound in weight two. The proofs of transcendence use period orbits, a realization of the coefficients and, for the sums, Fourier identities.
 
