@@ -40,7 +40,7 @@ The transcendence results use [OpenAI's period orbit theorem](https://github.com
 
 Lean proves positivity when the level divides both indices, using the Weil bound in weight two. The proofs of transcendence use period orbits, a realization of the coefficients and, for the sums, Fourier identities.
 
-The formalization also covers Fonseca’s prediction, the finite algebraic test for vanishing, the six transcendence degrees and recovery of the fields from the first rows. The guide specifies the period, modular and arithmetic inputs for each result. The test takes arithmetic data as input. The modular-symbol implementation, examples and alternative weight-two argument lie outside this selection.
+The formalization also covers Fonseca’s prediction, the finite algebraic test for vanishing, the six transcendence degrees and recovery of the fields from the first rows. The guide specifies the period, modular and arithmetic inputs for each result. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient. This affects the six degrees, independence, Fonseca’s prediction, the diagonal assertion and the vanishing test. The test takes arithmetic data as input. The modular-symbol implementation, examples and alternative weight-two argument lie outside this selection.
 
 ## Reproduce the paper
 

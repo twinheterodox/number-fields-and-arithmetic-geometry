@@ -1,8 +1,11 @@
 version: v0.4
 project:
   name: Transcendence, vanishing and fields of Ono’s Kloosterman–Bessel sums
-  description: Conditional proofs for both signs, including the six field degrees, first-index recovery,
-    a finite algebraic test and Fonseca’s prediction.
+  description: For Ono’s Kloosterman–Bessel sums we prove transcendence of nonzero sums of either sign
+    and positivity of modified sums when the level divides both indices. Linear and algebraic independence
+    over the algebraic numbers agree for finite modified lists and, at one weight, for lists of either
+    sign. We give six field degrees, first-row recovery, a vanishing test and Fonseca’s prediction,
+    subject to the stated period, modular, group and arithmetic inputs.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -110,7 +113,10 @@ status:
     data, projected translations, CM lattice and path identities, and individual image and Galois comparison
     hypotheses as listed per statement. The explicit level-one and parity examples, the alternative
     weight-two proof, the construction of arithmetic input data by modular symbols and implementation
-    of the test are outside this selection.
+    of the test are outside this selection. Monodromy.inner assumes externally that every abstract automorphism
+    e of PSL₂(ℂ) satisfying pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner.
+    No algebraicity of e is built into this hypothesis. The theorem for algebraic automorphisms alone
+    is insufficient.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -123,8 +129,7 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id001
-      statement: Every finite set of comparison matrices and rational involutions has a complex linear
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
         space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
         relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
       source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
@@ -135,9 +140,13 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id001
-    - &id002
-      statement: For each weight and level, the coefficient field of both signs lies in the field of
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
         entries of QCP for the given comparison data.
       source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
         1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
@@ -146,10 +155,17 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id001
-    - *id002
-    - &id003
-      statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
         the ordinary diagonal term and regularized weight two.
       source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
   - declaration: OnoSums.ono
@@ -157,16 +173,25 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id001
-    - *id002
-    - *id003
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
   - declaration: OnoSums.positive
     file: OnoSums/Positive.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id004
-      statement: Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus j is
+    - statement: Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus j is
         at most τ(j) √(j gcd(a,b,j)) for all positive a,b,j.
       source: Browning, Vinay Kumaraswamy and Steiner, arXiv 1609.06097v2, (3.1).
   - declaration: OnoSums.level_one
@@ -174,17 +199,28 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id001
-    - *id002
-    - *id003
-    - *id004
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
+    - statement: Only for weight two, the absolute Kloosterman sum with indices −a,b and modulus j is
+        at most τ(j) √(j gcd(a,b,j)) for all positive a,b,j.
+      source: Browning, Vinay Kumaraswamy and Steiner, arXiv 1609.06097v2, (3.1).
   - declaration: OnoSums.first_rows
     file: OnoSums/Answer.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id005
-      statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
         expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
         t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
         For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
@@ -194,12 +230,10 @@ status:
         and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
         Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
         and transport of bases are external.
-    - &id006
-      statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
         the ordinary diagonal term and regularized weight two.
       source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
-    - &id007
-      statement: The cusp rows have convergent expansions tending to zero on a sequence approaching
+    - statement: The cusp rows have convergent expansions tending to zero on a sequence approaching
         q=1. Along a transform of the cusp at infinity tending to 1/N, the weight factor tends to zero,
         the transformed cusp rows vanish in the limit and the transformed H₁ equals q⁻¹ plus a tail
         tending to zero.
@@ -210,21 +244,27 @@ status:
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - &id008
-      statement: Every finite set of comparison matrices and rational involutions has a complex linear
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
         space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
         relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
       source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
         systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
         conditions.
-    - &id009
-      statement: For each weight and level, the coefficient field of both signs lies in the field of
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
         entries of QCP for the given comparison data.
       source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
         1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
-    - *id005
-    - &id010
-      statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+        expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
+        t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
+        For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
+        two signs, assume Q₁=(k−2)!u₁, Qₘ=−M T⁻¹λₘ and (μₘ+wₘ,νₘ)ᵢ=−λₘᵢ(βᵢ,1)/tᵢ. The coefficient rows
+        are uₙλₘ and Hₘₙ+uₙwₘ.
+      source: BasisData in §5 coordinates. Stein, Explicitly Computing Modular Forms, Theorem 9.4. Diamond
+        and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
+        Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
+        and transport of bases are external.
+    - statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
         every label and choosing an occurring scale for each. Supply the good Hecke recurrence and a
         normalized quadratic character for each twist, including the odd CM self-twist. Individual projected
         translations have algebraic second column and conjugation reverses translation. For square-invariant
@@ -234,8 +274,7 @@ status:
         and the quotient. Stein §9.2 and Diamond and Im §6.3 for projection by multiplicity one. Loeffler
         1411.1789v2 §§2.2–2.4 for twist and induced data. These are hypotheses on the chosen comparison
         data.
-    - &id011
-      statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
+    - statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
         generator expansion with integral norm form, finite character and additive phase, and the sums
         of the scaled kernels on each residue fibre. The scaled L-function and weighted kernel sum are
         analytic on a connected set containing that point and ℓ=k−1. Class factors and scaled torsion
@@ -243,88 +282,316 @@ status:
       source: LatticeData in §6.2. Ehlen, Li and Schwagenscheidt 2210.07341v2 §2.2 for the ideal series.
         Bannai and Kobayashi math/0610163v4, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11
         for the scaled lattice functions. The ideal parametrization and analytic data are supplied.
-    - &id012
-      statement: For each CM comparison frame, both entries of its first column are algebraic combinations
+    - statement: For each CM comparison frame, both entries of its first column are algebraic combinations
         of coefficients of path polynomials of degree at most k−2. At finite endpoints assume the Mellin
         value −(k−2)! Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes
         1/(jL) for positive j. The determinant is an algebraic multiple of (2πi)^(k−1).
       source: Paths and CMData in §6.2. Fonseca 1912.02277v2, (6.3) and §6 for comparison and pairing.
         The endpoint integral, change of variables and choice of Betti coordinates are external.
-    - &id013
-      statement: On the selected frames, polynomial relations persist under the connected period action.
-        Each non-CM projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization
-        by the full Galois actions. On CM planes conjugation exchanges axes, the connected matrices
-        multiply, the projective ratio image is Zariski closed and the full action preserves or inverts
-        according to distinct quadratic signs.
+    - statement: On the selected frames, polynomial relations persist under the connected period action.
+        Each non-CM projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions.
+        On CM planes conjugation exchanges axes, the connected matrices multiply, the projective ratio
+        image is Zariski closed and the full action preserves or inverts according to distinct quadratic
+        signs. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying
+        pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of
+        e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
       source: Monodromy in §7. Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1.
-        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Algebraic group facts used as inputs
-        include closedness of images and innerness for algebraic automorphisms of type A₁. Scalar extension
-        to the indicated planes is external.
-    - &id014
-      statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
+        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Closedness of the indicated images
+        is assumed. The graph hypothesis is a separate external input beyond innerness for algebraic
+        automorphisms of type A₁. Scalar extension to the indicated planes is external.
+    - statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
         finite projective image. The full linear actions have scalar projective fibres, equal determinants
         at equal weight and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet
         characters on almost all good primes. Equal-weight representatives with such a trace twist coincide.
       source: GaloisData and TorusComparison in §7. Scholl, Theorems 1.2.1 and 1.2.4 and §1.3. Loeffler
         1411.1789v2 §2.1 and Remark 2.1.2. Hodge–Tate comparison, classification of quadratic characters
         of ℚ and the choice of one representative per twist class.
-    - *id006
-    - *id007
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
+    - statement: The cusp rows have convergent expansions tending to zero on a sequence approaching
+        q=1. Along a transform of the cusp at infinity tending to 1/N, the weight factor tends to zero,
+        the transformed cusp rows vanish in the limit and the transformed H₁ equals q⁻¹ plus a tail
+        tending to zero.
+      source: AtZero and AtPole in §8. Fourier expansions and the weight-k transformation of cusp and
+        weakly holomorphic forms, Fonseca 1912.02277v2 §§3–5.
   - declaration: OnoSums.sums_independence
     file: OnoSums/Answer.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id008
-    - *id009
-    - *id005
-    - *id010
-    - *id011
-    - *id012
-    - *id013
-    - *id014
-    - *id006
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+        expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
+        t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
+        For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
+        two signs, assume Q₁=(k−2)!u₁, Qₘ=−M T⁻¹λₘ and (μₘ+wₘ,νₘ)ᵢ=−λₘᵢ(βᵢ,1)/tᵢ. The coefficient rows
+        are uₙλₘ and Hₘₙ+uₙwₘ.
+      source: BasisData in §5 coordinates. Stein, Explicitly Computing Modular Forms, Theorem 9.4. Diamond
+        and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
+        Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
+        and transport of bases are external.
+    - statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
+        every label and choosing an occurring scale for each. Supply the good Hecke recurrence and a
+        normalized quadratic character for each twist, including the odd CM self-twist. Individual projected
+        translations have algebraic second column and conjugation reverses translation. For square-invariant
+        weights in the desired good eigenspace the undilated projection is given by the first Fourier
+        coefficient.
+      source: Partition, TwistSystem and Pullback in §6.1. Fonseca 1912.02277v2, (6.3) and §5 for pullbacks
+        and the quotient. Stein §9.2 and Diamond and Im §6.3 for projection by multiplicity one. Loeffler
+        1411.1789v2 §§2.2–2.4 for twist and induced data. These are hypotheses on the chosen comparison
+        data.
+    - statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
+        generator expansion with integral norm form, finite character and additive phase, and the sums
+        of the scaled kernels on each residue fibre. The scaled L-function and weighted kernel sum are
+        analytic on a connected set containing that point and ℓ=k−1. Class factors and scaled torsion
+        values at ℓ are algebraic.
+      source: LatticeData in §6.2. Ehlen, Li and Schwagenscheidt 2210.07341v2 §2.2 for the ideal series.
+        Bannai and Kobayashi math/0610163v4, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11
+        for the scaled lattice functions. The ideal parametrization and analytic data are supplied.
+    - statement: For each CM comparison frame, both entries of its first column are algebraic combinations
+        of coefficients of path polynomials of degree at most k−2. At finite endpoints assume the Mellin
+        value −(k−2)! Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes
+        1/(jL) for positive j. The determinant is an algebraic multiple of (2πi)^(k−1).
+      source: Paths and CMData in §6.2. Fonseca 1912.02277v2, (6.3) and §6 for comparison and pairing.
+        The endpoint integral, change of variables and choice of Betti coordinates are external.
+    - statement: On the selected frames, polynomial relations persist under the connected period action.
+        Each non-CM projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions.
+        On CM planes conjugation exchanges axes, the connected matrices multiply, the projective ratio
+        image is Zariski closed and the full action preserves or inverts according to distinct quadratic
+        signs. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying
+        pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of
+        e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
+      source: Monodromy in §7. Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1.
+        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Closedness of the indicated images
+        is assumed. The graph hypothesis is a separate external input beyond innerness for algebraic
+        automorphisms of type A₁. Scalar extension to the indicated planes is external.
+    - statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
+        finite projective image. The full linear actions have scalar projective fibres, equal determinants
+        at equal weight and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet
+        characters on almost all good primes. Equal-weight representatives with such a trace twist coincide.
+      source: GaloisData and TorusComparison in §7. Scholl, Theorems 1.2.1 and 1.2.4 and §1.3. Loeffler
+        1411.1789v2 §2.1 and Remark 2.1.2. Hodge–Tate comparison, classification of quadratic characters
+        of ℚ and the choice of one representative per twist class.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
   - declaration: OnoSums.fonseca_prediction
     file: OnoSums/Answer.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id008
-    - *id009
-    - *id005
-    - *id010
-    - *id011
-    - *id012
-    - *id013
-    - *id014
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+        expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
+        t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
+        For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
+        two signs, assume Q₁=(k−2)!u₁, Qₘ=−M T⁻¹λₘ and (μₘ+wₘ,νₘ)ᵢ=−λₘᵢ(βᵢ,1)/tᵢ. The coefficient rows
+        are uₙλₘ and Hₘₙ+uₙwₘ.
+      source: BasisData in §5 coordinates. Stein, Explicitly Computing Modular Forms, Theorem 9.4. Diamond
+        and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
+        Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
+        and transport of bases are external.
+    - statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
+        every label and choosing an occurring scale for each. Supply the good Hecke recurrence and a
+        normalized quadratic character for each twist, including the odd CM self-twist. Individual projected
+        translations have algebraic second column and conjugation reverses translation. For square-invariant
+        weights in the desired good eigenspace the undilated projection is given by the first Fourier
+        coefficient.
+      source: Partition, TwistSystem and Pullback in §6.1. Fonseca 1912.02277v2, (6.3) and §5 for pullbacks
+        and the quotient. Stein §9.2 and Diamond and Im §6.3 for projection by multiplicity one. Loeffler
+        1411.1789v2 §§2.2–2.4 for twist and induced data. These are hypotheses on the chosen comparison
+        data.
+    - statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
+        generator expansion with integral norm form, finite character and additive phase, and the sums
+        of the scaled kernels on each residue fibre. The scaled L-function and weighted kernel sum are
+        analytic on a connected set containing that point and ℓ=k−1. Class factors and scaled torsion
+        values at ℓ are algebraic.
+      source: LatticeData in §6.2. Ehlen, Li and Schwagenscheidt 2210.07341v2 §2.2 for the ideal series.
+        Bannai and Kobayashi math/0610163v4, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11
+        for the scaled lattice functions. The ideal parametrization and analytic data are supplied.
+    - statement: For each CM comparison frame, both entries of its first column are algebraic combinations
+        of coefficients of path polynomials of degree at most k−2. At finite endpoints assume the Mellin
+        value −(k−2)! Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes
+        1/(jL) for positive j. The determinant is an algebraic multiple of (2πi)^(k−1).
+      source: Paths and CMData in §6.2. Fonseca 1912.02277v2, (6.3) and §6 for comparison and pairing.
+        The endpoint integral, change of variables and choice of Betti coordinates are external.
+    - statement: On the selected frames, polynomial relations persist under the connected period action.
+        Each non-CM projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions.
+        On CM planes conjugation exchanges axes, the connected matrices multiply, the projective ratio
+        image is Zariski closed and the full action preserves or inverts according to distinct quadratic
+        signs. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying
+        pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of
+        e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
+      source: Monodromy in §7. Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1.
+        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Closedness of the indicated images
+        is assumed. The graph hypothesis is a separate external input beyond innerness for algebraic
+        automorphisms of type A₁. Scalar extension to the indicated planes is external.
+    - statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
+        finite projective image. The full linear actions have scalar projective fibres, equal determinants
+        at equal weight and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet
+        characters on almost all good primes. Equal-weight representatives with such a trace twist coincide.
+      source: GaloisData and TorusComparison in §7. Scholl, Theorems 1.2.1 and 1.2.4 and §1.3. Loeffler
+        1411.1789v2 §2.1 and Remark 2.1.2. Hodge–Tate comparison, classification of quadratic characters
+        of ℚ and the choice of one representative per twist class.
   - declaration: OnoSums.diagonal_ordinary
     file: OnoSums/Answer.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id008
-    - *id009
-    - *id005
-    - *id010
-    - *id011
-    - *id012
-    - *id013
-    - *id014
-    - *id006
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+        expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
+        t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
+        For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
+        two signs, assume Q₁=(k−2)!u₁, Qₘ=−M T⁻¹λₘ and (μₘ+wₘ,νₘ)ᵢ=−λₘᵢ(βᵢ,1)/tᵢ. The coefficient rows
+        are uₙλₘ and Hₘₙ+uₙwₘ.
+      source: BasisData in §5 coordinates. Stein, Explicitly Computing Modular Forms, Theorem 9.4. Diamond
+        and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
+        Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
+        and transport of bases are external.
+    - statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
+        every label and choosing an occurring scale for each. Supply the good Hecke recurrence and a
+        normalized quadratic character for each twist, including the odd CM self-twist. Individual projected
+        translations have algebraic second column and conjugation reverses translation. For square-invariant
+        weights in the desired good eigenspace the undilated projection is given by the first Fourier
+        coefficient.
+      source: Partition, TwistSystem and Pullback in §6.1. Fonseca 1912.02277v2, (6.3) and §5 for pullbacks
+        and the quotient. Stein §9.2 and Diamond and Im §6.3 for projection by multiplicity one. Loeffler
+        1411.1789v2 §§2.2–2.4 for twist and induced data. These are hypotheses on the chosen comparison
+        data.
+    - statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
+        generator expansion with integral norm form, finite character and additive phase, and the sums
+        of the scaled kernels on each residue fibre. The scaled L-function and weighted kernel sum are
+        analytic on a connected set containing that point and ℓ=k−1. Class factors and scaled torsion
+        values at ℓ are algebraic.
+      source: LatticeData in §6.2. Ehlen, Li and Schwagenscheidt 2210.07341v2 §2.2 for the ideal series.
+        Bannai and Kobayashi math/0610163v4, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11
+        for the scaled lattice functions. The ideal parametrization and analytic data are supplied.
+    - statement: For each CM comparison frame, both entries of its first column are algebraic combinations
+        of coefficients of path polynomials of degree at most k−2. At finite endpoints assume the Mellin
+        value −(k−2)! Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes
+        1/(jL) for positive j. The determinant is an algebraic multiple of (2πi)^(k−1).
+      source: Paths and CMData in §6.2. Fonseca 1912.02277v2, (6.3) and §6 for comparison and pairing.
+        The endpoint integral, change of variables and choice of Betti coordinates are external.
+    - statement: On the selected frames, polynomial relations persist under the connected period action.
+        Each non-CM projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions.
+        On CM planes conjugation exchanges axes, the connected matrices multiply, the projective ratio
+        image is Zariski closed and the full action preserves or inverts according to distinct quadratic
+        signs. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying
+        pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of
+        e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
+      source: Monodromy in §7. Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1.
+        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Closedness of the indicated images
+        is assumed. The graph hypothesis is a separate external input beyond innerness for algebraic
+        automorphisms of type A₁. Scalar extension to the indicated planes is external.
+    - statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
+        finite projective image. The full linear actions have scalar projective fibres, equal determinants
+        at equal weight and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet
+        characters on almost all good primes. Equal-weight representatives with such a trace twist coincide.
+      source: GaloisData and TorusComparison in §7. Scholl, Theorems 1.2.1 and 1.2.4 and §1.3. Loeffler
+        1411.1789v2 §2.1 and Remark 2.1.2. Hodge–Tate comparison, classification of quadratic characters
+        of ℚ and the choice of one representative per twist class.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
   - declaration: OnoSums.vanishing_test
     file: OnoSums/Answer.lean
     sorry_count: 0
     comparator_config: comparator.json
     literature_dependencies:
-    - *id008
-    - *id009
-    - *id005
-    - *id010
-    - *id011
-    - *id012
-    - *id013
-    - *id014
-    - *id006
+    - statement: Every finite set of comparison matrices and rational involutions has a complex linear
+        space of directions (X,a) stable under (CXC,a) with a surjective Tate differential. Polynomial
+        relations on the matrices, their inverses and π persist under (exp(X)P, Q exp(-X), exp(a)π).
+      source: Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1, applied to the
+        systems, duals and Tate line. Section 2 of the source paper explains the Lie and cyclotomic
+        conditions.
+    - statement: For each weight and level, the coefficient field of both signs lies in the field of
+        entries of QCP for the given comparison data.
+      source: Fonseca, arXiv 1912.02277v2, Theorem 9.3. For the geometric realizations see Scholl, Theorems
+        1.2.1 and 1.2.4 and §1.3, and Section 2 of the source paper.
+    - statement: For each level and weight take a finite algebraic oldform basis with separating Fourier
+        expansions, an undilated normalized copy in each good Hecke block, and common nonzero scale
+        t and common slope β on its copies. The perfect pairing M is self-adjoint for the good operators.
+        For algebraic weak representatives H with coordinates μ,ν and cusp corrections λ and w for the
+        two signs, assume Q₁=(k−2)!u₁, Qₘ=−M T⁻¹λₘ and (μₘ+wₘ,νₘ)ᵢ=−λₘᵢ(βᵢ,1)/tᵢ. The coefficient rows
+        are uₙλₘ and Hₘₙ+uₙwₘ.
+      source: BasisData in §5 coordinates. Stein, Explicitly Computing Modular Forms, Theorem 9.4. Diamond
+        and Im §§6.2–6.3, Remarks 6.3.3–6.3.4. Fonseca 1912.02277v2, Corollary 5.4, Proposition 6.3,
+        Corollary 6.5, Proposition 7.7 and (9.3), including weight two. The choice of representatives
+        and transport of bases are external.
+    - statement: Label the old copies by their non-CM quadratic twist classes and CM fields, covering
+        every label and choosing an occurring scale for each. Supply the good Hecke recurrence and a
+        normalized quadratic character for each twist, including the odd CM self-twist. Individual projected
+        translations have algebraic second column and conjugation reverses translation. For square-invariant
+        weights in the desired good eigenspace the undilated projection is given by the first Fourier
+        coefficient.
+      source: Partition, TwistSystem and Pullback in §6.1. Fonseca 1912.02277v2, (6.3) and §5 for pullbacks
+        and the quotient. Stein §9.2 and Diamond and Im §6.3 for projection by multiplicity one. Loeffler
+        1411.1789v2 §§2.2–2.4 for twist and induced data. These are hypotheses on the chosen comparison
+        data.
+    - statement: Use a common nonzero CM period Ω for a field. Near a convergence point take the ideal
+        generator expansion with integral norm form, finite character and additive phase, and the sums
+        of the scaled kernels on each residue fibre. The scaled L-function and weighted kernel sum are
+        analytic on a connected set containing that point and ℓ=k−1. Class factors and scaled torsion
+        values at ℓ are algebraic.
+      source: LatticeData in §6.2. Ehlen, Li and Schwagenscheidt 2210.07341v2 §2.2 for the ideal series.
+        Bannai and Kobayashi math/0610163v4, Definition 1.1, Proposition 1.3 and Corollaries 2.10–2.11
+        for the scaled lattice functions. The ideal parametrization and analytic data are supplied.
+    - statement: For each CM comparison frame, both entries of its first column are algebraic combinations
+        of coefficients of path polynomials of degree at most k−2. At finite endpoints assume the Mellin
+        value −(k−2)! Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes
+        1/(jL) for positive j. The determinant is an algebraic multiple of (2πi)^(k−1).
+      source: Paths and CMData in §6.2. Fonseca 1912.02277v2, (6.3) and §6 for comparison and pairing.
+        The endpoint integral, change of variables and choice of Betti coordinates are external.
+    - statement: On the selected frames, polynomial relations persist under the connected period action.
+        Each non-CM projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions.
+        On CM planes conjugation exchanges axes, the connected matrices multiply, the projective ratio
+        image is Zariski closed and the full action preserves or inverts according to distinct quadratic
+        signs. Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying
+        pᵢ(g) = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of
+        e is built into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
+      source: Monodromy in §7. Monodromy and algebraic relations among periods, Theorem 7.3 and §8.1.
+        Loeffler 1411.1789v2, Theorems 2.2.2 and 2.3.1 and §2.4. Closedness of the indicated images
+        is assumed. The graph hypothesis is a separate external input beyond innerness for algebraic
+        automorphisms of type A₁. Scalar extension to the indicated planes is external.
+    - statement: Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for
+        finite projective image. The full linear actions have scalar projective fibres, equal determinants
+        at equal weight and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet
+        characters on almost all good primes. Equal-weight representatives with such a trace twist coincide.
+      source: GaloisData and TorusComparison in §7. Scholl, Theorems 1.2.1 and 1.2.4 and §1.3. Loeffler
+        1411.1789v2 §2.1 and Remark 2.1.2. Hodge–Tate comparison, classification of quadratic characters
+        of ℚ and the choice of one representative per twist class.
+    - statement: The two Fourier coefficient formulas with factor 2π (-1)^(k/2) (√(n/m))^(k−1), including
+        the ordinary diagonal term and regularized weight two.
+      source: Fonseca, arXiv 1912.02277v2, Proposition 3.6, with the normalization in §3.
 automation:
   methods:
   - method: agent
@@ -350,7 +617,10 @@ fidelity:
     hypotheses as listed per statement. The explicit level-one and parity examples, the alternative
     weight-two proof, the construction of arithmetic input data by modular symbols and implementation
     of the test are outside this selection. The projective product proof uses simple groups and commutators.
-    The CM argument uses finite residue fibres and interpolation.
+    The CM argument uses finite residue fibres and interpolation. Monodromy.inner assumes externally
+    that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g) = e(pⱼ(g)) for all g for two selected
+    non-CM projections is inner. No algebraicity of e is built into this hypothesis. The theorem for
+    algebraic automorphisms alone is insufficient.
 review:
   status: self-assessed
   notes: Self-assessment against Hexagon 2612.01793v1. The independent manuscript audit is separate
@@ -471,10 +741,12 @@ alignment:
       Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes 1/(jL) for positive
       j. The determinant is an algebraic multiple of (2πi)^(k−1).
     - On the selected frames, polynomial relations persist under the connected period action. Each non-CM
-      projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization by the
-      full Galois actions. On CM planes conjugation exchanges axes, the connected matrices multiply,
-      the projective ratio image is Zariski closed and the full action preserves or inverts according
-      to distinct quadratic signs.
+      projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions. On CM
+      planes conjugation exchanges axes, the connected matrices multiply, the projective ratio image
+      is Zariski closed and the full action preserves or inverts according to distinct quadratic signs.
+      Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g)
+      = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built
+      into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
     - Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for finite projective
       image. The full linear actions have scalar projective fibres, equal determinants at equal weight
       and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet characters on
@@ -515,10 +787,12 @@ alignment:
       Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes 1/(jL) for positive
       j. The determinant is an algebraic multiple of (2πi)^(k−1).
     - On the selected frames, polynomial relations persist under the connected period action. Each non-CM
-      projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization by the
-      full Galois actions. On CM planes conjugation exchanges axes, the connected matrices multiply,
-      the projective ratio image is Zariski closed and the full action preserves or inverts according
-      to distinct quadratic signs.
+      projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions. On CM
+      planes conjugation exchanges axes, the connected matrices multiply, the projective ratio image
+      is Zariski closed and the full action preserves or inverts according to distinct quadratic signs.
+      Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g)
+      = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built
+      into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
     - Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for finite projective
       image. The full linear actions have scalar projective fibres, equal determinants at equal weight
       and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet characters on
@@ -556,10 +830,12 @@ alignment:
       Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes 1/(jL) for positive
       j. The determinant is an algebraic multiple of (2πi)^(k−1).
     - On the selected frames, polynomial relations persist under the connected period action. Each non-CM
-      projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization by the
-      full Galois actions. On CM planes conjugation exchanges axes, the connected matrices multiply,
-      the projective ratio image is Zariski closed and the full action preserves or inverts according
-      to distinct quadratic signs.
+      projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions. On CM
+      planes conjugation exchanges axes, the connected matrices multiply, the projective ratio image
+      is Zariski closed and the full action preserves or inverts according to distinct quadratic signs.
+      Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g)
+      = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built
+      into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
     - Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for finite projective
       image. The full linear actions have scalar projective fibres, equal determinants at equal weight
       and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet characters on
@@ -595,10 +871,12 @@ alignment:
       Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes 1/(jL) for positive
       j. The determinant is an algebraic multiple of (2πi)^(k−1).
     - On the selected frames, polynomial relations persist under the connected period action. Each non-CM
-      projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization by the
-      full Galois actions. On CM planes conjugation exchanges axes, the connected matrices multiply,
-      the projective ratio image is Zariski closed and the full action preserves or inverts according
-      to distinct quadratic signs.
+      projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions. On CM
+      planes conjugation exchanges axes, the connected matrices multiply, the projective ratio image
+      is Zariski closed and the full action preserves or inverts according to distinct quadratic signs.
+      Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g)
+      = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built
+      into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
     - Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for finite projective
       image. The full linear actions have scalar projective fibres, equal determinants at equal weight
       and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet characters on
@@ -636,10 +914,12 @@ alignment:
       Lₓ(f,k−1), the path composition formula at admissible endpoints and the nodes 1/(jL) for positive
       j. The determinant is an algebraic multiple of (2πi)^(k−1).
     - On the selected frames, polynomial relations persist under the connected period action. Each non-CM
-      projection is onto PSL₂(ℂ), with inner graph automorphisms and simultaneous normalization by the
-      full Galois actions. On CM planes conjugation exchanges axes, the connected matrices multiply,
-      the projective ratio image is Zariski closed and the full action preserves or inverts according
-      to distinct quadratic signs.
+      projection is onto PSL₂(ℂ), with simultaneous normalization by the full Galois actions. On CM
+      planes conjugation exchanges axes, the connected matrices multiply, the projective ratio image
+      is Zariski closed and the full action preserves or inverts according to distinct quadratic signs.
+      Monodromy.inner assumes externally that every abstract automorphism e of PSL₂(ℂ) satisfying pᵢ(g)
+      = e(pⱼ(g)) for all g for two selected non-CM projections is inner. No algebraicity of e is built
+      into this hypothesis. The theorem for algebraic automorphisms alone is insufficient.
     - Adjoint Hodge–Tate weights are 0 and ±(k−1), invariant under conjugacy and zero for finite projective
       image. The full linear actions have scalar projective fibres, equal determinants at equal weight
       and the specified good Frobenius traces. Quadratic scalar twists give Dirichlet characters on
