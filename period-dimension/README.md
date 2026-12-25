@@ -18,7 +18,7 @@ The two dimension questions differ already for π². Field operations recover it
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/b511a7f4f2473f233c7411c4f8c5ab29d445658f/period-dimension/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/f0185f9d6f930c8e66383955f6a7066f34e69ad9/period-dimension/lean/README.md) · [Current project](lean/README.md)
 
 Lean constructs the compact solid of volume $\pi^n$ unconditionally. Under the comparison and weight hypotheses in the guide, it proves the minimum $n+1$ even for unbounded sets of finite volume. This rules out an area of $\pi^2$ in the plane.
 
