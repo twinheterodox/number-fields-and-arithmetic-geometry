@@ -1,0 +1,1559 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Simultaneous adelic surjectivity for Yun's exceptional families},
+ pdfsubject={Independence of specializations of the G2 and E8 local systems over the rationals}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GQ}{\operatorname{Gal}(\overline{\Q}/\Q)}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\gr}{\mathfrak g}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\GG}{\mathcal T}
+\newcommand{\proj}{\mathbf P}
+\newcommand{\Ht}{\mathrm H}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16}{19}\selectfont\bfseries Simultaneous adelic surjectivity for Yun's exceptional families\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Yun's exceptional Galois representations of types \(G_2\) and \(E_8\) depend on a
+rational parameter \(x\ne 0,1\) and a prime \(\ell\). We prove that for
+almost all positive integers \(x\) the images are the full groups
+\(G_2(\Z_\ell)\) and \(E_8(\Z_\ell)\). The same set of integers works
+for every prime above a fixed bound.
+
+Our main result is that all these representations are independent.
+For each such pair \((x,\ell)\), choose an arbitrary element of each
+group. A single automorphism of \(\overline{\Q}\) realizes all these
+choices simultaneously. We also prove that we can include almost all
+rational parameters. Among positive integers up to \(N\) and among
+rationals of height at most \(N\), the fraction omitted is \(O(1/\log N)\).
+\end{abstract}
+
+\section{One automorphism for all the choices}\label{intro}
+
+Choose two distinct integers \(x\) and \(y\) greater than one. Yun's
+construction \cite[Main Theorem~1.2]{Yun} gives two maps from the
+absolute Galois group of the rationals to \(E_8(\Q_\ell)\), one at
+\(x\) and one at \(y\). For large primes \(\ell\), both maps take
+values in \(E_8(\Z_\ell)\) in the model of \sect{geometric}.
+Can a Galois automorphism act trivially
+at \(x\) and by any specified element at \(y\)? Even if both maps are
+surjective, the answer would be no if the two actions coincided modulo
+\(\ell\).
+
+Now allow the two prescribed elements to vary with \(\ell\). Ask for
+the same automorphism to realize all of them, and add a prescription
+at every other integer we keep. We will show that one can keep almost
+all integers. There is still complete freedom to prescribe the actions
+in Yun's \(G_2\) family as well.
+
+Write \(G_{\Q}=\GQ\), \(U=\proj^1_{\Q}\setminus\{0,1,\infty\}\) and
+\(\GG=\{G_2,E_8\}\). For \(G\in\GG\), let
+\(\rho_{G,x,\ell}\) denote the specialization at \(x\in U(\Q)\) of
+Yun's group-valued local system, in his coordinate on \(U\).
+In particular the regular unipotent local monodromy is at \(1\).
+Here \(\Z_\ell\) denotes the ring of \(\ell\)-adic integers. We identify
+the integral targets with split Chevalley groups on the two families
+before specializing. Choices of paths for taking fibres only conjugate
+the individual maps.
+
+\begin{theorem}\label{integers}
+There exist a constant \(L\) and a set \(X\subset\{2,3,\ldots\}\) with
+\(\#(\{1,\ldots,N\}\setminus X)\ll N/\log N\) such that the map
+\[
+ G_{\Q}\ \xrightarrow{\ (\rho_{G,x,\ell})\ }
+ \prod_{x\in X}\prod_{\ell>L}
+       \bigl(G_2(\Z_\ell)\times E_8(\Z_\ell)\bigr)
+ \tag{1}\label{product}
+\]
+is surjective. Here and below \(\ell\) runs over rational primes.
+\end{theorem}
+
+The same \(L\) works for every finite list of distinct members of \(X\),
+however long the list. In field language, take any finite collection of
+distinct triples \((x,G,\ell)\) from \eqref{product} and, for each, reduce
+modulo an arbitrary positive power of \(\ell\). The corresponding Galois
+extensions have the indicated full groups and are linearly disjoint
+as a family. Conversely these finite assertions give \eqref{product}
+by compactness. Chebotarev also gives primes realizing any such finite
+list of conjugacy classes. The prime can depend on the finite list.
+
+For \(x=a/b\) in lowest terms with \(b>0\) let
+\(\Ht(x)=\max(|a|,b)\). There are \(\asymp N^2\) such rationals of
+height at most \(N\). Even a height-density-one set could miss every integer.
+
+\begin{theorem}\label{rationals}
+One can choose \(L,X\) in Theorem~\ref{integers} and a single
+\(Y\subset U(\Q)\) with \(Y\cap\Z=X\) such that
+\[
+ \#\{x\in U(\Q)\setminus Y:\Ht(x)\le N\}\ll N^2/\log N
+\]
+and \eqref{product} is still surjective with \(Y\) in place of \(X\).
+\end{theorem}
+
+We prove the integer assertion in \sect{productsec}. The extension to \(\Q\)
+in \sect{rational} requires an additional way to tell two sorts of
+ramification apart. Neither result supplies a numerical value of \(L\).
+
+\subsection{What has to hold simultaneously}
+
+Yun \cite[Theorems~1.2 and~1.4, \S\S5.4--5.6]{Yun} constructs
+infinitely many Zariski-dense specializations at a fixed coefficient
+prime. His inverse Galois argument obtains the full finite group for
+each large \(\ell\) and then chooses a specialization. Guralnick and
+Malle \cite[Theorems~1.2--1.3]{GM} obtain rigid generating triples
+and realize the individual finite simple groups in explicit prime ranges.
+In type \(G_2\), Dettweiler \cite[Theorem~2.7]{Det}
+obtains the full integral image at a density-one set of coefficient
+primes for a fixed parameter satisfying two local conditions.
+We need every prime beyond a common bound.
+
+The difference persists even with a finite exceptional set of
+\emph{parameters} at each fixed large prime, as in the setting of
+Cadoret and Tamagawa \cite[Corollary~1.6.2 and footnote~4]{CT}.
+Such exceptional sets could, on counting grounds, cover all integers
+as the prime varies. For related uniform results on the adelic indices
+of individual fibres in abelian families see
+Zywina \cite[Theorem~1.1]{Zywina} and
+Landesman, Swaminathan, Tao and Xu \cite[Theorem~1.1]{LSTX}.
+
+Three recent preprints are particularly close. Zheng
+\cite[Theorems A--B and \S6]{Zheng} gives a projective realization and
+reports full Zariski closure for these two families at every coefficient
+prime on a common density-one set. Following his \S6, we combine
+regular inertia with a Frobenius whose nontrivial adjoint eigenvalues
+are distinct. We also use his observation that one can impose the
+Frobenius condition by specifying residues at split primes.
+Zariski density alone gives no control on a
+reduction modulo \(\ell\). We show how these two elements can force the
+entire finite group. We strengthen the Frobenius condition to let the
+inertia prime vary freely. This is what makes a quantitative estimate
+possible.
+
+Pineda Montoya \cite[\S\S4--7, Corollary~8.1 and \S10]{Pineda}
+studies independence of the algebraic groups of these motives
+in finite patterns and constructs an infinite sequence with independence
+on every finite subsequence under the hypotheses there. His discussion
+leaves integral saturation open. Templeton
+\cite[\S13, Theorem~14]{Templeton} gives a strong diversity result for
+a fixed nonsolvable cover on a set of positive lower density, using
+inertia to separate specializations over the maximal solvable extension.
+Here we require one set of density one for all the covers and all their
+congruence levels. Our proofs use Yun's geometric results and classical
+comparison theorems. They do not require the conclusions of these recent
+preprints or a general integral Mumford--Tate theorem.
+
+\subsection{Two problems with different solutions}
+
+For one parameter we must force both integral images to be full
+at all large primes. Many small coefficient primes can be treated by
+counting points on curves. For the unbounded tail we need a different
+test. One good reduction of the parameter will control all sufficiently
+large \(\ell\), even when the parameter has bad reduction at \(\ell\).
+The point where this could fail is a one-dimensional character arising
+from a proper parabolic subgroup. In \sect{local} we prove a bound on a
+fixed power of every such character, uniformly in the parameter.
+
+For several parameters we must prevent two surjections onto the
+same simple group from agreeing up to an automorphism of that group.
+Here we use the primes dividing \(x\) and \(x-1\). We leave the coefficient prime itself out of the comparison. The following argument
+explains why losing \emph{any one} prime is harmless for almost all integers.
+
+
+\section{Separating the integer parameters}\label{separation}
+
+For a rational prime \(p\) let \(I_p\) be an inertia group at \(p\)
+in \(G_{\Q}\). Its conjugacy class is independent of the extension of
+the valuation that defines it. Write \(\bar\rho\) for reduction modulo
+\(\ell\). For both groups and the integer parameters \(x\) under
+consideration, we prove in \sect{contact} that the following table
+holds for \(p\notin S\cup\{\ell\}\), where \(S\) is a fixed finite set.
+Here \(v_p\) is normalized by \(v_p(p)=1\).
+\[
+\begin{array}{c|ccc}
+ &p\nmid x(x-1)& v_p(x)=1&v_p(x-1)=1\\ \hline
+|\bar\rho_{G,x,\ell}(I_p)|&1&\text{even}&\ell
+\end{array}                                                     \tag{2}\label{labels}
+\]
+The three answers are distinct since \(\ell\) is odd. For instance,
+a prime outside \(S\cup\{\ell\}\) dividing \(x\) once and \(y-1\)
+once distinguishes \(x\) from \(y\). We make no use here of entries
+at repeated prime factors. Comparing local ramification to distinguish
+\(G_2\) specializations goes back to Dettweiler and Katz
+\cite[Appendix, Theorem A.1 and Corollary A.2]{DR}.
+We will allow repeated factors and a missing prime that can change
+with the pair being compared.
+
+For an integer \(m>0\), let \(R(m)\) be the product of the \emph{full}
+prime powers \(p^{v_p(m)}\) with \(p\in S\) or \(v_p(m)\ge2\).
+Set \(\delta=1/100\). We retain only integers satisfying
+\[
+                      R(x(x-1))\le x^\delta .                   \tag{3}\label{thin}
+\]
+
+\begin{lemma}\label{square}
+Condition \eqref{thin} discards \(O(N^{1-\delta/9})\) integers
+\(2\le x\le N\). For primitive pairs \(a,b\) with \(b>0\) and
+\(a(a-b)\ne0\), the corresponding restriction
+\[
+            R(|ab(a-b)|)\le\Ht(a/b)^\delta
+\]
+discards \(O(N^{2-\delta/9})\) pairs of height at most \(N\).
+\end{lemma}
+
+\begin{proof}
+Let \(s(m)\) be the largest integer with \(s(m)^2\mid m\).
+Then \(R(m)\le(\prod_{p\in S}p)s(m)^3\), since
+\(e\le3\lfloor e/2\rfloor\) for \(e\ge2\).
+On a dyadic interval of heights \((T,2T]\), the two or three
+nonzero factors are pairwise coprime in absolute value. Failure
+therefore gives one factor divisible by \(j^2\) for some
+\(j\gg_S T^{\delta/9}\). The number of possible absolute values
+up to \(4T\) is at most \(\sum_j 4T/j^2\ll T^{1-\delta/9}\)
+over this range. In the pair problem each such value costs \(O(T)\)
+choices. Sum over the dyadic intervals.
+\end{proof}
+
+\begin{lemma}\label{height}
+After a fixed initial segment is omitted, no two distinct retained integers
+have equal kernels of the residual representations for the same type and
+coefficient prime, provided \eqref{labels} holds.
+\end{lemma}
+
+\begin{proof}
+Suppose \(x<y\) have equal kernels. In particular each \(I_p\) has
+the same image order on both sides. Put \(R_z=R(z(z-1))\).
+One of \(y,y-1\) is prime to \(\ell\). Each prime factor of this
+integer outside \(R_y\) occurs just once and must divide \(x(x-1)\)
+by \eqref{labels}. Thus
+\[
+             y-1\le R_y x(x-1)\le y^\delta x^2,
+                    \qquad y\le x^3
+\]
+for \(x\) sufficiently large. This first estimate lets us measure both
+exceptional parts on the scale of the smaller integer.
+
+The useful ratio is obtained by dividing \(x/y\) by
+\((x-1)/(y-1)\). It is close to one even if \(y\) is much larger
+than \(x\). Write
+\[
+                 C=\frac{x(y-1)}{y(x-1)}
+                   =\frac{A\ell^j}{B}>1,\qquad
+                 (A,B)=1,\quad \ell\nmid AB .                    \tag{4}\label{ratio}
+\]
+Take \(A,B>0\). Away from \(\ell\), each prime outside \(R_xR_y\)
+cancels exactly by the three different entries in \eqref{labels}.
+At every remaining prime other than \(\ell\) the absolute valuation
+of \(C\) is at most twice its valuation in \(R_xR_y\). Indeed a
+single occurrence on one side facing a repeated factor of exponent
+\(e\) on the other costs at most \(e+1\le2e\).
+Consequently
+\[
+                  A,B\le (R_xR_y)^2\le x^{8\delta}.
+\]
+There is no estimate on \(j\). If \(j\ge0\) the reduced denominator
+is \(B\). If \(j<0\) the numerator is \(A\), and the denominator is
+smaller since \(C>1\). In either case
+\[
+          x^{-8\delta}\le C-1=\frac{y-x}{y(x-1)}<\frac1{x-1},
+\]
+which fails for all sufficiently large \(x\).
+\end{proof}
+
+\section{Two elements that force a full residual image}\label{group}
+
+We give the group argument before constructing the two elements.
+For \(G\in\GG\) let \(r=\operatorname{rank}G\), \(D=\dim G\),
+and \(\gr=\Lie G\). We use standard root theory for split groups
+\cite{Conrad,Milne}, always outside finitely many small characteristics.
+Both groups are simple, simply connected and adjoint. In particular
+their finite groups of points over large prime fields are nonabelian
+simple and generated by root elements of order \(\ell\), by Chevalley's theorem \cite{Chevalley} as recorded in \cite[\S5, (5.2)--(5.6)]{Steinberg}.
+We work in a fixed faithful matrix model, with equations of bounded
+degree, for example the adjoint model.
+
+\subsection{From spanning to surjectivity}
+
+For a unipotent matrix \(u\), the logarithm of \(u\) and the exponential
+of \(t\log u\) mean the usual truncated polynomials. The matrix size
+is fixed and \(\ell\) exceeds it. For \(t\in\F_\ell\) this exponential
+is the corresponding power of \(u\). In particular if \(u\in G(\F_\ell)\),
+then \(\exp(t\log u)\in G\) for all \(t\) over the algebraic closure.
+Indeed the equations of \(G\), with the inverse given by changing the
+sign of \(t\), have bounded degree on this curve. Vanishing at all
+\(\ell\) arguments forces polynomial identities. Differentiating at
+zero gives \(\log u\in\gr\).
+
+\begin{lemma}\label{span}
+For large enough \(\ell\), a subgroup \(\Gamma\subset G(\F_\ell)\)
+whose unipotent logarithms span \(\gr\) equals \(G(\F_\ell)\).
+A closed subgroup of \(G(\Z_\ell)\) surjecting onto \(G(\F_\ell)\)
+equals \(G(\Z_\ell)\).
+\end{lemma}
+
+\begin{proof}
+Select a basis \(N_1,\ldots,N_D\) among the logarithms. The polynomial map
+\[
+           (t_1,\ldots,t_D)\longmapsto
+                       \prod_{j=1}^D\exp(t_j N_j)
+\]
+has differential of rank \(D\) at zero. Select \(D\) matrix entries
+with a nonzero Jacobian determinant there. This determinant has bounded
+degree, so it is nonzero at \(\ell^D-O(\ell^{D-1})\) rational inputs.
+In each fibre of the projected map, such inputs are isolated solutions.
+Their number is bounded in terms of the degrees by affine B\'ezout.
+For this version one can intersect successively with the equations,
+retaining components on which the next equation vanishes identically.
+The sum of the degrees grows by at most the degree of each equation,
+by projective closure and the hypersurface inequality.
+
+All these rational inputs map into \(\Gamma\). Thus
+\(|\Gamma|\gg\ell^D\), giving bounded index by the order formula
+\(|G(\F_\ell)|\ll\ell^D\). The action on cosets then kills every
+root element of order \(\ell\) and must be trivial.
+
+For lifting, write \(K_j=\ker(G(\Z_\ell)\to G(\Z/\ell^j\Z))\).
+By smoothness \(K_j/K_{j+1}\) is the additive Lie algebra over
+\(\F_\ell\). It is irreducible under \(G(\F_\ell)\). Indeed stability
+under the root subgroups over the prime field implies stability under
+the algebraic root subgroups by polynomial interpolation. Differentiating
+makes the subspace an ideal. The Lie algebra is simple in the
+characteristics under consideration. This last fact also follows by
+spreading out the closed schemes of proper nonzero ideals in the
+Grassmannians, which have empty generic fibre.
+
+Lift a root element \(x_\alpha(1)\) modulo \(\ell\) to an element
+\(g\) of the closed subgroup. Modulo \(K_2\), the error in raising
+this lift to the \(\ell\)-th power is the sum of the translates of
+one vector by the powers of a unipotent adjoint operator \(A\).
+The sum operator \(1+A+\cdots+A^{\ell-1}=(A-1)^{\ell-1}\) is zero
+for \(\ell>D+1\). Hence \(g^\ell\equiv x_\alpha(\ell)\pmod{K_2}\).
+The subgroup meets the first layer nontrivially and therefore fills
+it. For \(j\ge1\), taking \(\ell\)-th powers induces the identity
+between successive Lie algebra layers by binomial expansion. This
+fills every layer, proving the assertion by closedness.
+\end{proof}
+
+\subsection{Getting the span}
+
+An element \(s\in G(\F_\ell)\) will be called separating if its
+adjoint characteristic polynomial has exactly \(r\) roots equal
+to 1, counted with multiplicity, and the other roots are pairwise
+distinct and different from 1. This is the condition in Zheng
+\cite[(6.1)]{Zheng}. A regular unipotent element is one whose
+centralizer has dimension \(r\).
+
+\begin{proposition}\label{detect}
+For all sufficiently large \(\ell\), suppose that
+\(\Gamma\subset G(\F_\ell)\) contains a separating element \(s\)
+and a regular unipotent \(u\), and that no proper parabolic over
+\(\overline{\F}_\ell\) contains \(\Gamma\). Then \(\Gamma=G(\F_\ell)\).
+\end{proposition}
+
+\begin{proof}
+The semisimple part of \(s\) has a maximal torus \(T\) as connected
+centralizer, since no root takes the value 1. The unipotent part
+normalizes \(T\), hence is trivial for \(\ell\) greater than the Weyl
+group order. On \(\gr\) the eigenspaces of \(s\) are the individual
+root lines and \(\Lie T\).
+
+Over \(\overline{\F}_\ell\) put
+\[
+            W=\langle\Ad(\gamma)\log u:\gamma\in\Gamma\rangle,
+                 \qquad J=\operatorname{Stab}_G(W)_{\rm red}.
+\]
+The reason for using \(s\) is that any \(s\)-stable subspace is
+\(T\)-stable, even inside the repeated eigenspace where \(T\) acts
+trivially. Thus \(T\subset J^\circ\). Since \(J\) contains
+\(\Gamma\), the same bounded-degree interpolation as above puts the
+whole connected subgroup \(\exp(t\log u)\) inside \(J^\circ\).
+Here the additional equations simply say that the adjoint matrix
+preserves \(W\).
+
+Choose a Borel subgroup of \(J^\circ\) containing this additive
+subgroup and extend it to a Borel of \(G\). The smaller Borel
+contains a maximal torus of \(G\) since \(J^\circ\) has full rank.
+Use this common torus for the positive roots of the larger Borel
+and write \(U^+\) for its unipotent radical.
+
+The projection of \(u\) on every simple-root coordinate of \(U^+\)
+is nonzero. Otherwise the orbit under the larger Borel would lie
+in a subvariety of \(U^+\) of codimension one, giving centralizer
+dimension at least \(r+1\). Conjugation by the common torus therefore
+gives every tuple with all simple coordinates nonzero. These tuples
+generate the whole additive product of simple-root groups by taking
+differences.
+
+This product is the abelianization of \(U^+\). Indeed the simple
+coordinates vanish on commutators. Conversely write any nonsimple
+positive root as \(\alpha+\beta\), with \(\alpha\) simple and
+\(\beta\) positive. In Chevalley coordinates the commutator
+\([x_\alpha(t),x_\beta(v)]\) has \(\alpha+\beta\) coordinate
+\(\pm(m+1)tv\), where \(m\) is the largest \(j\ge0\) with
+\(\alpha-j\beta\) a root. This Lie bracket coefficient is nonzero
+in our characteristics. All other factors have greater height
+\cite[Proposition~5.1.14 and Remark~6.3.5]{Conrad}.
+Descending induction on height therefore puts every nonsimple positive
+root group in the commutator subgroup.
+
+A subgroup of a nilpotent group that surjects on its abelianization
+is the whole group. Indeed, if \(U^+=A\gamma_2(U^+)\), the commutators
+of weight \(j\) modulo \(\gamma_{j+1}(U^+)\) can be taken in \(A\). Then
+induction gives \(U^+=A\gamma_j(U^+)\) for every \(j\).
+Apply this to the intersection of the smaller Borel with \(U^+\).
+The smaller Borel is thus the larger one. Hence \(J^\circ\) is
+parabolic or is \(G\). In the former case it is self-normalizing
+\cite[Theorem~1.1.9]{Conrad},
+so it contains \(\Gamma\). The hypothesis forces \(J^\circ=G\).
+Simplicity now gives \(W=\gr\), and Lemma~\ref{span} applies.
+\end{proof}
+
+
+\section{A common integral realization}\label{geometric}
+
+Our first uniformity issue concerns the integral model. An
+\(\ell\)-adic realization at one rational point gives no preferred
+lattice at the next point. Even a description by cohomology at every
+point would leave open whether the set of bad reduction primes of
+the \emph{family} depends on \(\ell\). We fix both choices here.
+
+Write \(n\) for the dimension of the faithful representation used by Yun,
+the standard representation of \(G_2\) and the adjoint of \(E_8\). Put
+\(d=2h^\vee-2\), where \(h^\vee\) is the dual Coxeter number.
+We use geometric Frobenius for weights and invert its eigenvalues
+when passing to arithmetic Frobenius.
+
+\begin{proposition}[Uniform comparison]\label{comp}
+For the two families there are a finite Galois extension \(K/\Q\),
+a nonempty open \(V\subset U_K\) and a finite set \(S\) of rational
+primes, including \(2\) and the primes ramified in \(K\), with the
+following properties for all sufficiently large \(\ell\).
+\begin{enumerate}
+\item The representations of the \'etale fundamental group \(\pi_1(U)\) take values in
+\(G(\Z_\ell)\) in a common family model for each \(G,\ell\).
+The geometric image is all of \(G(\Z_\ell)\).
+The geometric loops at \(0,1,\infty\) have a rational Betti
+description independent of \(\ell\).
+\item Over \(V\) the faithful representation is carried by
+\(H^d(d/2)\) of one fixed smooth projective family per type,
+in the sense of an injection of local systems. The adjoint is a
+subrepresentation of the endomorphisms of the faithful representation.
+\item There is a model of \(V\) over \(\mathcal O_K[S^{-1}]\)
+on which the faithful systems extend after inverting \(\ell\).
+At a point of this model over a rational prime \(q\notin S\) split
+completely in \(K\), with residue field \(\F_q\), the adjoint
+Frobenius polynomial is rational and the same for all \(\ell\ne q\)
+in our range. Its roots have absolute value 1 at every complex
+embedding. A fixed power of \(q\) makes them algebraic integers.
+\end{enumerate}
+The integral groups in (1) can be identified with the split groups
+separately at each \(\ell\), independently of the parameter.
+\end{proposition}
+
+\subsection{Removing a multiplicity before taking a lattice}\label{frame}
+
+We specify the inputs from the published version of Yun
+\cite[\S\S2.6.3, 3.2.5, 4.2.3]{Yun}.
+Fix his rational base point for the frame construction, available
+by the argument following his (3.7). This gives a smooth family
+\(\eta:\mc Y\to U\) of quasi-projective varieties of dimension \(d\).
+There are two commuting actions of the finite frame group. Let \(A\)
+be its group of geometric points and \(z\) its distinguished central
+element of order two. Enlarge \(K\) once so both frame groups become
+constant. We use the eigensheaf calculation over this field and the
+geometric monodromy theorem over an algebraic closure.
+
+The group \(A\) is a central extension of a group of order \(2^r\)
+by \(\langle z\rangle\). In both types its commutator pairing on
+the quotient is nondegenerate. Thus over algebraically closed
+coefficients of characteristic zero there is just one irreducible
+module \(V_o\) on which \(z\) acts as \(-1\). The odd block of the
+group algebra is \(\End(V_o)\) and has dimension \(2^r\). Over
+\(U_K\), after coefficient extension, Yun's Theorem~4.2(1) and
+Proposition~4.4, in particular (4.13), give
+\[
+ \left(R^d\eta_!\Q_\ell\right)_{\rm odd}(d/2)
+           \simeq \End(V_o)\otimes \mc E_{\ell}.                 \tag{5}\label{odd}
+\]
+Here \(\mc E_\ell\) is the faithful local system just described.
+The two frame actions on the matrix factor are left multiplication
+and inverse right multiplication. In particular the diagonal acts
+by conjugation. The multiplicities in \eqref{odd} are substantial.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Type&\(r\)&\(d\)&\(|A|\)&\(\dim V_o\)&Odd rank&Rank after projection\\
+\midrule
+\(G_2\)&2&6&8&2&28&7\\
+\(E_8\)&8&58&512&16&\(63\,488\)&248\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To select just the scalar matrices, use
+\[
+        P=\frac{1-(z,1)}{2}\ \frac{1}{|A|}\sum_{a\in A}(a,a),
+        \qquad W_\ell=P R^d\eta_!\Q_\ell(d/2).                  \tag{6}\label{proj}
+\]
+Here \((a,b)\) denotes the operator from the two frame actions.
+The two averaging operators commute. They are idempotent and their
+product is Galois invariant since Galois permutes the diagonal
+elements and fixes \(z\). Thus \(P\) acts over \(\Q\) in the
+arithmetic family and on rational Betti cohomology, with denominators
+only at two. On the matrix factor \(\End(V_o)\) in \eqref{odd},
+the diagonal average projects onto the scalar line by Schur's lemma.
+Its image on the entire odd part is therefore one copy of
+\(\mc E_\ell\), of rank \(7\) or \(248\). Compare Severn's use of
+the quaternionic odd block for \(G_2\) \cite{Severn}.
+
+We explain these choices because three details in \cite{Yun} affect
+the integral argument. First, the rank in the discussion preceding
+(5.10) must be taken after selecting a copy in (4.13). Second,
+\eqref{proj} gives the projection onto the identity line directly.
+Reading the coefficients displayed in \cite[\S4.3.2]{Yun} as those of
+the group basis with the ordinary trace character would act on the
+identity by \(1/\dim V_o\). Indeed the average of
+\(\tr(g)\,g\) on \(V_o\) is scalar, with trace one by character
+orthogonality since \(V_o\) is self-dual. The diagonal average avoids
+the normalization issue.
+
+Third, we need no extension of an individual \(V_o\) to the
+arithmetic semidirect product in \cite[Lemma~2.7]{Yun}. The vanishing
+of \(H^2\) of a cyclic group of order two with divisible trivial
+coefficients does not pass in general to products of such groups.
+For example \((-1)^{a_1 b_2}\) on \((\Z/2)^2\) is a nonsymmetric
+cocycle and hence cannot be a coboundary. This concerns the inference
+used there, leaving open what other arguments may give for a particular
+frame. Over \(K\) the action on the frame group is trivial. The
+arithmetic extension needed here will follow from geometric density
+and the trivial centre of \(G\).
+
+\subsection{From the Betti group to arithmetic monodromy}\label{betti}
+
+Use \eqref{proj} in the complex family to obtain a rational local
+system \(W_B\). Comparison for compact supports respects the two
+frame actions. One can first compare on a smaller open by the
+compactification below, then use surjectivity on geometric fundamental
+groups from the smaller open. Fix a rational basis at a base point
+and let \(H\subset\GL(W_B)\) be the Zariski closure of the topological
+image. Polynomial relations on rational matrices commute with extension
+of the scalar field, by expanding their finitely many coefficients
+in a rational basis of their span. Comparison, density of topological
+monodromy in the geometric fundamental group and
+\cite[Theorem~5.7]{Yun} identify \(H\) geometrically with \(G\) in the
+faithful representation. In particular the matrices of the three
+loops are fixed rational matrices. We do not need to assume \(H\)
+split over \(\Q\).
+
+Since the geometric fundamental group is normal, the arithmetic
+action on \(W_\ell\) normalizes \(H_{\Q_\ell}\). Conjugation therefore
+defines a homomorphism
+\[
+     \pi_1(U)\longrightarrow
+         \operatorname{Aut}(H_{\Q_\ell})(\Q_\ell)=H(\Q_\ell).
+\]
+The equality uses the absence of diagram automorphisms and the
+trivial centre. On geometric elements this is the given group-valued
+map. Two such extensions differ on each element by an element
+centralizing the geometric image, hence coincide. In particular this
+recovers the specialization family of \cite[Main Theorem~1.2]{Yun}
+up to the identifications made there. It can equally be used to define
+the arithmetic extension directly. Over \(K\), \eqref{odd} shows
+that \(W_\ell\) itself is the faithful representation of this map,
+up to coefficient extension. The adjoint action is the action on
+\(\Lie H\subset\End(W_\ell)\), so scalar choices in the arithmetic
+linear representation do not affect it.
+
+Spread \(H\) as a closed reductive subgroup in the chosen basis
+away from finitely many primes. For example spread a split
+identification and its inverse after a finite splitting extension
+and descend away from its ramification. At every remaining \(\ell\)
+the model is split over \(\Z_\ell\). The scheme of isomorphisms
+from the split group is a smooth torsor under its connected
+automorphism group. It has a point over the residue field by Lang's
+theorem and lifts over \(\Z_\ell\) by smoothness
+\cite[Corollary~17.98]{Milne}, \cite[Theorem~7.1.9]{Conrad}.
+
+Only finitely many denominators occur in generators of the Betti
+image and their inverses. In the adjoint embedding take the logarithm
+of the loop at 1, a regular unipotent by \cite[Proposition~5.3]{Yun}.
+Its logarithm belongs to the Lie algebra by polynomial interpolation
+on integer powers in characteristic zero. The span of its Betti
+conjugates is a nonzero \(H\)-stable subspace, hence is the entire
+Lie algebra. Choose a basis of conjugates once. For all sufficiently
+large \(\ell\) they remain a basis on reduction. Lemma~\ref{span}
+therefore proves full integral geometric image.
+
+To check the arithmetic lattice, the arithmetic image normalizes
+this full geometric group. Each of its adjoint matrices takes the
+integral Lie lattice to a lattice stable under that group.
+The two lattices are homothetic. Rescale one to lie in the other
+with nonzero reduction, then use residual irreducibility from
+Lemma~\ref{span} and Nakayama's lemma. The adjoint determinant is
+one, so no change of lattice is possible. Since the adjoint embedding
+is a closed immersion away from finitely many primes, the arithmetic
+image lies in \(H(\Z_\ell)\) as required. This establishes part (1)
+of Proposition~\ref{comp}.
+
+
+\subsection{One projective family and compatible good fibres}\label{spread}
+
+For later use at primes of bad reduction, we need an injection into
+the cohomology of a smooth projective variety in a \emph{fixed}
+family. This requires less than a Chow projector. Here we use
+the compactification argument in \cite[\S4.3.1]{Yun} on the generic
+fibre. Take a smooth projective compactification of that fibre with
+strict normal crossings boundary by resolution in characteristic zero.
+Spread out the compactification, its open part, the boundary components
+and their intersections, and a projective embedding. After shrinking,
+we obtain a smooth projective family \(\bar\eta\) on an arithmetic
+open \(\mc V\) with generic fibre \(V\) as in the proposition.
+We take an intersection of conjugate opens if necessary.
+We can assume \(\mc V\) is obtained by removing finitely many
+horizontal divisors from the model of \(U_K\) away from \(S\).
+We spread the frame actions on the open family. They are not needed
+on the compactification.
+
+For every \(\ell\), invert \(\ell\) in this same model. The sheaves
+\(R^i\eta_!\Q_\ell\) are lisse and commute with specialization there.
+Indeed resolve the boundary by the alternating complex of its
+intersections, then use the localization triangle with the
+compactification. Each term uses smooth proper base change, hence
+the same assertion holds for the total complex by the finite
+spectral sequence. In particular this gives actual specialization
+isomorphisms, a conclusion which would not follow merely by checking
+that the graded pieces of a local inertia representation were
+unramified.
+
+Before the twist, every eigenvalue on the odd part of \(H^d_c\)
+at a closed point has weight at most \(d\) by Deligne
+\cite[Corollaire~3.3.4]{Deligne}. After twisting, the determinant
+of that part is one. In fact it is one over \(V\) by \eqref{odd}
+since the frame group is split and \(G\) is semisimple. This
+identity persists over \(\mc V[1/\ell]\) by surjectivity of
+the fundamental group map from the generic fibre of the base.
+A connected finite \'etale cover of the normal base is integral
+and stays connected over the generic point of the number ring.
+Thus at each closed point and in every complex embedding the
+normalized absolute values are at most one with product one.
+They are all one.
+
+It follows that the natural map
+\[
+                   R^d\eta_!\Q_\ell\longrightarrow
+                          R^d\bar\eta_*\Q_\ell
+\]
+is injective on the odd part. Indeed at a closed point its kernel
+comes from degree \(d-1\) of the proper boundary, with weights at
+most \(d-1\). These weights cannot occur in the odd source.
+The map is a morphism of lisse sheaves, so injectivity on that part
+persists in characteristic zero. Applying \(P\) and twisting proves
+part (2). In particular the projective carrier exists for a
+characteristic-zero parameter even when its reduction at \(\ell\)
+leaves the arithmetic open.
+
+It remains to recover a rational polynomial independent of \(\ell\).
+The odd part vanishes above degree \(d\). To see this over \(V\),
+use \cite[(4.15) and the triangle following it]{Yun}. The shifted
+odd intersection complex direct image is concentrated in degree zero.
+The correction on the stratum finite over the base is in degrees
+at most \(-2\), so the long exact sequence gives the assertion.
+It persists by lissity.
+
+At a good split residue point over \(\F_q\), subtract the point count
+of the quotient by the central involution from the count of the open
+fibre, over each \(\F_{q^j}\). By the trace formula
+\cite[(1.4.5.1)]{Deligne} these integers are
+the alternating Frobenius power traces on odd cohomology. Indeed the
+invariant part computes the cohomology of the quotient by finite
+pushforward and averaging. The open is quasi-projective, so this
+finite quotient exists. All degrees below \(d\) have weights at most
+\(d-1\). The middle degree has weight exactly \(d\) and \(d\) is even.
+Hence the middle eigenvalues, with multiplicities, are determined by
+these counts. More explicitly, the power sums determine the signed
+multiplicities of all distinct nonzero eigenvalues by the Vandermonde
+identity. Taking the weight-\(d\) part commutes with algebraic
+conjugation and loses no middle eigenvalue to cancellation.
+
+Over \(K\) the odd part is \(2^r\) copies of the projected part.
+This assertion also holds at the residue point by lissity and the
+surjectivity just used. Divide the middle power sums by \(2^r\)
+and normalize by \(q^{-jd/2}\). Newton's identities give the
+common rational polynomial of \(W_\ell\). In type \(E_8\) this is
+the adjoint polynomial. In type \(G_2\) use
+\(\bigwedge^2{\bf 7}\simeq{\bf 7}\oplus\gr\) to obtain it.
+The injection into smooth projective cohomology gives integrality
+of the eigenvalues before the twist. The two faithful representations
+are self-dual, so inversion preserves their spectra. Thus multiplication
+by \(q^d\) suffices for all the adjoint eigenvalues, in either
+Frobenius convention. This proves part (3) and completes the proof of
+Proposition~\ref{comp}.
+
+\section{What a prime dividing the parameter sees}\label{contact}
+
+Let \(x=a/b\in V(\Q)\), where by this notation we mean that the
+rational point belongs to \(V\) after base change. Use coprime
+integers \(a,b\) with \(b>0\). A prime dividing \(a\), \(a-b\) or
+\(b\) is a place where the parameter approaches \(0\), \(1\) or
+\(\infty\), respectively. The three integers are pairwise coprime.
+
+\begin{proposition}\label{ram}
+After enlarging \(S\) and the fixed lower bound for \(\ell\),
+the following statements hold for every \(p\notin S\), \(p\ne\ell\).
+If \(p\nmid ab(a-b)\), the residual representation is unramified.
+At valuation one in the indicated factor, the image of inertia is
+cyclic and has the following generators.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Factor&Point&Generator of residual inertia\\
+\midrule
+\(a\)&\(0\)&an element of even order\\
+\(a-b\)&\(1\)&a regular unipotent of order \(\ell\)\\
+\(b\)&\(\infty\)&a nonidentity, nonregular unipotent of order \(\ell\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(1\) the conclusion holds whenever \(v_p(a-b)>0\) is prime
+to \(\ell\). All assertions are uniform in \(x,p,\ell\).
+\end{proposition}
+
+\begin{proof}
+First work over \(K\). By \sect{spread} the conjugation action
+on the Lie algebra kills inertia at each remaining generic vertical
+point away from \(\ell\). The representation is faithful in the
+adjoint model, so the same holds for its finite reductions.
+On any horizontal divisors removed in passing from \(U_K\) to \(V\),
+inertia is trivial because the original characteristic-zero system
+is lisse on \(U_K\). Normalize the arithmetic model of \(U_K\)
+away from \(S\) and \(\ell\) in the corresponding finite cover.
+Normalization is finite by excellence. Purity of the branch locus
+\cite[Tag 0BMB]{Stacks} makes the cover \'etale. This argument for
+each finite quotient introduces no new exceptional primes. In
+particular there is no omitted residue class at the auxiliary
+horizontal sections.
+
+We use the following monodromies of the fixed geometric loops
+\cite[Propositions~5.3--5.5]{Yun}. At \(0\) the semisimple part is
+a nonidentity involution. The eigenvalue \(-1\) survives on
+reduction. At \(1\) the loop is regular unipotent, and at \(\infty\)
+it is nontrivial unipotent and not regular. These distinctions
+persist for all sufficiently large \(\ell\). In the rational marking
+one can test nonidentity and the rank of \(\Ad(u)-1\) by minors.
+Equivalently spread the centralizers of the fixed matrices, preserving
+their dimensions away from finitely many primes. The unipotents
+have order exactly \(\ell\) on reduction in our range, by the
+binomial theorem. The loop at \(0\) has order 2 or \(2\ell\).
+
+For clarity we give the local specialization argument, following
+\cite[\S5.4]{Yun} and \cite[\S6.1]{Zheng}. Take a strict henselization
+at the point of the horizontal section over a place of \(K\) above
+\(p\). Let \(t\) be a parameter for that section, one of \(x,x-1,1/x\)
+in the corresponding coordinate. Let \(m\) be the residual order of
+the horizontal inertia generator. It is prime to \(p\). On adjoining
+\(T^m=t\) the local ring is again strictly henselian and regular,
+with parameters \(T\) and a uniformizer from the base. The cover
+has become unramified at the horizontal divisor by tame base
+change. It is \'etale off that divisor, so purity makes its
+normalization \'etale and thus split over this local ring. This is
+the root-cover argument in Abhyankar's lemma
+\cite[Tag 0EYG]{Stacks}.
+
+The local image consequently factors through the cyclic cover of
+order \(m\), and has order \(m\) because horizontal inertia does.
+A section of contact order \(e\) pulls this cover back to inertia
+of order \(m/\gcd(m,e)\). Indeed units have \(m\)-th roots over
+the strict local trait, so only the valuation matters. A power
+prime to \(\ell\) of a unipotent of order \(\ell\) has the same
+centralizer. This proves all the claimed labels over \(K\).
+Finally \(K\) is unramified at \(p\), so the local inertia group
+is unchanged on passing from \(\Q\) to \(K\). In particular
+\(p\) need not split.
+\end{proof}
+
+We will also use this comparison for a finite cover before
+specializing the parameter. Let \(g_\ell=|G(\F_\ell)|\).
+
+\begin{lemma}\label{count}
+At a rational prime \(q\notin S\) split completely in \(K\),
+with \(q\ne\ell\) and \(q>C g_\ell^2\) for a fixed sufficiently
+large \(C\), each conjugacy class in \(G(\F_\ell)\) occurs as
+Frobenius for a proportion \(\gg1/g_\ell\) of the parameter
+residues in \(\F_q\). We may require the residues to lie in
+\(\mc V\) at a chosen place over \(q\).
+\end{lemma}
+
+\begin{proof}
+The residual torsor is geometrically connected on the generic
+curve by Proposition~\ref{comp}. Its normalization over the
+projective line is a smooth proper relative curve locally at \(q\).
+Away from the three sections we proved \'etaleness above. At a
+section, the strict local calculation describes the normalization
+as a disjoint union of root covers of order prime to \(q\), with
+the new root as relative parameter. This proves smoothness there.
+Smooth proper base change on \(H^0\) gives geometric connectedness
+on the special fibre. The genus is \(O(g_\ell)\) by tame
+Riemann--Hurwitz at the three points.
+
+Twist the cover over \(\F_q\) by a representative of the desired
+class, using its inverse if required by the Frobenius convention.
+The resulting curve has \(q+1+O(g_\ell\sqrt q)\) rational points
+by the Weil bound. At most \(3g_\ell\) lie above the boundary.
+On an unramified fibre identify the geometric points with the group.
+The twisted fixed-point equation asks for a conjugator from the
+Frobenius element to the chosen representative. Thus the number
+of points above each matching residue is the centralizer order,
+and above other residues is zero. The centralizer has order at most
+\(g_\ell\). Removing the bounded number of additional residues
+outside \(\mc V\) leaves the claimed lower bound. Compare the
+sharper estimate of Zywina \cite[Proposition~5.1]{Hilbert}.
+\end{proof}
+
+Here is why the residue determines Frobenius at a rational parameter.
+At the chosen place \(w\mid q\) we have \(K_w=\Q_q\). A parameter
+reducing to a point of \(\mc V(\F_q)\) gives a section over \(\Z_q\).
+Pulling the finite \'etale torsor back along this section identifies
+the unramified Frobenius class of the specialized representation
+with the class just counted on the special fibre. By the same
+specialization, the adjoint Frobenius polynomial is the one in
+Proposition~\ref{comp}(3) for every \(\ell\ne q\) in our range.
+
+
+\section{A bounded power of a character}\label{local}
+
+If a residual image lies in a proper parabolic \(P\), it stabilizes
+the determinant line of the Lie algebra of the unipotent radical
+of \(P\). We will force the character on this line to have two
+incompatible values at one good prime. The first constraint is
+arithmetic and applies to every one-dimensional constituent.
+Write \(\bar\chi_\ell\) for the mod-\(\ell\) cyclotomic character,
+with value \(q\) at arithmetic Frobenius at \(q\ne\ell\).
+
+\begin{proposition}\label{power}
+There are positive integers \(B,C\) such that, for every rational
+parameter in \(V\), both types, all large enough \(\ell\) and
+\(1\le i\le D\), every one-dimensional constituent \(\lambda\)
+over \(\overline{\F}_\ell\) of
+\(\bigwedge^i\Ad\bar\rho_{G,x,\ell}\) satisfies
+\[
+                      \lambda^B=\bar\chi_\ell^{\,c},
+                           \qquad |c|\le C .                    \tag{7}\label{bounded}
+\]
+\end{proposition}
+
+Both constants are fixed before \(x\) and \(\ell\). In particular
+the proposition includes the case \(\ell\mid ab(a-b)\).
+The exponent \(B\) serves two purposes. It removes the finite
+inertia characters at all primes other than \(\ell\), however many
+there are. At \(\ell\) it controls the ramification index over which
+we can apply a theorem on semistable lattices.
+
+\subsection{Uniform control of finite inertia}
+
+We give the argument for the smooth projective families in
+Proposition~\ref{comp}. At a place of \(K\) of residue characteristic
+\(p\ne\ell\) consider the eigenvalues of actual inertia on cohomology.
+At \(p=\ell\) use instead inertia on the potentially semistable
+module \(D_{\mathrm{pst}}\), that is, the finite inertial type in the
+Weil--Deligne representation. The latter is a different action from
+the action of inertia on \(\ell\)-adic cohomology itself.
+
+\begin{lemma}\label{inertia}
+The eigenvalues just specified have orders dividing a fixed integer
+for all the fibres, all places and all coefficients.
+\end{lemma}
+
+\begin{proof}
+We adapt the hyperplane argument of Umezaki
+\cite[Theorem~2 and p.~936]{Umezaki}, who also points out the use
+of the comparison at the coefficient prime. For a smooth projective
+variety over the local field and an inertia element \(\sigma\),
+Ochiai \cite[Theorem~3.1]{Ochiai} gives a rational integer for
+the alternating trace of \(\sigma\), including on the potentially
+semistable side. The theorem applies to every positive power of
+\(\sigma\). Its eigenvalues in both settings are roots of unity, by
+quasi-unipotence away from the coefficient and potential semistability
+at the coefficient. Inertia has Frobenius degree zero in Ochiai's
+Weil action.
+
+Consider the multiplicity of each eigenvalue counted with the signs
+of the cohomological degrees. The resulting signed multiplicities
+are invariant under cyclotomic conjugacy. Indeed conjugation preserves
+every power sum, and these determine the signed multiplicities.
+Thus if an eigenvalue of order \(m\) survives with nonzero signed
+multiplicity, \(\varphi(m)\) is at most the sum of the Betti numbers.
+
+Cancellation is the issue. Take successive smooth hyperplane
+sections over the infinite local field. Their Betti numbers are
+uniformly bounded. To see this, use the fixed projective embedding,
+parameterize flags of hyperplanes, and restrict to the opens where
+the successive sections are smooth of the expected dimensions.
+The smooth proper families there have finitely many connected
+base components. Smooth proper base change and Betti comparison
+give the required common bound.
+
+Induct on the dimension. For dimension zero the assertion follows
+from the degree bound. Below middle degree weak Lefschetz gives an
+injection into the cohomology of the next section. Above the middle
+use Poincar\'e duality. The potentially semistable functor respects
+injections and duality here, and Tate twists have trivial finite
+inertial type. Consequently an eigenvalue in middle degree whose
+order has not already been bounded cannot cancel against any other
+degree. The totient estimate applies. One may take the least common
+multiple of the \(m\) with \(\varphi(m)\) at most the maximum total
+Betti number in the induction. Disconnected smooth fibres can be
+treated together by additivity or after fixing the components over
+a bounded extension and increasing the common multiple.
+\end{proof}
+
+\subsection{The coefficient prime}
+
+\begin{proof}[Proof of Proposition~\ref{power}]
+The bound of Lemma~\ref{inertia} passes to tensor operations,
+duals and subquotients, in particular to
+\(M=\bigwedge^i\Ad\rho_{G,x,\ell}\) over \(K\).
+Multiply the common exponent by \([K:\Q]\) and call the result \(B\).
+Since \(K/\Q\) is Galois, this accounts also for inertia at its
+ramified primes. At all rational primes different from \(\ell\)
+the eigenvalues on any stable lattice reduce to the residual
+eigenvalues. Thus \(\lambda^B\) is unramified there.
+
+Take \(\ell>B\) unramified in \(K\), and let \(F=K_w\) for
+\(w\mid\ell\). The finite inertia on \(D_{\mathrm{pst}}(M)\)
+over \(F\) has exponent dividing \(B\). The wild inertia image is trivial
+since it is an \(\ell\)-group. As tame inertia is procyclic, the
+totally tamely ramified extension
+\[
+                           F'=F(\ell^{1/B})
+\]
+kills this finite type. In particular \(M\) is semistable over
+\(F'\). Indeed, over a finite Galois extension of \(F'\) giving
+semistability, the inertia subgroup acts trivially on the
+semistable module. What remains is semilinear descent along the
+maximal unramified subfields. Its invariants still have full
+dimension. We need no semistable model for the variety over \(F'\).
+
+Give the cyclotomic character weight \(+1\). The Hodge--Tate
+weights of the twisted middle cohomology are in
+\([-d/2,d/2]\), so those of \(M\) lie in \([-id,id]\).
+Put \(D_0=248\cdot58\) and twist \(M\) by \(D_0\) to put the
+weights in \([0,R]\) for \(R=2D_0\). Require \(\ell-1>BR\).
+The tame inertia digits on the semisimplified reduction of a
+stable lattice over \(F'\) are then between 0 and \(BR\).
+Here are the inputs for this step.
+Tong Liu \cite[Theorem~2.3.5]{TL} supplies the strongly divisible
+lattice in the range \(R\le\ell-2\).
+Caruso \cite[Theorems~1.0.2--1.0.4, 6.4.3 and \S7.2]{Caruso}
+gives the simple objects, their tame characters and passage to
+subquotients in the torsion category when \(BR<\ell-1\).
+See Ozeki \cite[Theorem~1.5 and proof]{Ozeki} for the resulting
+stable-lattice formulation. One reduces the strongly divisible
+module modulo \(\ell\) and uses the simple objects after the
+unramified base change for inertia. The statement concerns
+semisimplified reduction, which is independent of the lattice.
+
+Write \(\lambda|_{I_\ell}=\bar\chi_\ell^b\). Such a description
+exists because a one-dimensional residual character kills wild
+inertia, and conjugation by arithmetic Frobenius raises a tame
+generator to its \(\ell\)-th power. Hence the character on inertia
+takes values in \(\F_\ell^\times\). The passage to \(F\) did not change
+inertia. On restriction to \(F'\), the fundamental character of
+level one of \(\Q_\ell\) becomes the \(B\)th power of that for \(F'\),
+by the relation of the uniformizers. A level-one exponent \(t\)
+between 0 and \(\ell-2\) has all digits equal to \(t\) when written
+at a higher level \(h\), since the exponent there is
+\(t(1+\ell+\cdots+\ell^{h-1})\).
+The tame bound therefore gives
+\[
+                B(b+D_0)\equiv t\pmod{\ell-1},
+                         \qquad 0\le t\le BR .
+\]
+It follows that \(Bb\) has a representative \(c\) with
+\(|c|\le BD_0\). Thus \(\lambda^B\bar\chi_\ell^{-c}\) is unramified
+at every finite prime of \(\Q\) and hence trivial by Minkowski's
+discriminant bound. This proves \eqref{bounded}.
+\end{proof}
+
+Dividing the last congruence by \(B\) would lose information. For instance
+when \(\ell\equiv2\bmod 3\) the exponent \(b=(\ell+1)/3\) satisfies
+\(3b\equiv2\bmod{\ell-1}\), although \(b\) has no bounded representative.
+The next step uses precisely the power we have bounded.
+
+\section{One good reduction controls the tail}\label{spectral}
+
+Suppose a prime \(p\notin S\cup\{\ell\}\) dividing \(a-b\) supplies
+a regular unipotent \(u\) as in Proposition~\ref{ram}.
+One might try to exclude parabolics using just the decomposition
+group at \(p\), as suggested by the characteristic-zero argument
+in Yun \cite[Proposition~5.8]{Yun}. Arithmetic Frobenius takes \(u\)
+to \(u^p\) by conjugation. Hence it lies in the unique Borel containing
+\(u\), and its torus part has value \(p\) on each simple root,
+by the nonzero simple coordinates of \(u\).
+On the radical determinant of a parabolic containing the image this
+gives \(p^j\) for a positive sum \(j\) of root heights.
+Even if we knew \(\lambda^B=1\), the resulting divisibility
+\(\ell\mid p^{jB}-1\) would give a bound depending on \(p\).
+Instead we test the line at a second prime \(q\) which can be
+chosen small, leaving \(p\) free to vary.
+
+Fix \(B\) from Proposition~\ref{power}. For each \(1\le i\le D\) let
+\(m_i\) be the multiplicity of weight zero on
+\(\bigwedge^i\gr\) for a maximal torus. The root decomposition
+shows that the same integers work in all the characteristics in
+use. In addition to the separating condition of \sect{group},
+require of \(s\) that
+\[
+       \operatorname{mult}_1\left(
+            \left(\bigwedge\nolimits^i\Ad(s)\right)^B\right)=m_i
+                    \qquad (1\le i\le D).                         \tag{8}\label{test}
+\]
+We count algebraic multiplicities.
+
+To see why separation alone does not suffice, take a split torus
+element of \(G_2(\F_{101})\) with simple-root values \(2,2^{18}\),
+short root first. The twelve root values are powers of \(2\) with
+exponents \(\pm1,\pm18,\pm19,\pm20,\pm21,\pm39\). They are distinct
+and avoid \(1\) since \(2\) has order \(100\). Take the maximal
+parabolic whose Levi has the long simple root. The other five
+positive roots contribute to its radical determinant, which is
+\(2^{1+19+20+21+39}=2^{100}=1\).
+These five roots and their opposites give two distinct nonzero
+weights on \(\bigwedge^5\gr\) that both evaluate to \(1\).
+Thus the multiplicity in \eqref{test} is at least \(m_5+2\) for
+every \(B\). This example concerns only the torus.
+
+To meet \eqref{test} on a split torus we must avoid
+\(\nu(s)^B=1\) for the finitely many nonzero weights \(\nu\),
+as well as equality between different root values and between
+a root value and one. Each excluded equation is a proper Laurent
+polynomial condition. Thus, for every sufficiently large auxiliary
+coefficient prime \(\ell_*\), there exists
+\(s_*\in G(\F_{\ell_*})\) satisfying both requirements, by clearing
+monomials and counting zeros on the split torus. Fix one such
+\(\ell_*\) and a conjugacy class for each group, taking the same
+\(\ell_*\) for both.
+
+For \(q\notin S\) split in \(K\), \(q\ne\ell_*\), call a residue at
+\(q\) a witness for a given type if it lies in \(\mc V\) at the
+chosen place and its Frobenius in the \(\ell_*\)-cover belongs to
+the chosen class. For every sufficiently large such \(q\),
+Lemma~\ref{count} gives a positive proportion of witnesses bounded
+below independently of \(q\). Here and below one may choose separate
+witnesses for the two types.
+
+\begin{lemma}\label{propagate}
+There is a constant \(A\ge2\) with the following property. Suppose
+\(x\) gives a witness at \(q\). For every sufficiently large
+\(\ell>q^A\), if the residual image at \(x\) contains a regular
+unipotent, it is \(G(\F_\ell)\).
+\end{lemma}
+
+\begin{proof}
+Use the common adjoint polynomial of Proposition~\ref{comp} at \(q\).
+The two tests hold in characteristic zero, since any additional
+coincidence would persist on reduction at \(\ell_*\). The forced
+multiplicities are present in every characteristic. This uses
+only the characteristic polynomial. For example, the exterior
+eigenvalues are products over subsets of its multiset of roots.
+
+Write \(\alpha\) for any such product and allow all the exterior
+powers in \eqref{test}. To preserve both tests on reduction, it
+suffices to preserve nonzero differences between adjoint roots of
+the polynomial, their nonzero differences from 1, and the nonzero
+numbers \(\alpha^B-1\). We also preserve
+\[
+                         \alpha^B-q^c\quad (0<|c|\le C),          \tag{9}\label{difference}
+\]
+which are nonzero by the complex absolute values. The splitting
+field has degree at most \(248!\). A fixed power of \(q\) clears
+the denominators of every number on this list, and the absolute
+values of the resulting conjugates are \(O(q^{C'})\) for a
+constant \(C'\) depending only on our fixed data.
+Each nonzero integer norm is therefore at most \(q^A\) in absolute
+value for some common \(A\). No prime \(\ell>q^A\) can erase one of
+these differences.
+
+If the image lies in a proper parabolic \(P\) over
+\(\overline{\F}_\ell\), take \(i=\dim R_u(P)\). The action on
+\(\det\Lie R_u(P)\subset\bigwedge^i\gr\) defines a character of
+the original rational Galois group, even if \(P\) is defined only
+over an extension of the residue field. At arithmetic Frobenius
+at \(q\) its value is the reduction of some \(\alpha\).
+By \eqref{bounded} and \eqref{difference} the exponent \(c\)
+must vanish. Hence the \(B\)th power of that value is one.
+
+The Frobenius image is separating and so belongs to a maximal
+torus of \(P\), which is maximal in \(G\). The determinant line for
+this torus has nonzero weight, the sum of a nonempty set of positive
+roots for a Borel in \(P\). The zero-weight space already accounts
+for all \(m_i\) copies of the eigenvalue \(1\) in \eqref{test}.
+The determinant line would supply one more. This rules out \(P\),
+so Proposition~\ref{detect} gives the conclusion.
+\end{proof}
+
+
+\section{Counting the exceptions}\label{quantitative}
+
+Fix \(L\) larger than all the constant lower thresholds above,
+including those for integral lifting and for the local descriptions.
+For a parameter \(x\) to qualify in this section, both residual
+images must be full for \emph{every} \(\ell>L\). We count failures
+of this same condition in boxes of increasing size. We never adjust
+\(L\) to the size of the box.
+
+\begin{proposition}\label{individual}
+Among \(2\le x\le N\), at most \(O(N/\log N)\) integers fail to
+qualify. Among the rational parameters of height at most \(N\),
+at most \(O(N^2/\log N)\) fail.
+\end{proposition}
+
+Write \(k=1\) for the integer interval and \(k=2\) for the box
+\(|a|\le N,\ 1\le b\le N\). For the congruence estimates we count
+all pairs and then restrict the exceptional set to primitive ones.
+A set of acceptable residues for \(x\) modulo \(q\) gives the
+condition \(b\ne0\bmod q\), \(ab^{-1}\) in that set, on the pair
+box. Its proportion in the complete residue box is multiplied by
+\(1-1/q\).
+
+\subsection{A second moment for residue conditions}
+
+Take \(m\) distinct primes in \([Y,2Y]\), and for each choose
+a set of acceptable residue vectors of proportion \(\alpha_q\ge h>0\).
+If \(4Y^2\le N\), the fraction of the box missing them all is
+\[
+                        \ll \frac1{mh}+\frac{Y^2}{Nh^2}.            \tag{10}\label{moment}
+\]
+Indeed sum the indicators minus their respective \(\alpha_q\).
+On a full period the mixed second moments vanish by the Chinese
+remainder theorem, and the diagonal moments are at most \(\alpha_q\).
+For a function bounded by one and periodic modulo \(u\le N\) in
+each coordinate, the box average differs from the complete average
+by \(O_k(u/N)\), by counting residue classes. Thus the second
+moment is at most \(\sum_q\alpha_q+O(m^2Y^2/N)\). At every missed
+point the square equals \((\sum_q\alpha_q)^2\), proving
+\eqref{moment}. We use primes split in the fixed field \(K\),
+omitting \(S\), so \(m\gg Y/\log Y\) for large \(Y\) by Chebotarev.
+
+\subsection{Two ranges of coefficient primes}
+
+\begin{proof}[Proof of Proposition~\ref{individual}]
+For large \(N\) split the coefficient primes at
+\[
+                  M(N)=\big(2(\log N)^3\big)^A,
+\]
+where \(A\) is from Lemma~\ref{propagate}. The split lets us use the
+estimate \eqref{moment} twice in different ways.
+\begin{center}
+\includegraphics[width=.97\linewidth]{ranges.pdf}
+\end{center}
+\noindent
+\emph{The unbounded range.}
+Take \(Y=(\log N)^3\) and seek a witness for each type. Since
+\(\ell_*\) is fixed, \(h\) can be taken constant. By \eqref{moment}
+the proportion missing a witness for either type is
+\[
+          O\left(\frac{\log\log N}{(\log N)^3}
+                        +\frac{(\log N)^6}{N}\right).
+\]
+A successful witness gives the spectral condition simultaneously
+for all \(\ell>M(N)\).
+
+We still need regular unipotence in this range. Put
+\(n=|x-1|\) for integers and \(n=|a-b|\) for primitive pairs,
+discarding zero. Require at least two different prime factors of
+\(n\) outside \(S\). This leaves one available prime \(p\)
+even if a factor equals \(\ell\). Its exponent is at most
+\(\log_2(2N)<\ell\). In the rational case \(p\nmid b\) by
+primitivity. Proposition~\ref{ram} now gives the required unipotent,
+so Lemma~\ref{propagate} applies.
+
+There are \(O_S(N/\log N)\) exceptional positive \(n\le 2N\).
+In fact each is an integer \(s\) supported on \(S\), times 1 or
+a prime power. For \(s\le\sqrt N\) use the elementary prime-power
+bound \(O(N/(s\log N))\) and the convergence of \(\sum_s 1/s\).
+For larger \(s\) use
+\(\sum_{s>\sqrt N}1/s\le N^{-1/4}\sum_s 1/\sqrt s\).
+Each exceptional \(n\) costs \(O(N)\) pairs in the height box.
+
+\smallskip
+\noindent
+\emph{The finite range.}
+For each \(L<\ell\le M(N)\), each type and each conjugacy class of
+\(G(\F_\ell)\), apply \eqref{moment} with \(Y=N^{1/10}\).
+The acceptable residues are those giving the specified class
+on the \(\ell\)-cover. Since \(g_\ell\ll\ell^{248}\) is at most
+a fixed power of \(\log N\), we have \(Y>Cg_\ell^2\) for large
+\(N\). Lemma~\ref{count} gives \(h\gg1/g_\ell\).
+There are at most \(g_\ell\) classes in each group, so even after
+summing over all these conditions the exceptional proportion is
+\(O(N^{-1/10}(\log N)^{C''})\) for a fixed \(C''\).
+
+The residual image of each successful point meets every conjugacy
+class. A proper subgroup cannot do this. In the transitive action
+on its cosets every element would fix at least one point and the
+identity at least two, although the average number of fixed points
+is one. This proves fullness in the finite range. Together the
+exceptions cost \(O(N^k/\log N)\), including the fixed deletions
+from the open. Although the witnesses used to prove this bound can
+change with \(N\), the condition defining the set of successful
+points was fixed at the outset.
+\end{proof}
+
+\section{Passing to the product}\label{productsec}
+
+We recall the group argument because the same coefficient prime
+occurs infinitely often. Independence results across primes for
+one fixed system, such as those of Serre \cite[\S3.2]{Serre}
+and Gajda and Petersen \cite[Theorem~1.1]{GP}, would not on
+their own separate those copies.
+
+\begin{lemma}\label{goursat}
+Consider any collection of continuous surjections from a profinite group onto
+groups \(G(\Z_\ell)\) in the indicated large-prime range.
+If any two distinct coordinates of the same type at the same \(\ell\)
+have different residual kernels, the induced map to the product is
+surjective.
+\end{lemma}
+
+\begin{proof}
+Each target is topologically perfect. Its closed commutator
+subgroup surjects on the simple reduction and Lemma~\ref{span}
+applies. The congruence kernel is pro-\(\ell\), so every continuous
+surjection onto a finite simple group factors through \(G(\F_\ell)\).
+At a given prime the two types
+have different orders, with Sylow \(\ell\)-subgroup orders
+\(\ell^6\) and \(\ell^{120}\).
+
+At different large primes the residual simple groups also cannot
+be isomorphic. A defining-characteristic Sylow subgroup is
+nonabelian by the root commutator calculation in Proposition~\ref{detect}.
+In the other characteristic
+an \(\ell\)-subgroup acts faithfully and semisimply in dimension at
+most 248. Its irreducible degrees over an algebraic closure are
+powers of \(\ell>248\), so all are one and the subgroup is abelian.
+
+Induct on finite subproducts. If adding one factor gave a proper
+closed subdirect product, Goursat's lemma would give a common
+nontrivial profinite quotient of that factor and the preceding
+product. Take a continuous finite simple quotient. A map from the
+preceding product onto a nonabelian simple group factors through
+one coordinate, since the coordinate images are commuting normal
+subgroups. Thus two residual maps of the same type and prime
+would agree up to an automorphism, contrary to the kernel
+hypothesis. Fullness of all finite projections gives density in the
+infinite product. By continuity the image is compact, hence closed,
+so it is the whole product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{integers}]
+Keep all qualifying integers of Proposition~\ref{individual}
+satisfying \eqref{thin} above the fixed threshold in Lemma~\ref{height}.
+By Lemma~\ref{square} the additional loss is
+\(O(N^{1-\delta/9})\). Lemma~\ref{span} gives integral
+surjectivity at every coordinate, Lemma~\ref{height} excludes
+coinciding kernels and Lemma~\ref{goursat} gives \eqref{product}.
+\end{proof}
+
+\section{Including rational parameters}\label{rational}
+
+We keep the entire integer set just constructed. There are two
+extra difficulties. A prime dividing the denominator now gives
+a fourth kind of local information. Also, when we decide whether
+to keep a rational of height at most \(N\), we must account for
+possible coincidences with retained integers of arbitrarily large
+height.
+
+\subsection{Distinguishing the two unipotents}
+
+Let \(p\notin S\cup\{\ell\}\), with \(\ell\) sufficiently large.
+If \(v_p(b)=1\) or \(v_p(a-b)=1\), the residual inertia image
+has order \(\ell\). We distinguish the two cases by the orders
+of the centralizers of generators in \(G(\F_\ell)\).
+Each horizontal loop is a fixed matrix in the rational model
+of \sect{betti}. The algebraic
+centralizers have dimension \(r\) at 1 and dimension \(>r\)
+at infinity, by Proposition~\ref{ram} and its proof.
+These dimensions persist for large primes. The generators are
+conjugate to unit powers of the respective reductions, which
+does not change the dimensions.
+
+For a centralizer of dimension \(j\) here the number of rational
+points is \(\asymp\ell^j\) uniformly. In a fixed embedding, the
+equations of commutation are linear in the group coordinates,
+so the degrees and the numbers of components have uniform bounds.
+The reduced identity component is defined over the finite field,
+is geometrically irreducible and has dimension \(j\). Apply the
+bounded-complexity Lang--Weil estimate
+\cite[Theorem~2.2.2]{Tao} to it for the lower bound and the
+degree bound to the whole centralizer for the upper bound.
+Thus the two orders differ above a fixed threshold. Include this
+threshold in \(L\) from the start.
+
+Two surjections with the same kernel differ by an abstract
+automorphism, which preserves centralizer orders. Hence at a prime
+outside \(S\cup\{\ell\}\) occurring to exponent at most one for
+both parameters, equal kernels force matching labels. Write
+\(t(x)=(a,b,a-b)\). The prime must divide the same entry of
+both triples or no entry of either.
+
+
+\subsection{Counting possible coincidences}
+
+Put \(R_x=R(|ab(a-b)|)\). Consider \(X\) together with all nonintegral
+rationals \(x\) qualifying in \sect{quantitative} with
+\(R_x\le\Ht(x)^\delta\).
+If distinct \(x,y\) have equal residual kernels for one type and one
+\(\ell>L\), write
+\[
+              u_j=\frac{t_j(x)}{t_j(y)}
+                  =\pm\frac{A_j}{B_j}\ell^{e_j},
+       \qquad 1\le A_j,B_j\le(R_xR_y)^2,\qquad j=1,2,3.           \tag{11}\label{triple}
+\]
+As in \eqref{ratio} we remove the entire \(\ell\)-part and take
+the other fraction in lowest terms. The bound follows from the
+four local possibilities and the same estimate \(e+1\le2e\)
+at a repeated prime.
+
+The three ratios determine the ordered pair. Indeed the two
+additive relations among the entries give
+\[
+                    (u_1-u_3)y=u_2-u_3,\qquad
+                          x=(u_1/u_2)y .
+\]
+If \(u_1=u_3\), the first equation makes all three ratios equal
+and the second gives \(x=y\).
+
+For two nonintegral points of height at most \(N\), each \(A_j,B_j\)
+is at most \(N^{4\delta}\). If any \(e_j\) is nonzero there are
+at most \(2N\) choices for \(\ell\), and otherwise no prime needs
+to be specified. There are \(O(\log^3 N)\) exponent triples.
+The six small integers in \eqref{triple} thus give
+\(O(N^{1+24\delta}\log^3 N)\) possible ordered pairs.
+
+For each coincidence discard the point of greater height, breaking
+ties by a fixed ordering. The rule is independent of \(N\), and
+every point discarded by height \(N\) has a partner of height at most \(N\).
+
+\subsection{Keeping the integers}
+
+When a retained integer \(x\) and a nonintegral \(y\) have equal
+kernels, we always discard \(y\), even when \(x\) is larger.
+Suppose \(\Ht(y)\le N\). One of \(x,x-1\) avoids \(\ell\).
+Each of its prime factors outside \(R_x\) divides the product of the
+three entries for \(y\), of absolute value at most \(2N^3\).
+Thus \(x-1\le 2x^\delta N^3\), so \(x\le N^4\) for large \(N\).
+Now each \(A_j,B_j\) is at most \(N^{10\delta}\).
+For \(\ell\le2N\) the count in \eqref{triple} therefore costs
+\(O(N^{1+60\delta}\log^3 N)\) points. For \(\ell>2N\) the
+denominator \(b_y\) of \(y\) is prime to \(\ell\). The second ratio
+is \(1/b_y\), so \(b_y\le N^{10\delta}\). This costs at most
+\(O(N^{1+10\delta})\) points without summing over \(\ell\).
+
+\begin{proof}[Proof of Theorem~\ref{rationals}]
+Omit the nonpositive integers, at a cost \(O(N)\). Add to \(X\)
+all nonintegral points surviving the conditions and deletions above.
+Since \(\delta=1/100\), every pair-counting loss is
+\(o(N^2/\log N)\). The total bound follows from
+Proposition~\ref{individual} and Lemma~\ref{square}.
+The residual kernels now satisfy Lemma~\ref{goursat}, which gives
+the full product after Lemma~\ref{span}.
+\end{proof}
+
+\begin{corollary}\label{solvable}
+Both products remain full on restriction to the absolute Galois
+group of the maximal solvable extension of \(\Q\).
+\end{corollary}
+
+\begin{proof}
+The quotient of the product by the image of this closed normal
+subgroup is prosolvable. It is also topologically perfect by the
+proof of Lemma~\ref{goursat}, so every finite continuous quotient is trivial.
+\end{proof}
+
+\section{Verification}
+
+In the verification archive, \texttt{checks/verify.py} checks the frame
+dimensions in \sect{frame}, the determinant weights and \(\F_{101}\)
+example in \sect{spectral}, and finite cases of the bounds in
+\eqref{ratio} and \eqref{triple}. The proof is independent of these calculations.
+
+An AI reviewer independently reconstructed the integer density-one
+argument from the research notes of 30 December 2026 and supplied
+the diagonal projection, the stronger spectral test and the quantitative
+and rational extensions. The same reviewer checked the mathematics and exposition
+of the 17-page draft of that date and supplied the \(G_2\) example
+in \sect{spectral}. There has been no formal verification.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\small
+
+\bibitem{CT}
+A.~Cadoret and A.~Tamagawa,
+\href{https://webusers.imj-prg.fr/~anna.cadoret/TI.pdf}{Genus of abstract modular curves with level-\(\ell\) structures},
+\emph{J. reine angew. Math.} \textbf{752} (2019), 25--61.
+
+\bibitem{Caruso}
+X.~Caruso,
+\href{https://doi.org/10.1515/CRELLE.2006.035}{Repr\'esentations semi-stables de torsion dans le cas \(er<p-1\)},
+\emph{J. reine angew. Math.} \textbf{594} (2006), 35--92.
+Numbering follows \href{https://arxiv.org/abs/math/0407307v3}{arXiv:math/0407307v3}.
+
+\bibitem{Chevalley}
+C.~Chevalley,
+\href{https://doi.org/10.2748/tmj/1178245104}{Sur certains groupes simples},
+\emph{T\^ohoku Math. J.} (2) \textbf{7} (1955), 14--66.
+
+\bibitem{Conrad}
+B.~Conrad,
+\href{https://math.stanford.edu/~conrad/papers/luminysga3.pdf}{Reductive group schemes},
+in \emph{Autour des sch\'emas en groupes}, Vol.~I, Panoramas et Synth\`eses
+\textbf{42--43}, Soc. Math. France, 2014, 93--444.
+
+\bibitem{Deligne}
+P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil. II},
+\emph{Publ. Math. IH\'ES} \textbf{52} (1980), 137--252.
+
+\bibitem{Det}
+M.~Dettweiler,
+\href{https://arxiv.org/abs/0810.3335v2}{Rigid local systems and potential automorphy, the \(G_2\)-case},
+arXiv:0810.3335v2, 2011.
+
+\bibitem{DR}
+M.~Dettweiler and S.~Reiter, with an appendix by M.~Dettweiler and N.~M.~Katz,
+\href{https://doi.org/10.1112/S0010437X10004641}{Rigid local systems and motives of type \(G_2\)},
+\emph{Compos. Math.} \textbf{146} (2010), 929--963.
+
+\bibitem{GP}
+W.~Gajda and S.~Petersen,
+\href{https://arxiv.org/abs/1103.2893v2}{Independence of \(\ell\)-adic Galois representations over function fields},
+arXiv:1103.2893v2.
+
+\bibitem{GM}
+R.~Guralnick and G.~Malle,
+\href{https://arxiv.org/abs/1207.1464v2}{Rational rigidity for \(E_8(p)\)},
+arXiv:1207.1464v2.
+
+\bibitem{LSTX}
+A.~Landesman, A.~A.~Swaminathan, J.~Tao and Y.~Xu,
+\href{https://arxiv.org/abs/1608.05371v3}{Surjectivity of Galois representations in rational families of abelian varieties},
+arXiv:1608.05371v3.
+
+\bibitem{TL}
+T.~Liu,
+\href{https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf}{On lattices in semi-stable representations, a proof of a conjecture of Breuil},
+\emph{Compos. Math.} \textbf{144} (2008), 61--88.
+
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/Books/iAG2017.pdf}{Algebraic Groups},
+Cambridge Studies in Advanced Mathematics \textbf{170}, Cambridge University Press, 2017.
+
+\bibitem{Ochiai}
+T.~Ochiai,
+\href{https://www.ochiai.math.sci.titech.ac.jp/lind.pdf}{\(\ell\)-independence of the trace of monodromy},
+\emph{Math. Ann.} \textbf{315} (1999), 321--340.
+
+\bibitem{Ozeki}
+Y.~Ozeki,
+\href{https://arxiv.org/abs/1003.5029v1}{Non-existence of certain Galois representations with a uniform tame inertia weight},
+arXiv:1003.5029v1.
+
+\bibitem{Pineda}
+S.~Pineda Montoya,
+\href{https://hexagonmath.org/2612.03734v1}{Independent specialization of simple factors and products of exceptional motives},
+Hexagon 2612.03734v1, 2026.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL8570957518086251784_independance.pdf}{Un crit\`ere d'ind\'ependance pour une famille de repr\'esentations \(\ell\)-adiques},
+\emph{Comment. Math. Helv.} \textbf{88} (2013), 543--576.
+
+\bibitem{Severn}
+B.~Severn,
+\href{https://hexagonmath.org/2610.00393v3}{Algebraicity of the \(G_2\)-invariant tensors on Yun's exceptional motives},
+Hexagon 2610.00393v3, 2026.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/0BMB}{purity of branch locus} and
+\href{https://stacks.math.columbia.edu/tag/0EYG}{Abhyankar's lemma for regular divisor}.
+
+\bibitem{Steinberg}
+R.~Steinberg,
+\href{https://msp.org/pjm/1959/9-3/pjm-v9-n3-p24-s.pdf}{Variations on a theme of Chevalley},
+\emph{Pacific J. Math.} \textbf{9} (1959), 875--891.
+
+\bibitem{Tao}
+T.~Tao, \href{https://terrytao.wordpress.com/wp-content/uploads/2014/04/expander-book.pdf}{Expansion in Finite Simple Groups of Lie Type},
+Graduate Studies in Mathematics \textbf{164}, American Mathematical Society, 2015.
+
+\bibitem{Templeton}
+A.~W.~Templeton,
+\href{https://hexagonmath.org/2612.02679v1}{Inertia commutators and strong diversity},
+Hexagon 2612.02679v1, 2026.
+
+\bibitem{Umezaki}
+N.~Umezaki,
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2016/0023/0003/MRL-2016-0023-0003-a016.pdf}{A uniform bound for the order of monodromy},
+\emph{Math. Res. Lett.} \textbf{23} (2016), 929--937.
+
+\bibitem{Yun}
+Z.~Yun,
+\href{https://doi.org/10.1007/s00222-013-0469-9}{Motives with exceptional Galois groups and the inverse Galois problem},
+\emph{Invent. Math.} \textbf{196} (2014), 267--337.
+Numbering follows the \href{https://math.mit.edu/~zyun/Motives_published.pdf}{published text}.
+
+\bibitem{Zheng}
+D.~Zheng,
+\href{https://hexagonmath.org/2612.01151v1}{The Hodge and Tate conjectures for motives of type \(G_2\) and \(E_8\)},
+Hexagon 2612.01151v1, 2026.
+
+\bibitem{Zywina}
+D.~Zywina,
+\href{https://arxiv.org/abs/1910.14174v1}{Families of abelian varieties and large Galois images},
+arXiv:1910.14174v1.
+
+\bibitem{Hilbert}
+D.~Zywina,
+\href{https://arxiv.org/abs/1011.6465v1}{Hilbert's irreducibility theorem and the larger sieve},
+arXiv:1011.6465v1.
+
+\end{thebibliography}
+\end{document}

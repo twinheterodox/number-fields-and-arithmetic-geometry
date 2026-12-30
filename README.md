@@ -6,6 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic geometry
 
+- [Simultaneous adelic surjectivity for Yun's exceptional families](exceptional-galois-images/output/pdf/exceptional-galois-images.pdf) · [Source, checks and review scope](exceptional-galois-images/)
 - [Simultaneous crossings of elliptic curve prime products](elliptic-prime-products/output/pdf/elliptic-prime-products.pdf) · [Source and checks](elliptic-prime-products/) · [Lean (conditional reduction)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/2cd01a2b180bc51207f46bc640e513178f282f5d/elliptic-prime-products/lean)
 - [Ono's Kloosterman–Bessel sums are zero or transcendental](ono-kloosterman-bessel-sums/output/pdf/ono-kloosterman-bessel-sums.pdf) · [Source and checks](ono-kloosterman-bessel-sums/) · [Lean (selected results)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/4f3d0e35dd060d991d96ed866b8e351198af8fac/ono-kloosterman-bessel-sums/lean/README.md)
 - [Algebraic coefficients of mock modular forms of nonpositive integral weight](mock-modular-classification/output/pdf/mock-modular-classification.pdf) · [Source and checks](mock-modular-classification/) · [Lean (selected results)](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/ddbfb066106c4ba59f48f2257407a79a05bb3c96/mock-modular-classification/lean/README.md)

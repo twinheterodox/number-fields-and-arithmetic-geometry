@@ -1,0 +1,8 @@
+Odd rank 28 projects to 7 using 4 matrix units.
+Odd rank 63488 projects to 248 using 256 matrix units.
+G2 6 positive roots, 3 proper standard parabolics, determinant heights 15 to 16
+G2 over F_101: 12 distinct root values avoiding 1, degree 5: 82 zero weights, 84 eigenvalues equal to 1 before powering.
+E8 120 positive roots, 255 proper standard parabolics, determinant heights 841 to 1240
+Tame exponent cases, twist 3: 493
+Integer pairs: 179101 admissible erasures including none: 2740
+Rational pairs: 356590 admissible erasures including none: 40033 mixed: 3729
