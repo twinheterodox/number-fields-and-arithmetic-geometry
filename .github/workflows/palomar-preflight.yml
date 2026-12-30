@@ -1,0 +1,22 @@
+name: Palomar preflight for e6-reciprocity
+
+on:
+  push:
+    branches: [palomar-preflight-chain-61c01c6]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/number-fields-and-arithmetic-geometry
+      commit: 61c01c6dc1a139bab52795b7a5614f1dbe5ac37d
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain61c01c6
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"e6-reciprocity/lean","comparator_config_path":"e6-reciprocity/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
