@@ -20,6 +20,12 @@ The argument does not give a numerical cutoff. For Frobenius primes, the consequ
 - Sections 6–8 handle bad reduction at the coefficient prime and combine two counting arguments. One good specialization modulo a small auxiliary prime rules out proper parabolic images throughout the large-prime range.
 - Sections 9–10 prove simultaneous independence and treat the additional complications for rational points.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/b5af32e7424f89428901a1f2847dccb30b62a451/exceptional-galois-images/lean/README.md) proves a **conditional reduction of Theorems 1 and 2**. One cutoff works for both groups. One Galois element realizes each prescription on the entire product. The rational set has exactly the chosen integers as its integral points, and both exceptional counts hold.
+
+The proof uses explicit data for the integral groups and geometric systems, cohomological and local comparisons, and bounds for points and split primes. It applies Nori's theorem in the subgroup argument. The linked guide specifies each input and its source. The construction of those data for Yun’s systems, field consequences and numerical examples are outside this Lean proof.
+
 ## Reproduction
 
 Run the following from this directory inside the repository.

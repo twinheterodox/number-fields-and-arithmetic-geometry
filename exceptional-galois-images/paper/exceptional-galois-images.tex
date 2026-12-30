@@ -166,7 +166,7 @@ possible.
 Pineda Montoya \cite[\S\S4--7, Corollary~8.1 and \S10]{Pineda}
 studies independence of the algebraic groups of these motives
 in finite patterns and constructs an infinite sequence with independence
-on every finite subsequence under the hypotheses there. His discussion
+on every finite subsequence under the assumptions there. His discussion
 leaves integral saturation open. Templeton
 \cite[\S13, Theorem~14]{Templeton} gives a strong diversity result for
 a fixed nonsolvable cover on a set of positive lower density, using
@@ -437,7 +437,7 @@ Apply this to the intersection of the smaller Borel with \(U^+\).
 The smaller Borel is thus the larger one. Hence \(J^\circ\) is
 parabolic or is \(G\). In the former case it is self-normalizing
 \cite[Theorem~1.1.9]{Conrad},
-so it contains \(\Gamma\). The hypothesis forces \(J^\circ=G\).
+so it contains \(\Gamma\). The assumption forces \(J^\circ=G\).
 Simplicity now gives \(W=\gr\), and Lemma~\ref{span} applies.
 \end{proof}
 
@@ -1273,7 +1273,7 @@ preceding product onto a nonabelian simple group factors through
 one coordinate, since the coordinate images are commuting normal
 subgroups. Thus two residual maps of the same type and prime
 would agree up to an automorphism, contrary to the kernel
-hypothesis. Fullness of all finite projections gives density in the
+condition. Fullness of all finite projections gives density in the
 infinite product. By continuity the image is compact, hence closed,
 so it is the whole product.
 \end{proof}
@@ -1415,8 +1415,19 @@ argument from the research notes of 30 December 2026 and supplied
 the diagonal projection, the stronger spectral test and the quantitative
 and rational extensions. The same reviewer checked the mathematics and exposition
 of the 17-page draft of that date and supplied the \(G_2\) example
-in \sect{spectral}. There has been no formal verification.
+in \sect{spectral}.
 
+\section{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/b5af32e7424f89428901a1f2847dccb30b62a451/exceptional-galois-images/lean/README.md}{Lean formalization} proves a conditional reduction
+of Theorems~1 and~2. One cutoff works for both groups. The rational set
+retains exactly the chosen integers, with both exceptional counts as
+stated. A single Galois element realizes each simultaneous prescription.
+
+The proof takes as inputs the integral group models, Yun's geometric
+data, cohomological and local comparisons, and estimates for points and
+split primes. It uses Nori's theorem in the subgroup argument.
+The linked guide specifies the inputs. Their construction for Yun's
+systems and the subsequent field consequences remain outside Lean.
 
 \begin{thebibliography}{99}
 \raggedright

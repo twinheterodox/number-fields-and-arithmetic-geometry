@@ -1,7 +1,7 @@
 {
   "edition_date_utc": "2026-12-30",
   "author": "twinheterodox",
-  "pages": 17,
+  "pages": 18,
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "reportlab": "4.4.9",
   "python": "3.12.14",
@@ -10,8 +10,8 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/exceptional-galois-images.tex": "fcbaac4f8a69e640f7f7f5b71c38f080776d934767f19a9079fc24b73669d5c4",
-    "output/pdf/exceptional-galois-images.pdf": "15530a75d41861cffc6886e0f5f692d6fa04520716c832c6304aab8e498776c1",
+    "paper/exceptional-galois-images.tex": "04d1878ef4d16c597a3a89ecc8608980d72f25ae5b78b24b55d6a091163c2f46",
+    "output/pdf/exceptional-galois-images.pdf": "54661eade11097f0746e490f806b979e7a8420c730b246fe2bd96b7e5641664d",
     "output/exceptional-galois-images-verification.zip": "f24baf2f46f135ad5b6ed75aa174189c5db161d6c9076708486aa75c00d0d649",
     "tools/ranges.py": "9de301875951f3c6d99aae946997a222b4a7dd39aa1f116fdc3d10ef17a32110",
     "tools/build_paper.py": "5ad3c23eacaf997c7c09bba0b923c6e72f146c1117624b93f0c2bb76a055ba4a",
