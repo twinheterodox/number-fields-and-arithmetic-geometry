@@ -1,0 +1,278 @@
+version: v0.4
+project:
+  name: Forcing automorphy by congruences between endoscopic groups
+  description: Conditional reductions of Theorems 1 and 2. The endoscopic count forces simultaneous eigenvalue matches
+    on H and J. The arithmetic family gives one matching cusp per Galois representation at every unramified prime.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.RT
+  msc2020:
+  - 11F70
+  - 11F72
+  - 11R39
+  - 11F80
+  - 22E55
+sources:
+- title: Forcing automorphy by congruences between endoscopic groups
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.12663v1
+  note: Conditional reductions of Theorems 1 and 2. The endoscopic count forces simultaneous eigenvalue matches
+    on H and J. The arithmetic family gives one matching cusp per Galois representation at every unramified prime.
+    Source TeX SHA-256 a21f5da77aa2f563bd39e21128d0f59a79a2a4bab322ed922c44188be2e00e53.
+  license: CC-BY-4.0
+- title: An introduction to the trace formula
+  authors:
+  - J. Arthur
+  type: paper
+  relationship: background
+  location: Paper §6
+  id: https://www.claymath.org/library/cw/arthur/pdf/62.pdf
+  note: Discrete terms.
+- title: A stable trace formula I. General expansions
+  authors:
+  - J. Arthur
+  type: paper
+  relationship: background
+  location: (4.1), Lemma 4.3 and remark after Lemma 7.1
+  id: https://www.math.toronto.edu/arthur/pdf/54.pdf
+  note: Global normalization.
+- title: A stable trace formula III. Proof of the main theorems
+  authors:
+  - J. Arthur
+  type: paper
+  relationship: background
+  location: Global Theorem 2 and §10
+  id: https://www.claymath.org/library/cw/arthur/pdf/55.pdf
+  note: Stabilization.
+- title: Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula
+  authors:
+  - J. Arthur and L. Clozel
+  type: paper
+  relationship: background
+  location: Chapter III
+  id: https://www.claymath.org/library/cw/arthur/pdf/30.pdf
+  note: Cyclic base change.
+- title: Induced representations of reductive p-adic groups. I
+  authors:
+  - I. N. Bernstein and A. V. Zelevinsky
+  type: paper
+  relationship: background
+  location: §2.12
+  id: https://doi.org/10.24033/asens.1333
+  note: Geometric lemma.
+- title: Explicit functorial correspondences for level zero representations of p-adic linear groups
+  authors:
+  - C. J. Bushnell and G. Henniart
+  type: paper
+  relationship: background
+  location: Theorem 2
+  id: https://doi.org/10.1016/j.jnt.2010.09.003
+  note: Depth zero labels.
+- title: The spherical Hecke algebra, partition functions, and motivic integration
+  authors:
+  - W. Casselman, J. E. Cely and T. Hales
+  type: paper
+  relationship: background
+  location: §1
+  id: https://arxiv.org/abs/1611.05773v1
+  note: Spherical transfer.
+- title: Depth-zero supercuspidal L-packets and their stability
+  authors:
+  - S. DeBacker and M. Reeder
+  type: paper
+  relationship: background
+  location: §§4.3–4.5
+  id: https://www.math.utah.edu/~ptrapa/math-library/reeder/debacker-reeer-depth-zero-L-packets-Annals.pdf
+  note: Supercuspidal types.
+- title: Representations of reductive groups over finite fields
+  authors:
+  - P. Deligne and G. Lusztig
+  type: paper
+  relationship: background
+  location: Theorem 4.2 and §§5, 8
+  id: https://publications.ias.edu/sites/default/files/Number27.pdf
+  note: Regular characters and their orbit sums.
+- title: Induction automorphe globale pour les corps de nombres
+  authors:
+  - G. Henniart
+  type: paper
+  relationship: background
+  location: Theorems 1–5
+  id: https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf
+  note: Cyclic base change and descent.
+- title: On Euler products and the classification of automorphic forms II
+  authors:
+  - H. Jacquet and J. A. Shalika
+  type: paper
+  relationship: background
+  location: Proposition (3.6)(ii)
+  id: https://doi.org/10.2307/2374050
+  note: Pole comparison.
+- title: On endoscopic transfer of Deligne–Lusztig functions
+  authors:
+  - D. Kazhdan and Y. Varshavsky
+  type: paper
+  relationship: background
+  location: §§1.2, 1.3 and 2.2
+  id: https://arxiv.org/abs/0902.3426v1
+  note: Local expansion and transport.
+- title: On the decomposition of reducible principal series representations of p-adic Chevalley groups
+  authors:
+  - C. D. Keys
+  type: paper
+  relationship: background
+  location: Chapter I, §3
+  id: https://msp.org/pjm/1982/101-2/pjm-v101-n2-p07-p.pdf
+  note: Trivial principal series and stabilizers.
+- title: Stable trace formula. Cuspidal tempered terms
+  authors:
+  - R. E. Kottwitz
+  type: paper
+  relationship: background
+  location: Paper §6.1
+  id: https://www.math.uchicago.edu/~drinfeld/langlands/Kottwitz.pdf
+  note: Global coefficient.
+- title: Central morphisms and cuspidal automorphic representations
+  authors:
+  - J.-P. Labesse and J. Schwermer
+  type: paper
+  relationship: background
+  location: Theorems 5.2.1 and 5.2.2
+  id: https://arxiv.org/abs/1812.03033v2
+  note: Central restrictions and lifts.
+- title: Tempered endoscopy for real groups II. Spectral transfer factors
+  authors:
+  - D. Shelstad
+  type: paper
+  relationship: background
+  location: §5
+  id: https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend2.pdf
+  note: Real transfer.
+- title: Tempered endoscopy for real groups III. Inversion of transfer and L-packet structure
+  authors:
+  - D. Shelstad
+  type: paper
+  relationship: background
+  location: §11
+  id: https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend3.pdf
+  note: Real transfer.
+- title: Regular elements of semi-simple algebraic groups
+  authors:
+  - R. Steinberg
+  type: paper
+  relationship: background
+  location: §2.8 and Remark 2.10
+  id: https://doi.org/10.1007/BF02684397
+  note: Centralizers.
+related_formalizations: []
+status:
+  scope: The nine multiplicities have row sums n, n, n ± 1 in some order. Their total is prime to three. A single
+    cusp on each of H and J realizes all the prescribed ambient classes, with the real and ramified tests. For 647429,
+    4583 and infinitely many admissible q, the projected ray action is faithful with image of order 171, finite
+    centralizer and ramification exactly at q and 37. One fixed-level cusp realizes its entire list of other prime
+    classes. Both statements require the explicit model and comparison inputs below. Outside the selection are the
+    following items. The separate prime power observation in §10.1 and the length counterexample in §5.1. Construction
+    of the concrete models, proofs of the cited comparison results, and independent Lean verification of the appendix
+    certificates. No uniqueness claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.12663v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed both Lean reductions and checked the statement correspondence. Scripts assembled a separate
+      challenge and ran Comparator and kernel replay. The manuscript checks were replayed separately.
+  spend_usd: not tracked
+  notes: Two statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Two conditional reductions. The structures model the arithmetic extension, local data, comparison
+    identities and spectral objects. Lean does not construct these objects or identify the abstract group with complex
+    adjoint E6. Some local calculations are represented by explicit input identities. See the proof guide for the
+    list and the interpretation of the conclusions.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Endoscopy
+  statements:
+  - source: Theorem 1 and the first paragraph of the abstract
+    lean: Endoscopy.endoscopic_nonvanishing
+    module: Endoscopy.Main
+    status: conditional
+    hypotheses:
+    - The marked monomial system and disjoint root data, including the ordinary images in the ambient group. Four
+      finite fixed-level lists with multiplicities, real and finite eigenvalues, types, the angular Jacquet terms
+      and the ambient stabilizer counts.
+    - For each chamber, volume, Iwahori index and orbital formulas, openness of the complement, the finite trace
+      sequence and eventual vanishing on each vector by contraction and smooth lifting.
+    - For each good filter, unaveraged local character expansions on both sides, absence of proper parabolic support,
+      the stabilized transfer relation at the transported element with phase of norm one, and the center and outer
+      orders.
+    - For relevant lifts, cyclic base change with Satake comparison up to conjugacy, isobaric summands, equality
+      and pole tests, the regular character norm estimate, inertia matching, class field kernel and descent, and
+      the induction fibre rule.
+    - The predicted linear cusp with multiplicity one, three local types of rank one and the two Weyl counts. Central,
+      ray and self-twist rules for the projective and residual characters including detection by split primes.
+    - The determinant and position maps with rational and level comparisons and reduction to the unit at 37. For
+      cusps trivial on the central kernel, the restriction and transport of bases with commuting isometric action
+      and the two trace formulas.
+  - source: Theorem 2 and the second paragraph of the abstract
+    lean: Endoscopy.reciprocity
+    module: Endoscopy.Main
+    status: conditional
+    hypotheses:
+    - The marked monomial system and disjoint root data, including the ordinary images in the ambient group. Four
+      finite fixed-level lists with multiplicities, real and finite eigenvalues, types, the angular Jacquet terms
+      and the ambient stabilizer counts.
+    - For each chamber, volume, Iwahori index and orbital formulas, openness of the complement, the finite trace
+      sequence and eventual vanishing on each vector by contraction and smooth lifting.
+    - For each good filter, unaveraged local character expansions on both sides, absence of proper parabolic support,
+      the stabilized transfer relation at the transported element with phase of norm one, and the center and outer
+      orders.
+    - For relevant lifts, cyclic base change with Satake comparison up to conjugacy, isobaric summands, equality
+      and pole tests, the regular character norm estimate, inertia matching, class field kernel and descent, and
+      the induction fibre rule.
+    - The predicted linear cusp with multiplicity one, three local types of rank one and the two Weyl counts. Central,
+      ray and self-twist rules for the projective and residual characters including detection by split primes.
+    - The determinant and position maps with rational and level comparisons and reduction to the unit at 37. For
+      cusps trivial on the central kernel, the restriction and transport of bases with commuting isometric action
+      and the two trace formulas.
+    - The field, units and residue maps, the Kummer extension with cyclic restriction, kernel exponent, Chebotarev
+      and the norm comparison. Primality, inertness, congruence and power certificates for both examples, with only
+      nineteenth powers needed at 4583.
+    - For each admissible ray quotient, a surjection from the absolute Galois group, inertia law, normal forms and
+      fourth-power conjugation. The marked projection with nontrivial image of u, regular centralizer bound, finite
+      torus three-torsion and the ninth cyclotomic identity.
+    - At each finite test set, orbital residue coordinates, the cyclic action, the Kummer pairing on units and free
+      generators, separate restriction of exponent dividing 38 and Chebotarev, and independent inertia coordinates.
+      A compatible marked monomial system and the common trace data for every suitable choice.
+    - Restriction on the central cover with rational and level corrections and a nonzero value, selection of a constituent
+      with the flag and angular comparisons, including the trivial uniformizer, and fixed-level spectral finiteness.
+    - The projective degree-three comparison and root orientation after a linear twist. Weyl models with the residue
+      labels and scale, order-nine triangle coordinates and triangle permutations, the plane stabilizer rule and
+      the principal series criterion at the auxiliary prime.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The proof guide describes the external inputs.
