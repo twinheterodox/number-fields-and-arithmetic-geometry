@@ -713,7 +713,7 @@ normalization.
 
 \begin{proof}
 Apply Kazhdan--Varshavsky \cite[\S\S2.2.2--2.2.6]{KV}. The residue
-hypotheses hold since \(q>30\). Ramified endoscopic groups get zero.
+conditions hold since \(q>30\). Ramified endoscopic groups get zero.
 In the unramified case the transfer of a single input is a sum over
 compatible embeddings into the chosen target hyperspecial quotient.
 The measure convention in \cite[\S2.2.4(a)]{KV} puts mass one on
@@ -1933,7 +1933,22 @@ An independent AI reviewer checked the research proofs and then
 the mathematics and exposition of the 24-page draft of 30 December
 2026. The reviewer supplied the length counterexample, the direct
 operator argument and the smaller example, including the unit
-obstruction added after review. There has been no formal verification.
+obstruction added after review.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/61c01c6dc1a139bab52795b7a5614f1dbe5ac37d/e6-reciprocity/lean/README.md}{Lean formalization} proves a conditional reduction
+of Theorems~1 and~2. For a common set of tests it derives the row
+totals and forces a contribution on each of \(H\) and \(J\).
+For each of the two examples and for infinitely many primes \(q\),
+it obtains an image of order \(171\) with finite centralizer,
+ramification exactly at \(37\) and \(q\), and one cusp matching at
+every other prime.
+
+The proof takes as inputs the arithmetic and root data, the two
+example certificates, local and global comparisons, and the
+realizations of the groups and spectra. The linked guide specifies
+these inputs. Their construction and the counterexample about length
+remain outside Lean.
 
 \begin{thebibliography}{99}
 \raggedright

@@ -1,7 +1,7 @@
 {
   "edition_date_utc": "2026-12-30",
   "author": "twinheterodox",
-  "pages": 24,
+  "pages": 25,
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "reportlab": "4.4.9",
   "python": "3.12.14",
@@ -10,8 +10,8 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/e6-reciprocity.tex": "a21f5da77aa2f563bd39e21128d0f59a79a2a4bab322ed922c44188be2e00e53",
-    "output/pdf/e6-reciprocity.pdf": "680a8b2bf2ae391064b1657a3b552158ac4f6f1f92966aa527c8e0e524464580",
+    "paper/e6-reciprocity.tex": "bb137791ddb7c26a1e7b0655a6c353c5be90ae42e6ad808e82ceaa6be1381ce6",
+    "output/pdf/e6-reciprocity.pdf": "ce9d993a836fe12284dc0009167b9cf08d4fbfde1225010cf09535e10aa9e93b",
     "output/e6-reciprocity-verification.zip": "608077eac1390b24074a04baabd31848c2e51a354b59c38936c3805783309de9",
     "tools/diagram.py": "30eba43dfe7925b0c06802f31dcbb8ec9a6bfd7c6d6cd1203860017417aaf9af",
     "tools/build_paper.py": "7db0e333007f5dbf6bfa1e591dae937801befe5da9d037cd114ecfdc91f09daa",
