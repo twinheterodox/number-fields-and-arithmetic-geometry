@@ -1,0 +1,52 @@
+Minkowski bound 8396241280/4782969 prime norms 31
+p   norm   coefficients on periods 0 through 8
+2 512 -2 -2 -2 -2 -2 -2 -2 -2 -2
+11 1331 1 1 1 0 1 -1 1 1 -1
+31 31 1 1 1 1 1 1 1 1 0
+37 37 1 1 1 -1 0 -1 0 0 -1
+43 43 1 1 1 1 1 0 0 1 0
+73 73 1 1 1 1 1 0 1 1 0
+149 149 1 1 1 0 1 0 0 1 -1
+179 179 1 1 1 1 0 1 1 1 -1
+191 191 1 1 1 1 0 0 1 0 0
+223 223 1 1 1 1 1 1 1 0 0
+401 401 1 1 1 1 1 1 0 0 0
+443 443 1 1 1 0 -1 1 0 1 0
+487 487 1 1 1 1 1 1 -1 0 0
+593 593 1 1 1 0 -1 -1 0 0 0
+709 709 1 1 1 0 1 -1 0 -1 0
+739 739 1 1 1 1 0 0 1 0 -1
+857 857 1 1 1 1 0 0 1 1 -1
+887 887 1 1 1 1 1 1 0 1 0
+919 919 1 1 1 1 1 1 0 -1 0
+1109 1109 1 1 0 1 -1 0 1 -1 -1
+1153 1153 1 1 0 -1 -1 1 0 1 0
+1259 1259 1 1 1 0 0 0 1 0 0
+1289 1289 1 1 1 0 -1 -1 1 0 0
+1301 1301 1 1 1 0 0 0 0 -1 0
+1481 1481 1 1 1 0 1 -1 1 0 0
+1511 1511 1 1 1 1 0 -1 1 -1 -1
+1523 1523 1 1 0 0 0 0 1 0 -1
+1553 1553 1 1 1 0 -1 1 1 1 -1
+1597 1597 1 1 0 1 1 -1 0 -1 0
+1627 1627 1 1 1 0 0 0 0 0 0
+1733 1733 1 1 1 -1 -1 0 1 0 0
+Unit tests (d,p,z,omega) 13 13469 2637 8131 determinant modulo d 4
+Unit tests (d,p,z,omega) 19 15467 13419 1217 determinant modulo d 8
+240 roots, 57600 reflections and 81 Fourier identities verified
+q 647429 B index 8 all nine elements b_i are powers of degree 247
+  auxiliary weights at orbit length 3 [3, 1, 9]
+  auxiliary weights at orbit length 9 [1, 9, 3, 1, 9, 3, 1, 9, 3]
+ell 13 six singleton values [1, 3, 4, 9, 10, 12]
+  roots trivial at orders 19 13 247 respectively 6 72 0
+q 4583 B index 5 all nine elements b_i are powers of degree 19
+  b_1/b_0 is not a 691st power. Order of symbol 691 cubic trace 2141
+  minimal polynomial X^3 - 2141 X^2 + 2330 X - 1
+  auxiliary weights at orbit length 3 [3, 68, 620]
+  auxiliary weights at orbit length 9 [1, 253, 437, 1, 253, 437, 1, 253, 437]
+ell 691 six singleton values [3, 68, 71, 620, 623, 688]
+  roots trivial at orders 19 691 13129 respectively 6 72 0
+Order 9 fixed-root components [2, 6, 6, 6] ordered pairs in one orbit 216
+Triple reflection (-11, -8, -2, 31, 55, 103, 199, 391, -758) E8 length 42888 A8 lengths 10758 11010
+C 22394880 one sector 7464960 stabilized value 2488320 Fourier modulus 1
+Row totals of norm one after subtracting the minimum [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0)]
