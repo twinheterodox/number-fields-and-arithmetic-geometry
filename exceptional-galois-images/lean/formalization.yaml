@@ -1,0 +1,232 @@
+version: v0.4
+project:
+  name: Simultaneous adelic surjectivity for Yun's exceptional families
+  description: Conditional reduction of Theorems 1 and 2. Given the stated geometric, group, cohomological, local
+    and counting inputs for both types, one cutoff gives both simultaneous product surjections with the stated exceptional
+    counts.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11F80
+  - 11R32
+  - 20G40
+  - 14G25
+sources:
+- title: Simultaneous adelic surjectivity for Yun's exceptional families
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.12515v1
+  note: Conditional reduction of Theorems 1 and 2. Given the stated geometric, group, cohomological, local and counting
+    inputs for both types, one cutoff gives both simultaneous product surjections with the stated exceptional counts.
+    Source TeX SHA-256 fcbaac4f8a69e640f7f7f5b71c38f080776d934767f19a9079fc24b73669d5c4.
+  license: CC-BY-4.0
+- title: Motives with exceptional Galois groups and the inverse Galois problem
+  authors:
+  - Z. Yun
+  type: paper
+  relationship: background
+  location: Published §§2.6.3, 3.2.5, 4.2.3, Theorem 4.2(1), Proposition 4.4, (4.13)–(4.15), Propositions 5.3–5.5,
+    Theorem 5.7
+  id: https://doi.org/10.1007/s00222-013-0469-9
+  note: Geometric systems, frame and monodromies.
+- title: Sur certains groupes simples
+  authors:
+  - C. Chevalley
+  type: paper
+  relationship: background
+  location: Split Chevalley groups
+  id: https://doi.org/10.2748/tmj/1178245104
+  note: Finite point groups and root subgroups.
+- title: Reductive group schemes
+  authors:
+  - B. Conrad
+  type: paper
+  relationship: background
+  location: Theorems 1.1.9 and 7.1.9, Proposition 5.1.14, Remark 6.3.5
+  id: https://math.stanford.edu/~conrad/papers/luminysga3.pdf
+  note: Normalizer, automorphisms and root commutators.
+- title: Variations on a theme of Chevalley
+  authors:
+  - R. Steinberg
+  type: paper
+  relationship: background
+  location: §5
+  id: https://msp.org/pjm/1959/9-3/pjm-v9-n3-p24-s.pdf
+  note: Simplicity and generation.
+- title: Expansion in Finite Simple Groups of Lie Type
+  authors:
+  - T. Tao
+  type: paper
+  relationship: background
+  location: Theorem 2.2.2
+  id: https://terrytao.wordpress.com/wp-content/uploads/2014/04/expander-book.pdf
+  note: Uniform Lang–Weil estimates for centralizers.
+- title: On subgroups of GL_n(F_p)
+  authors:
+  - M. V. Nori
+  type: paper
+  relationship: background
+  location: Theorem B, 1987
+  id: https://doi.org/10.1007/BF01388909
+  note: Rational p-elements in the algebraic envelope.
+- title: Strong approximation for algebraic groups
+  authors:
+  - A. S. Rapinchuk
+  type: paper
+  relationship: background
+  location: Theorem 3.5
+  id: https://uva.theopenscholar.com/files/ixqrlw/files/strong_approx_10.pdf#page=22
+  note: Form of Nori’s theorem for the fixed embedding.
+- title: La conjecture de Weil. II
+  authors:
+  - P. Deligne
+  type: paper
+  relationship: background
+  location: (1.4.5.1) and Corollary 3.3.4
+  id: https://www.numdam.org/item/PMIHES_1980__52__137_0/
+  note: Upper and boundary weights.
+- title: Purity of branch locus
+  authors:
+  - The Stacks Project Authors
+  type: paper
+  relationship: background
+  location: Tag 0BMB
+  id: https://stacks.math.columbia.edu/tag/0BMB
+  note: Vertical comparison and the local cover.
+- title: Abhyankar’s lemma for regular divisor
+  authors:
+  - The Stacks Project Authors
+  type: paper
+  relationship: background
+  location: Tag 0EYG
+  id: https://stacks.math.columbia.edu/tag/0EYG
+  note: Local root covers.
+- title: Algebraic Groups
+  authors:
+  - J. S. Milne
+  type: paper
+  relationship: background
+  location: Corollary 17.98
+  id: https://www.jmilne.org/math/Books/iAG2017.pdf
+  note: Lang’s theorem for the group over the finite field.
+- title: ℓ-independence of the trace of monodromy
+  authors:
+  - T. Ochiai
+  type: paper
+  relationship: background
+  location: Theorem 3.1
+  id: https://www.ochiai.math.sci.titech.ac.jp/lind.pdf
+  note: Alternating inertia traces.
+- title: A uniform bound for the order of monodromy
+  authors:
+  - N. Umezaki
+  type: paper
+  relationship: background
+  location: Theorem 2 and p. 936
+  id: https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2016/0023/0003/MRL-2016-0023-0003-a016.pdf
+  note: Flags and finite inertial types.
+- title: On lattices in semi-stable representations, a proof of a conjecture of Breuil
+  authors:
+  - T. Liu
+  type: paper
+  relationship: background
+  location: Theorem 2.3.5
+  id: https://www.math.purdue.edu/~tongliu/pub/INTEGRALMAIN.pdf
+  note: Stable lattices.
+- title: Représentations semi-stables de torsion dans le cas er < p−1
+  authors:
+  - X. Caruso
+  type: paper
+  relationship: background
+  location: arXiv v3, Theorems 1.0.2–1.0.4 and 6.4.3, §7.2
+  id: https://doi.org/10.1515/CRELLE.2006.035
+  note: Tame digits.
+- title: Non-existence of certain Galois representations with a uniform tame inertia weight
+  authors:
+  - Y. Ozeki
+  type: paper
+  relationship: background
+  location: Theorem 1.5
+  id: https://arxiv.org/abs/1003.5029v1
+  note: Tame inertia weights.
+related_formalizations:
+- id: https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/commit/4f3d0e35dd060d991d96ed866b8e351198af8fac
+  relationship: adapts
+  note: Adelic.Product adapts the commutator argument of OnoSums.SimpleFactors from ono-kloosterman-bessel-sums/lean
+    by twinheterodox under Apache 2.0.
+status:
+  scope: Conditional reduction of Theorems 1 and 2. Given the stated geometric, group, cohomological, local and
+    counting inputs for both types, one cutoff gives both simultaneous product surjections with the stated exceptional
+    counts. The positive integers retained are exactly the integral part of the rational set. The two losses are
+    O(N/log N) and O(N²/log N) in reduced height. Each arbitrary prescription on every retained point and every
+    larger prime of both types is realized by one element of the absolute Galois group of the rationals. The input
+    Families is explicit. Its realization for Yun’s systems remains external. Outside the selection are the following
+    results. Separate field, Chebotarev and maximal solvable extension consequences and other applications. Numerical
+    examples and an effective cutoff.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.12515v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean reduction, including variants of the subgroup, lattice, sieve and collision arguments.
+      Checked statements against the manuscript. Scripts assembled the challenge from the definitions and theorem
+      signatures and ran Comparator and kernel replay. Finite examples were checked separately.
+  spend_usd: not tracked
+  notes: The single statement placeholder occurs only in the separate challenge.
+fidelity:
+  divergences: The statement is a conditional reduction. The model data encode the geometric systems, local and
+    cohomological comparisons and classical theorems. Lean does not construct the schemes or instantiate Families
+    for Yun. The proof uses Nori in place of the degree argument, determinant and valuation arguments for the lattice,
+    and a binary-length cutoff for square divisors. Only the eventual bounds and existence of a common cutoff are
+    asserted.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Adelic
+  statements:
+  - source: Abstract and Theorems 1 and 2
+    lean: Adelic.exceptional_families
+    module: Adelic.Main
+    status: conditional
+    hypotheses:
+    - Marked split models for both types on every sufficiently large tail, the exact simple group orders, root weights,
+      integral adjoint embedding, root group actions and congruence jets with their power and conjugation laws.
+    - Point group and Lie algebra facts for algebraic subgroups, bounded equations and exponential curves, Nori’s
+      envelope theorem and uniform centralizer point bounds.
+    - The rational Betti marking, density and logarithm, tangent comparison, normal geometric subgroup and faithful
+      linear local system with specialization maps, and the three horizontal monodromies.
+    - The split odd block with Schur commutant, lisse and projective comparisons, determinant and weight bounds,
+      IC triangle, quotient point traces, faithful to adjoint character identities and reduction at split points.
+    - Vertical inertia comparison, strict local root covers and Kummer pullback, base change and twist coordinates
+      with Riemann–Hurwitz and Weil bounds, and a dyadic supply of good split primes.
+    - Absolute inertia and cyclotomic normalizations. On the comparison open, characteristic roots, Hodge weights
+      and integral reductions for exterior subquotients of endomorphisms of projective middle cohomology. Flag data
+      include uniform Betti bounds, weak Lefschetz, duality and integral alternating traces.
+    - Wild and tame generators and restriction to the ramified trait, finite inertial type and semistable descent,
+      and the fundamental character digit bounds on the twisted lattice in the stated small weight range.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The proof guide records the adapted sources.

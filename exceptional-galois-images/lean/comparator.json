@@ -1,0 +1,13 @@
+{
+  "challenge_module": "AdelicChallenge",
+  "solution_module": "AdelicSolution",
+  "theorem_names": [
+    "Adelic.exceptional_families"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
