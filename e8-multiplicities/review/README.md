@@ -10,4 +10,4 @@ The reviewer proposed three refinements incorporated in this draft.
 
 The independent calculations reproduced the arithmetic, root data and multiplicity identities. They do not count global cusp forms. The review took the external trace formulas and weighted fundamental lemma as inputs. It did not independently establish the geometric argument in the recent weighted-lemma preprint.
 
-This review covered the research arguments. The present manuscript and its exposition have yet to receive an independent final review. There is no formal verification of the theorems here. The paper leaves the vanishing of the common excess open.
+This review covered the research arguments. The present manuscript and its exposition have yet to receive an independent final review. The subsequent [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/d79551ceaef8e23af68a59397ceab98392863423/e8-multiplicities/lean/README.md) verifies conditional reductions of §2.1 and Theorems 1 and 2. Realizing the arithmetic, local and spectral data in the paper’s setting remains outside Lean. The paper leaves the vanishing of the common excess open.

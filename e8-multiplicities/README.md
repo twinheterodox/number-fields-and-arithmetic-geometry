@@ -9,11 +9,17 @@ Fix the local components of a cuspidal automorphic representation of split E₈ 
 
 All nine predicted pairs occur. If a single additional pair occurs, then **all 81 pairs occur**, and the nine predicted pairs occur at least twice. Counting copies in the cuspidal spectrum, the total jumps from nine to at least ninety.
 
-**Theorem 1** determines all differences of multiplicities, for any number k of marked primes satisfying the hypotheses of the paper. A combination whose labels sum to zero occurs s + 1 times. Every other combination occurs s times, with the same nonnegative integer s for the fixed data. The total is therefore 9ᵏ⁻¹(1 + 9s).
+**Theorem 1** determines all differences of multiplicities, for any number k of marked primes satisfying the conditions of the paper. A combination whose labels sum to zero occurs s + 1 times. Every other combination occurs s times, with the same nonnegative integer s for the fixed data. The total is therefore 9ᵏ⁻¹(1 + 9s).
 
 **Theorem 2** gives a necessary condition for positive s. In the family with Galois group of order 1197, specified cuspidal representations would have to occur over fields of degrees 9, 63, 171 and 1197. Their incomplete adjoint Euler products would have poles at one of orders 8, 14, 80 and 248, respectively.
 
 **Whether s can be positive remains open.** Both results use twisted spectral stabilization and the weighted fundamental lemma, including the [recent preprint of Halleck-Dubé](https://arxiv.org/abs/2611.26750v1).
+
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/d79551ceaef8e23af68a59397ceab98392863423/e8-multiplicities/lean/README.md) proves **conditional reductions** of the ray construction in §2.1 and Theorems 1 and 2. It checks the selection of primes and the ray sum, the multiplicity formula and tenfold gap, the lower bounds for invariant dimensions and the splitting field consequence for positive s.
+
+The guide states the arithmetic inputs, local transfer identities, pole bounds, stabilized expansions and field action data. Their realization for the fields and groups of the paper, the separate pole table and the numerical examples remain outside Lean.
 
 ## Reading guide
 

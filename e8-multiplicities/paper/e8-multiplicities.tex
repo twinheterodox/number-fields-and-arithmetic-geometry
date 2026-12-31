@@ -307,7 +307,7 @@ its Frobenius in \(N\) is trivial. Moreover \(37\) is a local norm
 from \(K\), by taking the norm in stages of \(1-\zeta_{37}\).
 The extension is totally real since its Galois group has odd order.
 
-Here are details ensuring that the hypotheses impose no bound on \(k\).
+Here are details ensuring that the conditions impose no bound on \(k\).
 The conductor--discriminant formula gives \(\lvert\mathrm{disc}(K)\rvert
 =37^8\), and \(K\) has class number one. We recall the small certificate
 of \cite[Appendix A]{E6}. Write \(D_0=\langle 2^9\rangle\bmod37\)
@@ -863,7 +863,7 @@ cuspidal trace.
 
 \begin{proof}
 By Kazhdan--Varshavsky \cite[\S\S1.2.6, 2.2.2--2.2.6]{KV}
-the ramified transfers vanish. The hypotheses at the marks hold
+the ramified transfers vanish. The conditions at the marks hold
 since \(p>30\), the Coxeter bound, and \(p\nmid |W_G|\).
 For each unramified target embedding let \(\lambda'\) be the defining
 dual element transported back to the marked torus. The two source
@@ -2107,12 +2107,24 @@ seven-diagram reduction and the individual intermediate-field
 comparison used here. The review preceded this manuscript and did
 not cover its exposition. The external stabilization results,
 including the geometric proof underlying \cite{HD}, were taken as
-inputs. There is no formal verification of the theorems here.
+inputs.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/d79551ceaef8e23af68a59397ceab98392863423/e8-multiplicities/lean/README.md}{Lean formalization} proves conditional reductions
+of the ray construction in \sect{fields} and of
+Theorems~1 and~2. Lean checks the prime selection and ray sum,
+then derives the multiplicity formula, tenfold gap, fixed space
+bounds and splitting field consequence from explicit inputs.
+
+The linked guide specifies the prime supply and residue data,
+local transfer identities, pole bounds, stabilized expansions and
+field actions. Realizing these data for the groups and fields in
+this paper remains outside Lean.
 
 \begin{thebibliography}{99}
 \raggedright
 \setlength{\parskip}{0pt}
-\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\itemsep}{1.75pt plus 1pt minus 1pt}
 \small
 
 \bibitem{Arthur} J.~Arthur,

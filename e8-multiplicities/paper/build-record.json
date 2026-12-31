@@ -10,8 +10,8 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/e8-multiplicities.tex": "36752bb515353adbbf74a8f8dab4fd80e266a81695a438e0b0273e032b4de411",
-    "output/pdf/e8-multiplicities.pdf": "b95065682dda4f122905266209928236b1d970174dfd65fe51d11b2c3753a531",
+    "paper/e8-multiplicities.tex": "ce8df9b0ef843a53349a0ef04d6ec4c17eed5b2d87bcaff465ebf3f029abe355",
+    "output/pdf/e8-multiplicities.pdf": "e6732ec77ebc2467029af8d577f8619265d3f77d3b403d8de5886cc6e3ac0f80",
     "output/e8-multiplicities-verification.zip": "bfa09e87c03462e87d8340648123ef99d5e67c8ca0c25971ac3ad5b0766a2203",
     "tools/diagram.py": "8b984f2cd86d76dd2bb1d3f1dfff9a185186f4a721826dd3792c1d0c3631c8a3",
     "tools/build_paper.py": "1bdb4e78bc17c7ebe67da8b243bd239f4db4ba538a165e2cd730a13a443d1c38",
