@@ -1,0 +1,283 @@
+version: v0.4
+project:
+  name: A tenfold gap in cuspidal multiplicity on split E₈
+  description: Conditional reductions for split E₈. The three results cover the ray construction, the exact multiplicity
+    law and gap, and the invariant dimensions and local data over the splitting field.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.RT
+  msc2020:
+  - 11F70
+  - 11F72
+  - 22E55
+  - 11F80
+  - 11F66
+sources:
+- title: A tenfold gap in cuspidal multiplicity on split E₈
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.12915v1
+  note: Conditional reductions for split E₈. The three results cover the ray construction, the exact multiplicity
+    law and gap, and the invariant dimensions and local data over the splitting field. Source TeX SHA-256 36752bb515353adbbf74a8f8dab4fd80e266a81695a438e0b0273e032b4de411.
+  license: CC-BY-4.0
+- title: An introduction to the trace formula
+  authors:
+  - J. Arthur
+  type: paper
+  relationship: background
+  location: Theorem 7.2
+  id: https://www.claymath.org/library/cw/arthur/pdf/62.pdf
+  note: Unitary intertwining.
+- title: Stabilisation de la formule des traces tordue X. Stabilisation spectrale
+  authors:
+  - C. Mœglin and J.-L. Waldspurger
+  type: paper
+  relationship: background
+  location: §§4.1.2, 5.1 and 8.1
+  id: https://webusers.imj-prg.fr/ jean-loup.waldspurger/stabilisationXfinal.pdf#page=107
+  note: Twisted stabilization.
+- title: Stabilisation de la formule des traces tordue II. Intégrales orbitales et endoscopie sur un corps local
+    non-archimédien, définitions et énoncés des résultats
+  authors:
+  - J.-L. Waldspurger
+  type: paper
+  relationship: background
+  location: §4.4
+  id: https://webusers.imj-prg.fr/ jean-loup.waldspurger/stabilisationIIfinal.pdf
+  note: Weighted input in the paper.
+- title: The weighted fundamental lemma for non-split groups
+  authors:
+  - C. Halleck-Dubé
+  type: paper
+  relationship: background
+  location: §1.14, version 1
+  id: https://arxiv.org/abs/2611.26750v1
+  note: Geometric input to the weighted fundamental lemma.
+- title: Stabilisation de la formule des traces tordue VI. La partie géométrique de cette formule
+  authors:
+  - C. Mœglin and J.-L. Waldspurger
+  type: paper
+  relationship: background
+  location: §5.1
+  id: https://webusers.imj-prg.fr/ jean-loup.waldspurger/stabilisationVIfinal.pdf#page=88
+  note: Coefficients.
+- title: On endoscopic transfer of Deligne–Lusztig functions
+  authors:
+  - D. Kazhdan and Y. Varshavsky
+  type: paper
+  relationship: background
+  location: §§1.2.6 and 2.2.2–2.2.6
+  id: https://arxiv.org/abs/0902.3426v1
+  note: Transfer and characters.
+- title: On splitting invariants and sign conventions in endoscopic transfer
+  authors:
+  - R. E. Kottwitz and D. Shelstad
+  type: paper
+  relationship: background
+  location: §5.6
+  id: https://arxiv.org/abs/1201.5658v1
+  note: Sign conventions.
+- title: Comparison of two versions of twisted transfer factors
+  authors:
+  - R. E. Kottwitz
+  type: paper
+  relationship: background
+  location: Appendix A
+  id: https://web.math.princeton.edu/ smorel/stabilisation.pdf#page=213
+  note: Relative and cyclic transfer.
+- title: On the decomposition of reducible principal series representations of p-adic Chevalley groups
+  authors:
+  - C. D. Keys
+  type: paper
+  relationship: background
+  location: §3
+  id: https://msp.org/pjm/1982/101-2/pjm-v101-n2-p07-p.pdf
+  note: Local inductions.
+- title: Induced representations of reductive p-adic groups. I
+  authors:
+  - I. N. Bernstein and A. V. Zelevinsky
+  type: paper
+  relationship: background
+  location: §2.12
+  id: https://doi.org/10.24033/asens.1333
+  note: Jacquet counts.
+- title: Rankin–Selberg convolutions
+  authors:
+  - H. Jacquet, I. I. Piatetski-Shapiro and J. A. Shalika
+  type: paper
+  relationship: background
+  location: Paper §6
+  id: https://www.math.columbia.edu/ hj/Rankin%20Selberg%20convolutions.pdf
+  note: Linear factor obstruction.
+- title: On Euler products and the classification of automorphic forms II
+  authors:
+  - H. Jacquet and J. A. Shalika
+  type: paper
+  relationship: background
+  location: Proposition 3.6
+  id: https://doi.org/10.2307/2374050
+  note: Self-twist pole condition.
+- title: Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula
+  authors:
+  - J. Arthur and L. Clozel
+  type: paper
+  relationship: background
+  location: Chapter III
+  id: https://www.claymath.org/library/cw/arthur/pdf/30.pdf
+  note: Cyclic induction.
+- title: Induction automorphe globale pour les corps de nombres
+  authors:
+  - G. Henniart
+  type: paper
+  relationship: background
+  location: Theorems 1–5
+  id: https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf
+  note: Cyclic induction.
+- title: Representations of reductive groups over finite fields
+  authors:
+  - P. Deligne and G. Lusztig
+  type: paper
+  relationship: background
+  location: Theorem 4.2
+  id: https://publications.ias.edu/sites/default/files/Number27.pdf
+  note: Regular elliptic values.
+- title: Explicit functorial correspondences for level zero representations of p-adic linear groups
+  authors:
+  - C. J. Bushnell and G. Henniart
+  type: paper
+  relationship: background
+  location: Theorem 2
+  id: https://doi.org/10.1016/j.jnt.2010.09.003
+  note: Depth zero correspondence.
+- title: Gamma factors of level zero supercuspidal representations
+  authors:
+  - C. Yang
+  type: paper
+  relationship: background
+  location: Proposition 4.3
+  id: https://arxiv.org/abs/1903.11497v1
+  note: Level zero labels.
+- title: Euler Products
+  authors:
+  - R. P. Langlands
+  type: paper
+  relationship: background
+  location: Chapter 5
+  id: https://publications.ias.edu/sites/default/files/euler-products_rpl_7.pdf
+  note: Spherical scalars.
+related_formalizations: []
+status:
+  scope: For either action and every positive number of marks there are distinct primes meeting the prescribed tests
+    and a ray sum killing units, equivariant under the action and onto from each coordinate. For every positive
+    number r of marks the multiplicity is a common nonnegative integer s plus the indicator of zero label sum. The
+    total is 9^(r−1)(1+9s). Either s is zero or all tuples occur and the total is at least ten times 9^(r−1). At
+    every i dividing j dividing n the fixed dimension over D_i at level j is at least the dimension at i, which
+    is at least the same s. Positive s forces a cusp in the model over F with all finite classes the identity and
+    all real spherical parameters zero. These are conditional reductions with the inputs below. Outside the selection
+    are the following items. Realization of the arithmetic, local and spectral models for the specified fields,
+    split E₈ and its endoscopic groups. This includes analytic estimates, the geometric comparison, finite root
+    certificates and construction of the normalized field action. Numerical examples, the separate adjoint pole
+    table and the stronger observation on invariants over the degree-nine field. Whether the excess can be positive
+    is open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.12915v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed three Lean reductions and checked the statement correspondence. Scripts assembled a separate
+      challenge and ran Comparator and kernel replay. The manuscript checks were replayed separately.
+  spend_usd: not tracked
+  notes: Three statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Conditional reductions of the ray construction and both main theorems. Spectral objects, local transfer
+    including flag comparisons, pole bounds and stabilization data are explicit inputs. The automorphic realization
+    remains outside Lean. The proof of the gap uses overlapping sets of six visible frequencies in place of the
+    cyclotomic congruence.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Multiplicity
+  statements:
+  - source: Section 2.1, construction for any number of marks
+    lean: Multiplicity.marked_family
+    module: Multiplicity.Main
+    status: conditional
+    hypotheses:
+    - Supply provides the two choices of action, unit residue maps and Frobenius test. For a lift exponent divisible
+      by n and one modulo 18, infinitely many primes pass the specified tests and twice each unit coordinate vanishes.
+  - source: Theorem 1 and the first paragraph of the abstract
+    lean: Multiplicity.tenfold_gap
+    module: Multiplicity.Main
+    status: conditional
+    hypotheses:
+    - Marks and the finite multiplicity array represent the prescribed data with one orientation and fixed real,
+      ordinary and ramified components. The stabilizer at 37 has order 432. The smaller Jacquet rows have matching
+      chamber and stabilizer counts.
+    - The ordinary expansion has the moving-embedding phases in dual bases, identity term, factor 1/3, single proper
+      type per supporting row and noncentral residual characters from the adjoint mean.
+    - Paired norm expansions with center divisor nine, matched full norm flag terms and character-weighted proper
+      terms. The local orbital identities, measure normalization and twisted stabilization are external.
+    - Nonnegative lower rows with an injective pullback for each twist, the central character rule and the Jacquet
+      weights. The upper torus terms have Weyl averaging, determinant nine, unitary bounds and regular inertia matching
+      at every mark.
+    - For a surviving inducing term with roots, logarithmic growth and central characters impose the simple pole
+      counts for a linear factor or one of seven branching pairs.
+    - The regular character norm and exceptional subfield bounds, cyclic induction at full orbit and trivial determinant
+      with matched local types, determinant translation of level vectors and decomposition of restricted evaluation
+      over Jacquet rows.
+  - source: Theorem 2 and the second paragraph of the abstract
+    lean: Multiplicity.splitting_field
+    module: Multiplicity.Main
+    status: conditional
+    hypotheses:
+    - Marks and the finite multiplicity array represent the prescribed data with one orientation and fixed real,
+      ordinary and ramified components. The stabilizer at 37 has order 432. The smaller Jacquet rows have matching
+      chamber and stabilizer counts.
+    - The ordinary expansion has the moving-embedding phases in dual bases, identity term, factor 1/3, single proper
+      type per supporting row and noncentral residual characters from the adjoint mean.
+    - Paired norm expansions with center divisor nine, matched full norm flag terms and character-weighted proper
+      terms. The local orbital identities, measure normalization and twisted stabilization are external.
+    - Nonnegative lower rows with an injective pullback for each twist, the central character rule and the Jacquet
+      weights. The upper torus terms have Weyl averaging, determinant nine, unitary bounds and regular inertia matching
+      at every mark.
+    - For a surviving inducing term with roots, logarithmic growth and central characters impose the simple pole
+      counts for a linear factor or one of seven branching pairs.
+    - The regular character norm and exceptional subfield bounds, cyclic induction at full orbit and trivial determinant
+      with matched local types, determinant translation of level vectors and decomposition of restricted evaluation
+      over Jacquet rows.
+    - Ambient norm expansions with center divisor one, companion multiplicities, a free torus orbit with bounded
+      returns and determinant nine, and the returning cuspidal spectrum indexed by uniformizer extensions. The zero
+      extension uses the degree-nine action.
+    - Inversion fractions, complementary fractions, permutation equality, integral inversion count and the local
+      cell power and phase description at every vertex in the marked averages.
+    - Tower gives eigenbases of the normalized unitary actions. Basis elements represent cuspidal copies with real
+      spherical parameter zero and finite classes through the cyclic norm exponents.
+    - At each proper generator step, elliptic power action modulo 60, a unique ambient image per stable term and
+      matching of paired test terms. Two spectral expansions with the prescribed lower system, repeated Jacquet
+      counts, toral regularity constraints and common trivial torus coefficients with simple scalar −1.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The proof guide describes the external inputs.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "MultiplicityChallenge",
+  "solution_module": "MultiplicitySolution",
+  "theorem_names": [
+    "Multiplicity.marked_family",
+    "Multiplicity.tenfold_gap",
+    "Multiplicity.splitting_field"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
