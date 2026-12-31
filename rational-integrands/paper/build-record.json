@@ -1,0 +1,22 @@
+{
+  "edition_date_utc": "2026-12-31",
+  "author": "twinheterodox",
+  "pages": 16,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "reportlab": "4.4.9",
+  "python": "3.12.14",
+  "entry_point": "paper/rational-integrands.tex",
+  "clean_builds_byte_identical": true,
+  "archived_checks_replayed": true,
+  "clean_archive_reproduced": true,
+  "sha256": {
+    "paper/rational-integrands.tex": "13fe0a561735ec52dde5de9b5112b31d07efd6aa9e85a494bd6d81f2d67d1b01",
+    "output/pdf/rational-integrands.pdf": "2979251630126100dc6fc8fc841b143f16806204e1e493373e3d76d2f77dee0c",
+    "output/rational-integrands-verification.zip": "d21cab43e4dc111762da9527c07f807eb931bfcc317995812bdf8df8fa1f04e0",
+    "tools/diagram.py": "b175073bcd1b47ebe9ba7a1c1856964949af9be2c40e4c4daf8bfe27138b0fc3",
+    "tools/build_paper.py": "bf1e4ac8cb20ff68d5422283f0b20b81cfd101082edda4a0b70e04b80d44402c",
+    "checks/verify.py": "ac08ecdceb8ac1a37d8d2fdfdb28efdc83199879393286e2158c37dc93d60c88",
+    "checks/expected.txt": "c013a8fcf8934f02f0af63f3bda58d2fcd5050f99fb26b4a8e8c4926b8d842f4",
+    "checks/critical.py": "2fef339e3f531bae4a515dbba4298d64a962c842388ee81669887fac09e4b700"
+  }
+}

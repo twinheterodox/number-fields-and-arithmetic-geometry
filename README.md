@@ -6,6 +6,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Arithmetic geometry
 
+- [When a rational integrand costs one more variable](rational-integrands/output/pdf/rational-integrands.pdf) · [Source, checks and review scope](rational-integrands/)
 - [A tenfold gap in cuspidal multiplicity on split E₈](e8-multiplicities/output/pdf/e8-multiplicities.pdf) · [Source, checks and review scope](e8-multiplicities/)
 - [Forcing automorphy by congruences between endoscopic groups](e6-reciprocity/output/pdf/e6-reciprocity.pdf) · [Source, checks and review scope](e6-reciprocity/)
 - [Simultaneous adelic surjectivity for Yun's exceptional families](exceptional-galois-images/output/pdf/exceptional-galois-images.pdf) · [Source, checks and review scope](exceptional-galois-images/)
