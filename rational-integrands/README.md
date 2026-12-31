@@ -33,6 +33,12 @@ $$
 
 The arithmetic conclusions use [OpenAI's period orbit theorem](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L3210-L3224). Its general statement is outside the listed [Lean Comparator scope](https://github.com/openai/math/blob/main/lean/docs/382.md#scope). This paper extends the argument of [The dimension of periods and semialgebraic volumes](../period-dimension/) by separating the top cohomology of the graph from the contribution of the boundary.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/e3d15ab4edc7b7b62becd394ff3a61c64e968453/rational-integrands/lean/README.md) proves four **conditional reductions**. It checks the minima for powers of the explicit area and all eleven scaled critical values, the independent pair in Theorem 3, the genus obstruction for one volume in Theorem 10 and the independent sequence in Theorem 2. The last deduction uses maximal independence.
+
+The guide identifies the external period orbit theorem, comparison and weight data, interpretation of genus, modular realizations, Brown’s identity and integral operations. Constructing those data, Theorem 8, the full dimension estimate in Proposition 9 and the extra powers of π in Theorem 3 remain outside Lean.
+
 ## Reproduction
 
 The finite checks use Python 3.10 or later with its standard library. Run from this directory.

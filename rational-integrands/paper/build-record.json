@@ -10,8 +10,8 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/rational-integrands.tex": "13fe0a561735ec52dde5de9b5112b31d07efd6aa9e85a494bd6d81f2d67d1b01",
-    "output/pdf/rational-integrands.pdf": "2979251630126100dc6fc8fc841b143f16806204e1e493373e3d76d2f77dee0c",
+    "paper/rational-integrands.tex": "313b6f2b6ba5e5d11e3bba58f48809fc94cfc5be3165b9f58030f344a1cdcbe1",
+    "output/pdf/rational-integrands.pdf": "eed7ee1d28460a562db27dc78509b507c464f9d0ee9e10eb6ede2ba9d2c9fb8c",
     "output/rational-integrands-verification.zip": "d21cab43e4dc111762da9527c07f807eb931bfcc317995812bdf8df8fa1f04e0",
     "tools/diagram.py": "b175073bcd1b47ebe9ba7a1c1856964949af9be2c40e4c4daf8bfe27138b0fc3",
     "tools/build_paper.py": "bf1e4ac8cb20ff68d5422283f0b20b81cfd101082edda4a0b70e04b80d44402c",

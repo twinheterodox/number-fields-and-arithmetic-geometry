@@ -600,7 +600,7 @@ Choose integers \(a_i>1\) such that
 \end{equation}
 The joint connected image on the \(H^1(C_{a_i})\) contains
 \(\SL_2^m\). For each \(q\ge1\) the blocks \(\Sym^q H^1(C_{a_i})\) satisfy
-the hypotheses of \lem{linear}. Each has weights \(0,1,\ldots,q\),
+the conditions of \lem{linear}. Each has weights \(0,1,\ldots,q\),
 once each.
 \end{lemma}
 
@@ -895,7 +895,7 @@ independent over \(F\).
 
 \begin{proof}
 \emph{Isolating a factor.}
-Work over \(\Qb\). By the projective image hypothesis we have a
+Work over \(\Qb\). By the assumption on the projective image we have a
 surjection of Lie algebras
 \[
  p=(p_1,\ldots,p_m):\mathfrak h=\Lie G
@@ -1279,7 +1279,7 @@ polynomial normalizations. These checks concern finite identities
 and numerical enclosures. The lower bounds use \eqref{orbit}.
 OpenAI's \href{https://github.com/openai/math/blob/main/lean/docs/382.md\#scope}{scope statement}
 places that general theorem outside the listed Lean Comparator
-statements. No formal verification of the present paper is claimed.
+statements.
 
 An independent AI reviewer checked the mathematics and exposition
 of the 12-page draft of 31 December 2026, taking the orbit theorem
@@ -1287,6 +1287,22 @@ as an external input. The same reviewer checked the 16-page
 revision, having proposed the extensions of Theorems~\ref{delta}
 and~\ref{many} and the positive-genus argument underlying
 \prf{move} and \thf{collective}.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/e3d15ab4edc7b7b62becd394ff3a61c64e968453/rational-integrands/lean/README.md}{Lean formalization} proves four conditional reductions.
+It gives the exact variable counts for \(\Omega^q\) and the eleven
+scaled critical values, including \(L(\Delta,11)\), and proves
+the independence of the pair in \thf{delta}. It bounds the number
+of missing projective factors by the total genus and selects one
+volume before the inputs are given. Lean deduces \thf{infinite}
+from this last obstruction by extending an independent set.
+
+The inputs include the period orbit theorem, the comparison and
+weight data of \sect{geometry}, the geometric interpretation of
+genus, the modular realizations, Brown's identity and the indicated
+operations on integrals. Constructing these data remains outside
+Lean, as do \thf{many}, the full transcendence degree bound in
+\prf{move} and the extra powers of \(\pi\) in \thf{delta}.
 
 \begin{thebibliography}{99}
 \raggedright
