@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IntegrandsChallenge",
+  "solution_module": "IntegrandsSolution",
+  "theorem_names": [
+    "Integrands.area_powers",
+    "Integrands.independent_volumes",
+    "Integrands.critical_values",
+    "Integrands.one_volume"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

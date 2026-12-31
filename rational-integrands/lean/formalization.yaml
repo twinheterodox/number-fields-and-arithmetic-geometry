@@ -1,0 +1,341 @@
+version: v0.4
+project:
+  name: When a rational integrand costs one more variable
+  description: Four conditional reductions for the power of an explicit area, independent volumes, Ramanujan critical
+    values and the obstruction from the total geometric genus of graphs.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  msc2020:
+  - 11J85
+  - 14P10
+  - 14C30
+  - 11F67
+sources:
+- title: When a rational integrand costs one more variable
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.13491v1
+  note: Four conditional reductions for the power of an explicit area, independent volumes, Ramanujan critical values
+    and the obstruction from the total geometric genus of graphs. Source TeX SHA-256 13fe0a561735ec52dde5de9b5112b31d07efd6aa9e85a494bd6d81f2d67d1b01.
+  license: CC-BY-4.0
+- title: p-adic periods and derived de Rham cohomology
+  authors:
+  - A. Beilinson
+  type: paper
+  relationship: background
+  location: Theorem 3.6
+  id: https://arxiv.org/abs/1102.1294v5
+- title: From the Deligne–Ihara conjecture to multiple modular values
+  authors:
+  - F. Brown
+  type: paper
+  relationship: background
+  location: (6.1)–(6.3) and §6.3
+  id: https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2120-01.pdf
+- title: Algebraic de Rham theory for weakly holomorphic modular forms of level one
+  authors:
+  - F. Brown
+  - R. Hain
+  type: paper
+  relationship: background
+  location: Definition 1.5
+  id: https://arxiv.org/abs/1708.00652v2
+- title: Sur les représentations ℓ-adiques associées aux formes modulaires de Hilbert
+  authors:
+  - H. Carayol
+  type: paper
+  relationship: background
+  location: Theorem A
+  id: https://numdam.org/item/10.24033/asens.1512.pdf#page=3
+- title: Groupes fondamentaux motiviques de Tate mixte
+  authors:
+  - P. Deligne
+  - A. B. Goncharov
+  type: paper
+  relationship: background
+  location: §§3.3, 3.11 and Proposition 3.4
+  id: https://doi.org/10.1016/j.ansens.2004.11.001
+- title: Modular forms and modular curves
+  authors:
+  - F. Diamond
+  - J. Im
+  type: paper
+  relationship: background
+  location: Theorem 12.5.14
+  id: https://wstein.org/msri06/stein/Diamond-Im-Modular_forms_and_modular_curves.pdf#page=86
+- title: The period isomorphism in tame geometry
+  authors:
+  - A. Huber
+  type: paper
+  relationship: background
+  location: Proposition 6.1 and Theorem 7.5
+  id: https://arxiv.org/abs/2204.01402v2
+- title: Periods and Nori motives
+  authors:
+  - A. Huber
+  - S. Müller-Stach
+  type: paper
+  relationship: background
+  location: Draft of 13 May 2016, §12.2
+  id: https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/buch-v2.pdf
+- title: Introduction to the Tate curve
+  authors:
+  - K. S. Kedlaya
+  type: paper
+  relationship: background
+  location: Theorems 1–2
+  id: https://kskedlaya.org/18.727/tate-curve.pdf
+- title: Periods
+  authors:
+  - M. Kontsevich
+  - D. Zagier
+  type: paper
+  relationship: background
+  location: pp. 23–24
+  id: https://people.mpim-bonn.mpg.de/zagier/files/periods/fulltext.pdf
+- title: Images of adelic Galois representations for modular forms
+  authors:
+  - D. Loeffler
+  type: paper
+  relationship: background
+  location: §§2.2–2.4
+  id: https://arxiv.org/abs/1411.1789v2
+- title: A relative Schanuel theorem over fields of periods
+  authors:
+  - C. D. Long
+  - A.-A. Le Blanc
+  type: paper
+  relationship: background
+  location: §8.1
+  id: https://hexagonmath.org/2612.01535v1
+- title: Algebraic Groups
+  authors:
+  - J. S. Milne
+  type: paper
+  relationship: background
+  location: Proposition 4.21 and Theorem 22.42
+  id: https://www.jmilne.org/math/Books/iAG2017.pdf
+- title: Monodromy and algebraic relations among periods
+  authors:
+  - OpenAI
+  type: paper
+  relationship: background
+  location: 11 December 2026, Theorem 7.3 and §8.1
+  id: https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf
+- title: Algebraic independence of odd zeta values
+  authors:
+  - OpenAI
+  type: paper
+  relationship: background
+  location: 11 December 2026, §3.3
+  id: https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf
+- title: Topology of algebraic varieties, Hodge decomposition, and applications
+  authors:
+  - M. Popa
+  type: paper
+  relationship: background
+  location: Chapter 1, §4
+  id: https://people.math.harvard.edu/~mpopa/571/chapter1.pdf#page=7
+- title: Report on mod ℓ representations of the absolute Galois group of Q
+  authors:
+  - K. A. Ribet
+  type: paper
+  relationship: background
+  location: §4 after Theorem 4.2
+  id: https://math.berkeley.edu/~ribet/Articles/motives.pdf
+- title: Newspaces with nebentypus. An explicit dimension formula and classification of trivial newspaces
+  authors:
+  - E. Ross
+  type: paper
+  relationship: background
+  location: Theorem 1.2
+  id: https://arxiv.org/abs/2407.08881v2
+- title: How many variables does a moment integral need?
+  authors:
+  - J. F. Rudge
+  type: paper
+  relationship: background
+  location: §2.2 and §14, Question 1
+  id: https://hexagonmath.org/pdf/2612.13145v1#page=52
+- title: Two lectures about Mumford–Tate groups
+  authors:
+  - C. Schnell
+  type: paper
+  relationship: background
+  location: Lemma 5
+  id: https://seminariomatematico.polito.it/rendiconti/69-2/199.pdf
+- title: Motives for modular forms
+  authors:
+  - A. J. Scholl
+  type: paper
+  relationship: background
+  location: Theorems 1.2.1, 1.2.4 and §4.2.0
+  id: https://www.dpmms.cam.ac.uk/~ajs1005/preprints/mf.pdf
+- title: A review of non-Archimedean elliptic functions
+  authors:
+  - J. Tate
+  type: paper
+  relationship: background
+  location: Theorem 1 and Part II
+  id: https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf
+- title: Hodge structures of type (n,0,…,0,n)
+  authors:
+  - B. Totaro
+  type: paper
+  relationship: background
+  location: Corollary 4.2
+  id: https://arxiv.org/abs/1402.3666v1
+- title: The dimension of periods and semialgebraic volumes
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Proposition 2.1, Lemmas 3.1–3.2, 5.1–5.2 and 6.1, Proposition 5.3 and §7.1
+  id: https://hexagonmath.org/2612.01747v1
+related_formalizations:
+- id: https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/f0185f9d6f930c8e66383955f6a7066f34e69ad9/period-dimension/lean
+  relationship: The joint representation argument, finite coefficient support, orbit calculations, rescaling and
+    maximal independent set argument adapt earlier Lean proofs by twinheterodox under Apache 2.0. This package is
+    self-contained apart from Mathlib.
+status:
+  scope: For every q ≥ 1 the minimum numbers of variables for Ω^q are q and q+1 for semialgebraic and rational integrands.
+    For q ≥ 2 there is an infinite sequence of positive compact semialgebraic volumes in dimension q+1 belonging
+    to S_q and algebraically independent over the enlarged field. The pair L(Δ,11), π L(Δ,10) is independent over
+    the enlarged field. All eleven scaled values π^(11−s)L(Δ,s) are transcendental there with minima eleven and
+    twelve. For all q ≥ 2 and m ≥ 1 a single positive compact semialgebraic volume in dimension q+1 lies in S_q
+    and remains transcendental after adjoining any list of cost below m. The cost sums genus once per class. These
+    are conditional reductions. The period orbit theorem, construction of the geometric and arithmetic systems,
+    identification of the extra generators, genus and Mellin values and justification of the listed input laws remain
+    external. The full polynomial count in Theorem 8, the full transcendence degree estimate in Proposition 9, positive
+    extra powers of π in Theorem 3, explicit examples, numerical checks and the mixed Tate question are outside
+    this selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: As recorded on Hexagon, AI agents carried out most research, proof development, numerical checks
+      and manuscript preparation. The human contributor chose the problem and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed four Lean reductions with the earlier period project as a reference. Local scripts prepared
+      the statements and ran Comparator, kernel replay and the separate arithmetic checks.
+  spend_usd: not tracked
+  notes: Four statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: The paper supplies the period and representation data, the geometric interpretation of the classes
+    and fields and the specified elementary integral operations. Lean treats these as explicit premises. It obtains
+    the infinite sequence from the universal volume obstruction and maximal independence. The critical integers
+    are indexed from zero and use the Mellin formula.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Integrands
+  statements:
+  - source: Theorem 1
+    lean: Integrands.area_powers
+    module: Integrands.Main
+    status: conditional
+    hypotheses:
+    - Calculus supplies R_d ⊆ S_d and S_d ⊆ R_(d+1) by rational graphs and subgraphs. Rational representatives are
+      taken off their null pole sets.
+    - Products of elements of S_d and S_e belong to S_(d+e).
+    - For each rational presentation there are joint actions with the elliptic symmetric power. Its nonzero vectors
+      are cyclic and a nonzero matrix coefficient at the identity equals Ω^q. The rational value is a linear functional
+      of the other comparison matrix.
+    - The extreme weight projectors lie in the joint linear span and are both nonzero on the target. On the rational
+      representation one maps into the invariant boundary and the other kills it.
+    - For each specified motion in a finite joint system the original and translated entries belong in pairs to
+      an algebra over the algebraic numbers. Vanishing in the first component implies vanishing in the second. The
+      indicated coefficient entries stay fixed.
+  - source: Theorem 2
+    lean: Integrands.independent_volumes
+    module: Integrands.Main
+    status: conditional
+    hypotheses:
+    - Slicing puts compact volumes in S_q. Disjoint translates realize the finite sum with positive integer power
+      coefficients as one compact volume.
+    - Presentations cover S_q monotonically by finite sets of birational classes. The supplied genus bounds the
+      number of available weight zero types per common model. Each noncurve type with the two extreme weights comes
+      from such a model. The extra generators are the curve integrals and genus zero comparison entries.
+    - The projected kernels have finite dimensional ideal laws. Brackets of ideals projecting to the same simple
+      factor still project there. On killing the graded types the derived series eventually kills the inputs. Curve
+      pieces have width at most one. Other weights are between zero and q.
+    - Each adjoint quotient embeds in the endomorphisms of the simple type, forces weight width at least q and has
+      images spanning the type. A nonzero composition for distinct factors would force width at least 2q by simplicity
+      of the tensor.
+    - The chosen newforms give the projective factors of weight gap q. For the volume construction their entries
+      are recovered from positive compact volumes. For any direction projecting nontrivially, some row of that recovery
+      applied to the derivatives is nonzero by invertibility.
+    - For each finite coefficient set and choice of classes, the joint system projects the input kernel to a target
+      ideal preserving its nonzero projections. Each direction there has continuous orbit entries with the specified
+      derivatives at zero. Theorem 2 uses one system for each positive number of factors.
+    - For each specified motion in a finite joint system the original and translated entries belong in pairs to
+      an algebra over the algebraic numbers. Vanishing in the first component implies vanishing in the second. The
+      indicated coefficient entries stay fixed.
+  - source: Theorem 3 through the scaled critical values
+    lean: Integrands.critical_values
+    module: Integrands.Main
+    status: conditional
+    hypotheses:
+    - Calculus supplies R_d ⊆ S_d and S_d ⊆ R_(d+1) by rational graphs and subgraphs. Rational representatives are
+      taken off their null pole sets.
+    - The nonzero holomorphic column from the level one weight twelve realization has entries in S_11. The critical
+      L-values use their convergent Mellin representation.
+    - Brown’s coefficient identities and the (2πi)^11 convention connect the column to the completed integrals.
+    - The projected kernels have finite dimensional ideal laws. Brackets of ideals projecting to the same simple
+      factor still project there. On killing the graded types the derived series eventually kills the inputs. Curve
+      pieces have width at most one. Other weights are between zero and q.
+    - For any finite set from R_11 and the extra generators there is a one-factor joint system with no positive
+      genus slots. Its column orbit is stable under both elementary shears if the kernel projects nontrivially.
+      The adjoint weight and composition laws are those of the graded pieces.
+    - For each specified motion in a finite joint system the original and translated entries belong in pairs to
+      an algebra over the algebraic numbers. Vanishing in the first component implies vanishing in the second. The
+      indicated coefficient entries stay fixed.
+  - source: Theorem 10
+    lean: Integrands.one_volume
+    module: Integrands.Main
+    status: conditional
+    hypotheses:
+    - Slicing puts compact volumes in S_q. Disjoint translates realize the finite sum with positive integer power
+      coefficients as one compact volume.
+    - Presentations cover S_q monotonically by finite sets of birational classes. The supplied genus bounds the
+      number of available weight zero types per common model. Each noncurve type with the two extreme weights comes
+      from such a model. The extra generators are the curve integrals and genus zero comparison entries.
+    - The projected kernels have finite dimensional ideal laws. Brackets of ideals projecting to the same simple
+      factor still project there. On killing the graded types the derived series eventually kills the inputs. Curve
+      pieces have width at most one. Other weights are between zero and q.
+    - Each adjoint quotient embeds in the endomorphisms of the simple type, forces weight width at least q and has
+      images spanning the type. A nonzero composition for distinct factors would force width at least 2q by simplicity
+      of the tensor.
+    - The chosen newforms give the projective factors of weight gap q. For the volume construction their entries
+      are recovered from positive compact volumes. For any direction projecting nontrivially, some row of that recovery
+      applied to the derivatives is nonzero by invertibility.
+    - For each finite coefficient set and choice of classes, the joint system projects the input kernel to a target
+      ideal preserving its nonzero projections. Each direction there has continuous orbit entries with the specified
+      derivatives at zero. Theorem 2 uses one system for each positive number of factors.
+    - For each specified motion in a finite joint system the original and translated entries belong in pairs to
+      an algebra over the algebraic numbers. Vanishing in the first component implies vanishing in the second. The
+      indicated coefficient entries stay fixed.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The proof guide describes the external inputs.
