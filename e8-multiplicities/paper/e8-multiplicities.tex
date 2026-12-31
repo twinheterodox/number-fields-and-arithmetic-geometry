@@ -1,0 +1,2276 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={A tenfold gap in cuspidal multiplicity on split E8},
+ pdfsubject={Local choices and the multiplicities of cuspidal representations over the rationals}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\scsix}{E_{6,\mathrm{sc}}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\prf}[1]{\hyperref[#1]{Proposition~\ref*{#1}}}
+\newcommand{\lrf}[1]{\hyperref[#1]{Lemma~\ref*{#1}}}
+\newcommand{\thf}[1]{\hyperref[#1]{Theorem~\ref*{#1}}}
+\setlength{\emergencystretch}{1.35em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\fr}{\mathfrak}
+\newcommand{\wt}{\widetilde}
+\newcommand{\NN}{\mathrm{N}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{center}
+{\fontsize{15.7}{19}\selectfont\bfseries A tenfold gap in cuspidal multiplicity on split \(E_8\)\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+We construct families of local representations of split \(E_8\)
+over \(\Q\) and ask which combinations occur in the cuspidal
+spectrum. At each of \(k\) primes there are nine choices, labelled
+by pairs of residues modulo three. We fix the representation
+everywhere else. We prove that for some nonnegative integer \(s\)
+every combination with label sum zero occurs \(s+1\) times and
+every combination with nonzero sum occurs \(s\) times. Thus either
+the predicted \(9^{k-1}\) combinations occur once each and no
+others occur, or the total multiplicity is at least ten times as large.
+
+Whether \(s\) can be positive remains open. For our parameters
+with Galois image \(C_{133}\rtimes C_9\), positive \(s\) would
+force a cuspidal representation over the splitting field with
+identity Satake class at every finite place and spherical parameter
+zero at every real place. We use twisted stabilization, including the
+weighted fundamental lemma supplied by Halleck-Dub\'e's preprint.
+\end{abstract}
+
+\section{Nine choices at each of two primes}\label{intro}
+
+Can the choice of a local representation at one prime force the
+choice at another? We prescribe local components of a cuspidal
+automorphic representation of split \(E_8\) over \(\Q\) everywhere
+except at \(821\) and \(30347\). At each of these primes we give
+nine choices. Which of the \(81\) pairs occur together?
+
+Label the nine choices at each prime by pairs of residues modulo
+three. Write \(12\) for \((1,2)\), for example. We expect \(12\)
+at \(821\) to occur only with \(21\) at \(30347\). In general
+we expect each label \(d\) to occur once, paired with \(-d\).
+We prove that all nine predicted pairs occur. If even one of the
+other \(72\) pairs occurs, \emph{all} \(81\) pairs must occur,
+and the nine predicted pairs must each occur at least twice.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{diagram.pdf}
+\end{center}
+\noindent
+The rows give the choice at \(821\). We have ordered the columns at
+\(30347\) by the opposite labels, so the predicted pairs lie on the
+diagonal. Each entry counts copies in the cuspidal spectrum. The
+only further possibilities are obtained by adding the same positive
+integer to every entry of the second table.
+
+\subsection{The statement for any number of primes}
+
+For any number of primes we use this same set of labels
+\(D=(\Z/3\Z)^2\). Each combination specifies an irreducible
+restricted tensor product. Its multiplicity is the dimension of
+the space of equivariant maps into the cuspidal spectrum.
+
+Let \(G\) be split of type \(E_8\) over
+\(\Q\), with complex dual \(\wh G\). Let \(K\) be the degree-nine
+subfield of \(\Q(\zeta_{37})\). Take
+\[
+      (n,h)=(133,23)\quad\text{or}\quad (247,42).
+\]
+The factor \(19\) in \(n\) gives a nine-element orbit.
+The other factor removes six roots that would otherwise prevent
+regularity (\sect{roots}). Choose a generator \(\sigma\) of \(\Gal(K/\Q)\) and \(k\ge1\)
+distinct primes \(p_i>30\) with Frobenius \(\sigma\) in \(K\),
+\(p_i\equiv h\bmod n\) and \(p_i\equiv2\bmod 3\).
+We call these the \emph{marked primes}. Use a cyclic extension \(F/K\)
+of degree \(n\), Galois over \(\Q\), totally ramified above each mark
+and unramified at every other finite place. Require \(\sigma\) to act
+on \(N=\Gal(F/K)\) by the \(h\)-th power. Fix a generator \(u\) of
+\(N\). Such fields exist for every \(k\) (\sect{fields}).
+
+Use arithmetic Frobenius and unitary Satake normalization.
+In the standard \(A_8\) subgroup \(\SL_9(\C)/\mu_3\) of \(\wh G\)
+take the images of
+\begin{equation}\label{tw}
+   t=\diag(\zeta_n^{h^j})_{0\le j<9},\qquad
+   w\colon (v_0,\ldots,v_8)\longmapsto(v_1,\ldots,v_8,v_0).
+\end{equation}
+Here \(\zeta_l=\exp(2\pi i/l)\). The parameter \(R\) sends \(u\)
+to \(t\) and a lift of \(\sigma\) to \(w\).
+At the primes outside \(37,p_1,\ldots,p_k\) prescribe the spherical
+representation with Satake class \(R(\Frob_p)\). At infinity prescribe
+the spherical representation of parameter zero. At \(37\) take the
+normalized principal series obtained by diagonalizing \(R\) on the
+cyclic decomposition group and applying local reciprocity. Its
+characters on units (the angular characters) are the nine powers of
+one character of order nine. Its inducing character is trivial on
+the cocharacter lattice evaluated at \(37\).
+
+At \(p_i\) use the regular depth-zero representations constructed in
+\sect{markings}. They come from the same tame character on an
+unramified elliptic torus at that prime. The nine ways of embedding
+this torus up to rational conjugacy label the choices. Use the
+hyperspecial origin and the two characters in \eqref{ab} at every
+mark. In comparing the labels use the \emph{same} \(u\) in all the
+inertia quotients.
+
+\begin{theorem}\label{main}
+For the data just specified let \(m(d_1,\ldots,d_k)\) be the
+cuspidal multiplicity on \(G(\A_\Q)\) of the indicated local choices.
+There is a nonnegative integer \(s\), depending on the fixed data
+but independent of the choices \(d_i\in D\), such that
+\begin{equation}\label{law}
+      m(d_1,\ldots,d_k)=\one_{\{d_1+\cdots+d_k=0\}}+s .
+\end{equation}
+In particular the sum of the multiplicities is \(9^{k-1}(1+9s)\).
+\end{theorem}
+
+Every prefix of \(k-1\) labels has a unique completion with sum zero.
+This explains the first factor. For example, at \(821,30347,89399\)
+the total is \(81\) or at least \(810\). The theorem determines all
+differences of multiplicities. To establish the predicted formula it
+would suffice to exclude \emph{one} tuple of nonzero sum.
+
+\subsection{Where an extra copy would have to occur}\label{obstruction}
+
+A second result puts a restriction on the missing integer. Over \(K\)
+the parameter lands in a split dual torus \(\wh T\), so class field
+theory gives a character \(\chi_T\) of the split adelic torus,
+trivial on its rational points. For \(j\mid n\) let \(D_j\) be the
+intermediate field of degree \(j\) over \(K\), and put
+\[
+    \chi_j=\chi_T\circ\NN_{D_j/K},\qquad
+    U_j=\Hom_{G(\A_{D_j})}
+    \big(I(\chi_j),L^2_{\rm cusp}(G(D_j)\backslash G(\A_{D_j}))\big).
+\]
+Here \(I\) means normalized Borel induction at finite places and its
+spherical constituent at each real place. We use the unitary realizations. A torus
+character gives Eisenstein series in the usual way. For a copy to count in \(U_j\), it must occur
+\emph{discretely} and all its proper constant terms must vanish.
+
+\begin{theorem}\label{fieldsresult}
+For every \(i\mid j\mid n\), the multiplicity space \(U_j\) has a
+field action specified in \sect{secondcyc} with
+\[
+       \dim U_j^{\Gal(D_j/D_i)}\ \ge\ \dim U_i\ \ge\ s .
+\]
+In particular, if \(s>0\), there is a cusp over \(F\) with spherical
+parameter zero at every real place and identity Satake class at
+every finite place.
+\end{theorem}
+
+At a finite place the identity Satake class corresponds to normalized
+induction of the trivial character of the torus. The constant functions
+have a different Satake class. For \(n=133\), the following table gives
+the orders of the poles at one of the incomplete adjoint Euler products
+of the representations required by \thf{fieldsresult} if \(s>0\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Degree over \(\Q\)&9&63&171&1197\\
+Order of the torus image&133&19&7&1\\
+Order of the pole&8&14&80&248\\
+\bottomrule
+\end{tabular}
+\end{center}
+These orders follow by counting roots (\sect{polesend}). An upper bound of
+\(13\) on the pole order for cusps in degree \(63\) would suffice for this
+family. We know no applicable bound. In particular we do not infer
+a contradiction from the pole of order \(248\).
+
+\subsection{How one coefficient determines seven others}\label{strategy}
+
+A count on a smaller group can detect variation in \(m\).
+To see what information we need, first suppose the multiplicity
+only depends on the sum \(d\) of the labels. Write it as \(M(d)\).
+A character \(\kappa\) of \(D\) assigns a cube root of unity
+to each label and takes sums to products. Form
+\[
+                  B_\kappa=\sum_{d\in D} M(d)\,\kappa(d).
+\]
+Adding one copy at every \(d\) changes only \(B_1\).
+If we could show \(B_\kappa=1\) for the other eight characters,
+Fourier inversion would give exactly \eqref{law}.
+
+In fact it suffices to put all eight numbers in the real interval
+\([0,1]\) and prove that \emph{one} is positive. Each belongs to
+\(\Z[\zeta_3]\), whose real elements are integers. Moreover all nine
+coefficients reduce to the same number modulo \(1-\zeta_3\), since
+all the character values reduce to one. This congruence distinguishes
+zero from one.
+
+The difficult part is getting a bound as small as one. In ordinary
+endoscopy the eight characters divide into six giving a group of type
+\(A_8\) and two giving a group of type \(E_6+A_2\).
+The comparison turns the coefficients into nonnegative traces.
+Cyclic comparison over \(K\) bounds each trace by a sum over torus
+characters. At first sight this still leaves six possibilities on one
+group and two on the other. Full inertia at just one mark distinguishes
+them. A second mark can only accept the same choice or kill the term.
+This is also why the multiplicity depends only on the sum.
+The one positive coefficient comes from automorphic induction on
+\(\GL_9\).
+
+The proof of \thf{main} ends in \sect{congruence}.
+For \thf{fieldsresult} we repeat the cyclic comparison on \(G\) itself.
+Here we cannot eliminate the cuspidal term upstairs. Instead it
+measures the possible error downstairs. The final change of field
+has a different difficulty. We have lost the local test that removed
+proper endoscopic groups. We match their contributions one by one.
+
+\subsection{Scope and antecedents}\label{background}
+
+For this parameter the common centralizer of \(t,w\) in \(\wh G\)
+is a group of order nine. Taking invariants in the tensor product
+of its one-dimensional labels gives the zero-sum prediction.
+We use this as motivation. No global classification of \(E_8\)
+packets is assumed. Takanashi \cite[Theorems~0.2, 32.1, 33.1]{Tak}
+proves multiplicity formulas for \(G_2\) including the contribution
+from \(\PGL_3\), and uses integrality in
+\cite[(30.2)--(30.3)]{Tak}. For twisted vanishing and triality see
+Gan--Shin--Takanashi \cite[Theorems A and B]{GST}.
+
+Our earlier paper \cite[\S\S4--8]{E6} used two projections of nine
+multiplicities at one prime to force a nonzero contribution on a
+second endoscopic group. Its application to \(E_6\) used a further
+split ramified prime. Here the only ramification is at the inert
+marks and \(37\). We bound the two endoscopic contributions by the
+same method. The resulting equality of all eight coefficients
+controls actual multiplicities for any number of marks. The second
+theorem uses a comparison without a cuspidal test place, unlike
+the setting of Labesse \cite[\S\S3.6, 4.5]{Labesse}.
+
+We invoke the stabilized discrete trace formula, with the
+normalizations and external inputs specified in \sect{stabilization}.
+In particular both theorems use the twisted weighted fundamental
+lemma in sufficiently large residue characteristic. This input uses
+Halleck-Dub\'e's preprint \cite[\S1.14]{HD}. We take its results as
+external theorems. The proof below can equally be read conditional
+on this input.
+
+\section{The fields and the nine local choices}\label{setup}
+
+\subsection{Constructing the fields}\label{fields}
+
+In both cases \(n=19l\), with \(l=7\) or \(13\).
+The orders of \(h\) modulo \(19,l\) are nine and three respectively.
+Thus \(h-1\) is invertible and \(1+h+\cdots+h^8=0\bmod n\).
+This proves the determinant assertion in \eqref{tw}. Also, the
+ninth power of any lift of \(\sigma\) lies in \(N^\sigma=1\).
+Hence the group is \(C_n\rtimes C_9\), and \(wtw^{-1}=t^h\)
+gives a faithful representation after passage to \(\wh G\).
+Changing the lift conjugates the representation by a power of \(t\).
+At \(37\) the single prime of \(K\) is fixed by \(\sigma\), so
+its Frobenius in \(N\) is trivial. Moreover \(37\) is a local norm
+from \(K\), by taking the norm in stages of \(1-\zeta_{37}\).
+The extension is totally real since its Galois group has odd order.
+
+Here are details ensuring that the hypotheses impose no bound on \(k\).
+The conductor--discriminant formula gives \(\lvert\mathrm{disc}(K)\rvert
+=37^8\), and \(K\) has class number one. We recall the small certificate
+of \cite[Appendix A]{E6}. Write \(D_0=\langle 2^9\rangle\bmod37\)
+for the order-four subgroup in this paragraph only. The nine periods
+\(\sum_{a\in 2^iD_0}\zeta_{37}^a\) form a rational basis. The
+Minkowski bound has integer part \(1755\). For each of the 31 possible
+prime ideal norms \(p^f\) up to that bound the accompanying calculation
+gives an integral combination of periods of absolute norm \(p^f\).
+Its ideal is prime since every prime above \(p\) has norm \(p^f\).
+Conjugation gives all such primes. Run \texttt{python3 -IB verify.py}
+in the accompanying \texttt{checks/} directory for this and the
+remaining finite calculations.
+
+Prescribe \(\sigma\) on \(K\), the power \(h\) on \(\mu_n\), and
+inversion on \(\mu_3\). These prescriptions are compatible since the
+conductors are coprime. The resulting automorphism has order 18.
+After adjoining \(n\)-th roots of a set of generators of the units of
+\(K\), we can lift it with order 18. Indeed the kernel has exponent
+dividing \(n\), so raise any lift to a power divisible by \(n\) and
+congruent to one modulo 18. By Chebotarev we can choose any number
+of distinct primes with this Frobenius up to conjugacy, avoiding
+all excluded primes. All the units are \(n\)-th powers in residue
+degree 18, hence in degree nine by taking the quadratic norm.
+
+At each such prime use a surjection from the multiplicative residue
+group to \(\Z/n\Z\). The sum kills the units and defines a ray class
+quotient by the class number calculation. Each summand transforms
+under \(\sigma\) by multiplication by \(h\). The quotient therefore
+gives the required \(F\), with full inertia at every mark.
+We use characters on \emph{local units} throughout. Describing the
+ray character on a principal ideal by its generator would introduce
+the inverse residue character.
+
+\subsection{The two examples}
+
+For \(821,30347,89399\) the residues modulo \(37,133,3\) are
+\(7,23,2\), respectively. The class of \(7\) generates
+\(\Gal(K/\Q)\). Here we must cancel a unit obstruction rather than
+assume it vanishes. Set
+\[
+                 e=\prod_{a\in\{1,6,31,36\}}(1+\zeta_{37}^a).
+\]
+This is a unit of \(K\). For every one of the three primes \(p\)
+and \(\ell=7,19\), the calculation in \texttt{verify.py} gives
+\(e^{(p^9-1)/\ell}\ne1\) in the residue field. It computes modulo
+\(\Phi_{37}\) and \(p\). The element belongs to the common degree-nine
+subfield, so the test is independent of the prime chosen over \(p\).
+
+Normalize each residue surjection by giving \(e\) the value one.
+Their restrictions to the global units agree. Indeed by the logarithmic
+embedding the characteristic polynomial on free units is
+\((X^9-1)/(X-1)\). Modulo each \(\ell\) the relevant eigenspace of
+linear functionals has dimension one by separability, and evaluation
+on \(e\) fixes the scalar. Torsion contributes nothing. Thus the
+coefficients \((1,-1)\) for the first two primes and \((1,1,-2)\)
+for all three give the asserted quotients. Each coefficient is
+invertible modulo \(133\).
+
+\subsection{Two centralizers on a common torus}\label{roots}
+
+Use the sum-zero space in \(\R^9\), with coordinates indexed from
+zero. Following \cite[\S2.1]{E6}, put
+\[
+  v_I=\sum_{j\in I}e_j-\tfrac13\one,\quad |I|=3,\qquad
+  L=\{x\in\Z^9:\textstyle\sum x_j=0\}+\Z v_{\{0,1,2\}} .
+\]
+The index-three extension of the \(A_8\) lattice is even unimodular.
+Its roots are the 72 differences and the 168 signed \(v_I\).
+We identify the character and cocharacter lattices with \(L\).
+The difference roots then give the intermediate isogeny type
+\(\SL_9/\mu_3\).
+
+The entries of \(t\) are distinct already on its order-19 part.
+For that part the only trivial triple roots are
+\(\pm r_i\), where \(r_i=v_{\{i,i+3,i+6\}}\), \(0\le i<3\).
+Indeed the zero sums of three distinct powers of \(4\bmod19\)
+are precisely these index triples, by listing the 84 triples.
+On the order-\(l\) part the sums for these indices are \(3h^i\ne0\).
+Thus \(t\) is regular. Its Weyl stabilizer is trivial since semisimple
+centralizers in \(\wh G\) are connected \cite[\S2.8]{St}.
+Consequently the centralizer of the whole parameter is
+\(\wh T^w\), of order \(|\det(1-w)|=9\). Two independent generators are
+\begin{equation}\label{ab}
+        a=[\zeta_9 I_9],\qquad b=[\diag(\zeta_3^j)_{0\le j<9}],
+\end{equation}
+where brackets indicate passage modulo \(\mu_3\). Write
+\[
+ H=\SL_9/\mu_3,\qquad J=(\scsix\times\SL_3)/\mu_3 .
+\]
+Their dual groups are \(C_{\wh G}(a)\) and \(C_{\wh G}(b)\).
+Indeed the roots trivial on \(a\) are precisely the differences.
+For \(b\) we have the six roots \(\pm r_i\) of type \(A_2\), orthogonal
+to the 18 differences within residue classes modulo three and the 54
+signed triples meeting all three classes. The latter 72 roots form
+\(E_6\). Its root lattice and that of \(A_2\) have determinant
+three each. The index-three extension glues their discriminant groups
+diagonally since neither factor alone admits an integral extension
+of that index. These descriptions hold also for the dual root data.
+
+The other characters \(a^i b^j\) with \(i\ne0\) are conjugate to \(a\).
+For example the two reflections in \(r_0,r_1\) generate the
+\(A_2\) Weyl group, and their product rotates the three lines
+through \(a,ab,ab^2\). This follows by applying the reflections to
+the two exponent functions \(x\mapsto-3x_0,\sum jx_j\bmod3\)
+on \(L\). Inversion belongs to the \(E_8\) Weyl group.
+Thus the eight nonidentity elements give six of type \(H\) and two
+of type \(J\). The calculation also follows by the root counts in
+\texttt{verify.py}. For either type the stabilizer of a defining
+element in \(W_G\) is \(W_Y\), where \(Y=H\) or \(J\).
+
+\subsection{From a label to a representation}\label{markings}
+
+Fix a mark \(p\). Let \(T_w\) be the unramified torus with cocharacter
+lattice \(L\) and Frobenius \(w\), elliptic because \(w\) has no
+fixed real direction. At this place the decomposition group is the
+whole Galois group. Fix a place above \(p\) and identify the local
+inertia quotient with \(N\). The character on split torus units over
+the unramified extension of degree nine is given by reciprocity
+followed by \(u\mapsto t\). Since \(w(t)=t^p\), this character
+factors through the torus norm on the residue fields, giving the
+finite character \(\theta_p\) on \(T_w(\F_p)\). The norm assertion
+is proved in \sect{finite}. The ambiguity of a Frobenius conjugate
+acts by powers of \(w\) and has no effect on the label group.
+
+Choose a hyperspecial reference embedding of this torus.
+Marked embeddings in its stable class, up to rational conjugacy,
+form a torsor under
+\[
+   H^1(\Q_p,T_w)= L/(1-w)L=D,\qquad
+   \langle d,a\rangle=\zeta_3^{d^{(1)}},\quad
+   \langle d,b\rangle=\zeta_3^{d^{(2)}}.
+\]
+Here we used Tate--Nakayama, the triviality of \(H^1(\Q_p,G)\)
+and the duality with \(\wh T^w\). Take the reference for zero.
+The construction below gives all nine embeddings explicitly.
+
+Let \(\varpi^\lambda\) act by translation through \(-\lambda\).
+For a representative \(d\in L\) put \(v=(w-1)^{-1}d\).
+The element \(n_v=\varpi^d\dot w\) fixes \(v\), where the dot
+denotes a Chevalley lift. The minimal facet containing \(v\) is
+preserved type by type, and the fixed point is unique. Thus \(v\)
+is a vertex. Write \(P_v\) for the connected parahoric, \(P_v^+\)
+for its pro-unipotent radical and \(L_v\) for its split reductive
+quotient. Its roots have integral value on \(v\). In this quotient
+\(n_v\) represents \(w\), up to torus signs, by multiplying the
+affine simple reflection lifts at \(v\). The translation part of
+the product is determined by the fixed point.
+
+Over the completed maximal unramified field solve
+\(g_v^{-1}\varphi(g_v)=n_v\) in the parahoric by Lang's theorem
+and successive lifting. Conjugating the split torus by \(g_v\)
+gives the embedding. Relative to zero the cocycle has valuation
+\(w^{-1}d\), which equals \(d\) in the coinvariants. We use the
+resulting sign convention at all marks.
+
+\begin{lemma}\label{types}
+Inflate the Deligne--Lusztig character \(R_{T_w}^{\theta_p}\) at
+this vertex and compactly induce its representation from \(P_v\).
+The nine resulting representations \(\pi_{p,d}\) are irreducible,
+supercuspidal and pairwise inequivalent. The test \(f_{p,d}\)
+given by the conjugate inflated character against \(P_v\)
+probability has trace one on \(\pi_{p,d}\) and zero on every
+other irreducible. It acts by zero on every proper induction.
+\end{lemma}
+
+\begin{proof}
+The torus is elliptic in the quotient. Regularity even in \(W_G\)
+gives general position and nontriviality on the coroot norms.
+The sign is positive since the split ranks are eight and zero.
+Deligne--Lusztig \cite[\S\S5,8,9]{DL} gives an irreducible cuspidal
+character. Apply the regular depth-zero construction of
+DeBacker--Reeder \cite[\S\S4.3--4.6, Lemma~4.5.1]{DR}.
+The length-zero stabilizer and the center of \(G\) are trivial.
+Any identification of two marked pairs would give a Weyl element
+preserving the split character. It must be one, leaving the same
+rational embedding class. Frobenius reciprocity and character
+orthogonality give the trace statement with the indicated probability.
+
+For the operator assertion restrict the induction to the parahoric.
+For each double coset choose an apartment through the vertex and the
+parabolic direction. Root groups in the inducing radical map onto
+the radical of a proper parabolic of the vertex quotient, since the
+vertex roots span the apartment. This rules out the cuspidal type
+on every coset. The same argument applies to the hyperspecial
+cuspidal tests on the smaller groups used below.
+\end{proof}
+
+\section{Comparison conventions}\label{stabilization}
+
+Three comparisons enter the proof. We first work over \(\Q\) and
+transfer from \(G\) to \(H\) or \(J\). Next we compare each of the
+smaller groups with itself over \(K\), after adding a split central
+torus. Finally we compare \(G\) over successive fields. We record
+the inputs common to these calculations, in particular which
+spectral distribution and which measures we use.
+
+\subsection{The discrete distribution}
+
+We use ordinary stabilization as in Arthur
+\cite[(29.29), Corollary~29.10]{Arthur}, \cite{AIII}, and the
+fixed-character identity of M\oe glin--Waldspurger
+\cite[\S8.1, (2)]{MWX}, including for cyclic restriction of scalars.
+In the latter case \(\wt R\) is the component of a generator of
+the cyclic permutation acting on a restriction of scalars \(R\).
+The twisting character is trivial. In functional notation the
+identity we use is
+\begin{equation}\label{stab}
+ I_{\rm disc}^{\wt R}(\nu,c;f)=
+ \sum_{\mathfrak e}\iota(\wt R,\mathfrak e)
+   \sum_{(\nu',c')\mapsto(\nu,c)}
+       S_{\rm disc}^{\mathfrak e}(\nu',c';f^{\mathfrak e}).
+\end{equation}
+The outer sum runs over relevant elliptic data up to equivalence.
+The indices are an infinitesimal character and a system of spherical
+Hecke characters outside a fixed finite set. We use the stable
+discrete distribution on the right. Replacing it by an actual
+cuspidal trace requires a separate argument.
+
+The weighted input to \eqref{stab} is the twisted weighted fundamental
+lemma of \cite[\S4.4]{MWII}. We use the standard and nonstandard
+Lie algebra results of \cite[\S1.14]{HD}, with change of
+characteristic \cite[\S\S7.3, 8.7]{WalChange} and Waldspurger's
+weighted reduction as identified in \cite[\S4.4, reference 15]{MWII}
+and \cite[Hypothesis H1]{Shin}. To clarify the reference, the
+bibliography key Wal11 in \cite[\S1.14]{HD} gives a different title.
+The weighted reduction cited in Part II is Theorem~3.8 of
+\emph{\`A propos du lemme fondamental pond\'er\'e tordu} (2009).
+Only sufficiently large residue characteristics are needed for
+this input. The exceptional places can be included in the finite
+test set. At small ordinary places we still use the \emph{unweighted}
+spherical algebra theorem, including its twisted version
+\cite[\S\S1.2--1.3]{LMW}, \cite[pp.~1--3]{LWT}.
+
+Use the discrete formula of Labesse--Waldspurger
+\cite[Proposition~14.3.2]{LW}, on the quotient by the connected
+positive real split center. Besides the discrete spectrum of the
+whole group it includes normalized inductions from discrete data of
+proper Levis \(M\), with global intertwining operators for returning
+relative Weyl elements \(v\). A return identifies the inducing
+representation after applying the field action and the Weyl element.
+Only regular returns contribute, with no fixed vector on
+\(\fr a_M/\fr a_{\wt R}\). For one representative per conjugacy
+class of Levis the weight per return is
+\begin{equation}\label{weyl}
+ \frac{1}{|N_R(M)(\Q)/M(\Q)|}\,
+ \frac{1}{|\det(1-v\mid\fr a_M/\fr a_{\wt R})|},
+\end{equation}
+with the base field substituted for \(\Q\) as appropriate and the
+field action included in \(v\). Here \(\fr a\) denotes the real space
+of split central directions. For restriction of scalars of a split
+torus the rational split space has the original rank.
+
+There is a discrepancy worth recording. The summary in the linked
+text of \cite[\S5.1, p.~72]{MWX} displays \(w(M)\) in the numerator.
+We use its reciprocal as in \cite[p.~228]{LW}. Indeed in the first
+sum of Proposition~14.3.2 each standard Levi in the orbit carries
+the ratio of its internal Weyl order to the ambient order. The orbit
+size is the ambient order divided by the order of the normalizer
+of that Levi in the Weyl group. Their product is precisely the
+reciprocal in \eqref{weyl}. For the torus this divides by one
+rational Weyl order.
+
+We keep spherical real type and infinitesimal character zero. A
+residual term induced with a nonzero real exponent cannot occur.
+Indeed restriction of its infinitesimal character to the inducing
+split center would have nonzero real part. An exponent zero there
+cannot give a square-integrable residue from a proper cuspidal
+support, by the strict constant-term criterion
+\cite[\S\S7--8]{Arthur}. The same argument applies inside Levis.
+The real inducing type must be spherical by compact restriction,
+and its parameter is zero. The remaining proper terms in
+\eqref{weyl} thus come from unitary cuspidal data.
+
+We always vary test functions at a fixed compact open level.
+Finiteness of the discrete spectrum at fixed level and infinitesimal
+character, applied also in the inducing Levis, gives finite lists.
+The regularity in \eqref{weyl} leaves no continuous variable.
+One may separate finite lists by interpolation on the spherical
+algebra, or sum the fixed-index identities directly. Include the
+images of the endoscopic lists even when absent from the initial
+spectrum. In a cyclic comparison a downstairs Satake class \(c_p\)
+maps at a place of residue degree \(f\) to \(c_p^f\), by multiplying
+around the Frobenius cycle. The inner sum in \eqref{stab} keeps
+\emph{every} preimage, once per system.
+
+\subsection{Transfer factors and measures}\label{measures}
+
+Use compatible split pinnings, direct Weil sections for the split
+data, and transport Haar measures on centralizing tori. On a regular
+split pair the splitting invariant is trivial, the split character
+data can be trivial and the direct section introduces no character.
+The virtual difference of split Cartan modules in ordinary
+Whittaker normalization is zero. With raw orbital integrals the
+factor is the square root of the ratio of Weyl discriminants, with
+the source in the numerator. With discriminant-normalized integrals
+it is one. The absolute product can be checked on a common rational
+split regular pair independently of test supports, by
+\cite[(4.1), Lemma~4.3 and \S7]{AI}. The discriminant factors have
+product one. This fixes a sign that matters in the Fourier argument.
+
+For cyclic transfer take the direct centralizer identification with
+the torus of the norm. We spell out the conversion from
+\cite[\S2.4]{MWI}. For a field cycle of degree \(c\) the determinant
+on root spaces is the norm determinant. On the torus modulo its
+fixed part the extra determinant is \(|c|_v^r\), where \(r\) is
+the torus rank. Its square root times \(d(\theta)^{1/2}\) in that
+reference gives \(|c|_v^r\). The map from fixed torus to coinvariants
+is \(c\)-th power in product coordinates. Transport of centralizer
+density under its differential divides the raw twisted integral by
+\(|c|_v^r\) relative to our identification. Thus these factors cancel,
+also at residue characteristics dividing \(c\). The separate index
+of valuation lattices at a totally ramified place will remain.
+For the full norm datum the additional pairing is trivial
+\cite[Appendix A.1]{KottAppendix}, \cite[\S5.6]{KS}. We use the
+correction to the conventions of \cite{KShe} throughout. A split
+rational norm pair can again be chosen off all root equalities,
+which fixes the global product of the local scalars.
+
+At the real places the extensions split completely. Change variables
+successively in the twisted orbital integral to get ordinary
+convolution around each cycle. Use spherical functions with transform
+one at zero. For ordinary split endoscopy restrict the spherical
+transform on the common Cartan to the smaller Weyl group. To see
+this, apply spherical Paley--Wiener and Shelstad's converse tempered
+transfer \cite[Theorem~5.1]{ShelII}. Triviality on the compact Weil
+kernel is detected by the dual inclusion. In that case the parameter
+has connected torus closure, the component pairing is trivial
+and the spherical line contributes once \cite[\S11]{ShelIII}.
+Other tempered tests vanish on both sides. Holomorphic continuation
+gives the transform identity. With auxiliary central data for the
+direct section the extra character is trivial, and one can pass
+modulo the auxiliary split central torus by Hilbert 90. For a
+positive real split center we use the fixed trivial split character,
+normalizing the real transform there to one.
+
+\section{How to fix the component at a ramified prime}\label{translations}
+
+Prescribing a character on units alone leaves its values on
+uniformizers free. We will use translations in \emph{all} lattice
+directions to recover those values, keeping the compact level
+fixed. We first explain ordinary transfer, then the changes for a
+totally ramified cyclic extension.
+
+\subsection{Regular translations}
+
+Work over a local field with residue cardinality \(q\) in a split
+group with Borel \(B=TU\). Let \(T_0\) be the compact torus and
+\(T_1\) its principal congruence subgroup. Give \(T_0\) and the
+Iwahori \(I\) volume one in their respective groups. Write
+\(I^+\) for the pro-unipotent radical. For strictly dominant
+cocharacter \(\nu\), \(t_\nu=\nu(\varpi)\),
+\(a_\nu=\langle\rho,\nu\rangle\) with \(\rho\) half the sum of
+positive roots, and \(\xi\) a character of \(T_0/T_1\), use
+\begin{equation}\label{translation}
+          f_{\nu,\xi}(i^{-1}t_\nu u i)=q^{-a_\nu}\xi(u)^{-1},
+          \qquad i\in I,\quad u\in T_0,
+\end{equation}
+and zero elsewhere.
+
+\begin{lemma}\label{jacquet}
+The normalized orbital integral at \(t_\nu u\) is \(\xi(u)^{-1}\).
+Transfer from \(G\) to \(Y=H,J\) is the sum of the tests
+\(f^Y_{v\nu,v\xi}\) over \(v\in W_Y\backslash W_G\), choosing
+representatives taking the positive chamber into the positive
+\(Y\)-chamber. On a finite-length representation \(V\) the trace is
+\begin{equation}\label{jac}
+    \sum_{\mu|_{T_0}=\xi} [r_B V:\mu]\,\mu(t_\nu),
+\end{equation}
+where \(r_B\) is the normalized Jacquet module.
+\end{lemma}
+
+\begin{proof}
+We include the argument of \cite[\S5]{E6} to specify the measures.
+Regular valuation makes the transporter \(TI\) and determines \(u\).
+The discriminant has square root \(q^{a_\nu}\). All matching tori
+are split and each stable class is rationally unique. The chamber
+sum therefore follows from \sect{measures}. The summand uses
+\(q^{-\langle\rho_Y,v\nu\rangle}\). This exponent varies with the
+chamber. The fixed-subsystem length assertion in the unnumbered lemma
+of \cite[\S2.1, p.~55]{LM} fails in this setting, as the example of
+\cite[\S5.1]{E6} shows. Computing the discriminant in each receiving
+chamber avoids that assertion.
+
+For a fixed \(u\bmod T_1\), the conjugation map from
+\((T_1\backslash I^+)\times T_1\) sending \((i,z)\) to
+\(i^{-1}t_\nu uz i\) is injective. Its absolute root Jacobian is
+\(q^{2a_\nu}\), by pairing opposite roots. This gives the volume
+of \(I^+t_\nu u I^+\) by Iwahori decomposition. The image is compact,
+so equals that double coset. Hence on \(I^+\)-invariants the test acts
+by \(q^{a_\nu}e_{I^+}V(t_\nu)\) times the commuting projector onto
+\(\xi\), where \(e\) denotes probability averaging.
+
+For clarity, the quotient map from these invariants to
+\((V_U)^{T_1}\) identifies the averaging translation with \(t_\nu\).
+Indeed factor the Iwahori average in the order \(U,T,\bar U\).
+The translate is fixed by the last two groups and the first
+disappears in coinvariants. A vector mapping to zero is a finite sum
+of unipotent differences, killed by averaging over
+\(t_\nu^{-m}(U\cap I^+)t_\nu^m\) for large \(m\). This kills it by
+a power of the averaging translation, which is invertible by the
+pro-\(p\) Iwahori relations over \(\C\)
+\cite[Theorem~2.3]{Vig}. For surjectivity lift a \(T_1\)-fixed
+coinvariant, average over \(T_1\), then translate far enough for
+\(\bar U\cap I^+\) to fix the lift. The image is finite dimensional
+and stable under \(t_\nu\), thus also under its inverse.
+Finally \(\delta_B(t_\nu)^{-1/2}=q^{a_\nu}\), giving \eqref{jac}.
+This identification also works for the Iwahori of an alcove elsewhere
+in the same apartment, using its own root depths.
+\end{proof}
+
+The trace is a finite sum of characters of the cocharacter lattice.
+The trace of a triangular action counts diagonal characters with
+their multiplicities. We extract the coefficient of the trivial
+character, called the \emph{constant coefficient} below. This forces
+the selected torus character to take value one on the chosen
+uniformizer lattice. Indeed a strictly dominant cone contains a
+translate of each finite set of lattice shifts. For a chosen character,
+successively subtract translates with scalars killing each competitor
+but retaining the chosen one. This proves independence on the cone.
+A single ray need not suffice. We include central directions and
+use the product lattice if there are several places.
+
+\subsection{Transfer across a totally ramified extension}\label{ram}
+
+Let \(B'/A'\) be totally tamely ramified cyclic of degree \(c\)
+with generator \(\tau\). Choose \(\Pi\) above and
+\(\varpi=\NN\Pi\) below. In the twisted version of
+\eqref{translation} replace \(i^{-1}t_\nu ui\) by
+\(i^{-1}\nu(\Pi)u\tau(i)\). Use an upper character \(\xi'\)
+of compact torus units trivial on \(\ker\NN\), and assume it
+is trivial on principal units.
+
+\begin{lemma}\label{ramlemma}
+For the full norm datum the transfer is the sum of
+\(f_{\nu,\xi}\) over the distinct extensions downstairs with
+\(\xi\circ\NN=\xi'\) on units. There are \(c^{\rank T}\)
+extensions. For a split endoscopic inclusion with trivial extra
+pairing on these tori, apply the chamber sum of \lrf{jacquet}
+to the result.
+\end{lemma}
+
+\begin{proof}
+The upper double coset has the same parametrization modulo the
+compact torus action
+\((i,u)\mapsto(zi,zu\tau(z)^{-1})\).
+Norming first forces an identifying conjugator into the torus
+by strict dominance. Its compact part gives this action.
+For each pair of opposite roots the determinant of the twisted
+conjugation differential is the product of
+\(1-\alpha(\nu(\varpi)\NN u)\) for those two roots, in absolute
+value. The torus variable supplies the identity differential
+after taking the quotient. Hence the total Jacobian is
+\(q^{2a_\nu}\), giving surjectivity as before. The same holds
+with \(I^+,T_1\) and a fixed residue \(u\), since \(\tau\) acts
+trivially on the residue field.
+
+Conjugators into the support lie in \(T(B')I\), and the fixed
+centralizer is \(T(A')\). With compact torus units of volume one,
+the quotient counts valuations modulo \(c\) in each direction.
+The raw integral is therefore \(c^{\rank T}q^{-a_\nu}\xi'(u)^{-1}\)
+over a norm unit, and zero off the norms. Hilbert 90 gives a single
+twisted class there. This is exactly the sum of the downstairs
+values by character orthogonality. Tameness makes the norm surjective
+on principal units. Apply \sect{measures} and the ordinary
+discriminant computation for the final assertion.
+\end{proof}
+
+The upper operator is the translation followed by the field action.
+On the selected angular spaces the field action commutes with
+translations, since \(\tau(\Pi)/\Pi\) has norm one. Thus the same
+coefficient extraction works on its eigenspaces. When \(\xi'=1\)
+the upper test is the ordinary Iwahori double coset with its
+normalizing factor, followed by \(\tau\). Below it we must include
+all characters of the compact norm quotient. For a full induction
+meeting these conditions the sum of the multiplicities in
+\eqref{jac} is \(|W|\) by the geometric lemma \cite[\S2.12]{BZ}.
+We divide by \(|W|\) for this test. Above, the field operator in
+the natural model fixes the finite flag basis since the residue
+extension is trivial. This normalization therefore gives one on
+the selected full induction, also in the twisted trace.
+
+\section{The ordinary comparison gives positivity}\label{ordinary}
+
+\subsection{The systems that must be kept}
+
+The parameter \(R\) supplies one system \(\lambda_0\) over \(\Q\).
+Before bounding its multiplicities we must allow other systems that
+become indistinguishable over \(K\). At every ordinary prime \(p\)
+(outside \(37\) and the marks), let \(f_p\) denote the residue degree
+in \(K\). Allow any spherical class \(c_p\) satisfying
+\begin{equation}\label{rootscondition}
+               [c_p^{f_p}]=[R(\Frob_p)^{f_p}].
+\end{equation}
+At \(37\) allow any compact character \(\xi_\lambda\) of the split
+torus trivial on norms of units from \(K\), extended to be trivial
+on cocharacters at \(37\), up to \(W_G\). Keep the original real
+component. Such data define \(\lambda\), and \(m_\lambda\) is the
+multiplicity array with those data and the same nine choices at
+each mark. We only need the finite supporting lists of \sect{stabilization},
+including \(\lambda_0\) even if its array were zero.
+
+These finite local inductions on \(G\) are irreducible. The classes
+in \eqref{rootscondition} have finite order. At \(37\) the parameter
+also has cyclic image. In the split unitary principal-series
+criterion \cite[\S3]{Keys}, the stabilizer is generated by the
+reflections on which the coroot character is trivial, since the
+dual centralizer is connected. This gives trivial intertwining
+quotient. The same argument applies to the finite local factors
+of \(I(\chi_j)\).
+
+For \(\boldsymbol\kappa\in(\wh T^w)^k\) use the convention
+\[
+  \wh m_\lambda(\boldsymbol\kappa)=
+     9^{-k}\sum_{\mathbf d\in D^k} m_\lambda(\mathbf d)
+          \prod_i\langle d_i,\kappa_i\rangle .
+\]
+We write \(1\) for a trivial frequency, including the trivial tuple.
+We will prove the following bound in \sect{bound}.
+\begin{equation}\label{goal}
+ 0\le9\sum_\lambda\wh m_\lambda(\boldsymbol\kappa)\ \le\
+ \begin{cases}
+   1&\kappa_1=\cdots=\kappa_k,\\
+   0&\text{otherwise},
+ \end{cases}
+ \qquad \boldsymbol\kappa\ne1 .
+\end{equation}
+The factor nine converts the Fourier \emph{average} over \(D^k\)
+to the sum on \(D\) in \sect{strategy} once the off-diagonal
+coefficients vanish. We first show that every summand is nonnegative,
+so no cancellation among different preimages can conceal a coefficient.
+
+\subsection{Two projections at each mark}\label{two}
+
+Apply \eqref{stab} to the product of the tests
+\[
+                f_p^\kappa=\frac19\sum_{d\in D}
+                      \langle d,\kappa\rangle f_{p,d}.
+\]
+The following gives the multi-prime form of \cite[\S4]{E6}.
+Use \(\epsilon_H=a,\epsilon_J=b\).
+
+\begin{lemma}\label{projection}
+A nontrivial tuple containing a trivial entry or entries of different
+proper types has zero Fourier coefficient. If all entries have the
+same proper type \(Y\), the contribution is from the split datum
+\(Y\) alone, with coefficient \(1/3\). At \(p\) choose \(x\in W_G\)
+with \(x\kappa=\epsilon_Y\). The transferred type is the hyperspecial
+type with torus and inertia transported by \(x\). In the stable
+distribution one may replace this test by the mean of three adjoint
+translates. With that mean the stable distribution equals the ordinary
+cuspidal trace.
+\end{lemma}
+
+\begin{proof}
+By Kazhdan--Varshavsky \cite[\S\S1.2.6, 2.2.2--2.2.6]{KV}
+the ramified transfers vanish. The hypotheses at the marks hold
+since \(p>30\), the Coxeter bound, and \(p\nmid |W_G|\).
+For each unramified target embedding let \(\lambda'\) be the defining
+dual element transported back to the marked torus. The two source
+reference embeddings agree in the hyperspecial normalization.
+The moving pair has invariant \(\langle d,\lambda'\rangle^{-1}\)
+by \cite[\S1.2.6(iii)]{KV}, so its coefficient after averaging is
+\[
+       \tfrac19\sum_d\langle d,\kappa(\lambda')^{-1}\rangle
+       =\one_{\lambda'=\kappa}.
+\]
+Section 2.2.4(a) of that paper uses the actual parahoric volumes.
+No ratio of orders of finite reductive quotients remains.
+Transporters for a given \(\kappa\) differ by the connected
+centralizer. There is one stable class of embeddings and one
+conjugacy class in the chosen finite target by
+\cite[Lemma~2.2.2]{KV}. The torus exists there since
+\(xwx^{-1}\in W_Y\). In particular a trivial frequency selects
+only the identity datum.
+
+As \(Z(\wh G)=1\), all Weil lifts centralize the defining element
+itself \cite[(27.9)]{Arthur}. Its centralizer is connected, so the
+global datum is split with direct section. Different types at
+different primes cannot occur in one datum. Its coefficient follows
+from \cite[\S5.1]{MWVI}. The fixed dual center of \(Y\) has order
+three and its locally trivial cohomology kernel vanishes by
+Chebotarev. The normalizer fixing the defining element acts by inner
+automorphisms. In particular conjugacy with its inverse contributes
+no extra factor.
+
+For the second projection write \(Q_Y\subset L\subset P_Y\) for
+the coroot, actual and adjoint cocharacter lattices, in transported
+coordinates. Put \(w'=xwx^{-1}\). Since
+\((1-w')P_Y\subset Q_Y\) and
+\([P_Y:Q_Y]=|\det(1-w')|=9\), equality holds. Thus the three changes
+in \(Q_Y/(1-w')L\) are effected by adjoint torus translation.
+Their annihilator in the fixed dual torus is exactly \(Z(\wh Y)\).
+The three hyperspecial tests have identical stable orbital integrals,
+by identity transfer. In the average any further noncentral
+compatible element pairs nontrivially with the changes and disappears.
+For this last use of \cite{KV}, the central cocycle of a trivial
+twist is trivializable, since it is locally trivial with finite
+constant coefficients. The cancellation is on each character-weighted
+orbital sum. It persists with auxiliary data, which change the common
+scalar on a matching class \cite[\S\S1.2.9, 1.3.2]{KV}. This needs
+no connectedness of the further centralizers. Only the identity term
+of the second stabilization remains, and the hyperspecial cuspidal
+type kills every proper induction by \lrf{types}.
+\end{proof}
+
+\subsection{Counting at 37}\label{count}
+
+Let \(C_\lambda=|\operatorname{Stab}_{W_G}(\xi_\lambda)|\).
+For \(\lambda_0\) the stabilizer has order \(432\). In the model
+of \sect{roots} the exponent vector \((-36,1,\ldots,8)\) modulo
+nine gives trivial-root system \(A_2^3+A_1\), so the order is
+\(6^3\cdot2\). This number is a local weight, not a count of global
+representations.
+
+For a tuple of common proper type \(Y\) let
+\(T_{Y,\lambda}(\boldsymbol\kappa)\) be the cuspidal trace with the
+averaged types of \lrf{projection}. At ordinary places require the
+prescribed \(G\)-images, at infinity use the spherical line at zero,
+and at \(37\) extract the constant coefficient of the chamber sum
+of \lrf{jacquet} for \(\xi_\lambda\). Then
+\begin{equation}\label{positive}
+   \wh m_\lambda(\boldsymbol\kappa)
+    =\frac{T_{Y,\lambda}(\boldsymbol\kappa)}{3C_\lambda}
+    \ \ge\ 0 .
+\end{equation}
+Indeed \lrf{types} identifies the source cuspidal counts. Its
+\(37\)-weight is \(C_\lambda\) by the geometric lemma, and
+\lrf{projection} gives the factor \(1/3\).
+All surviving local weights on \(Y\) are nonnegative by
+\eqref{jac}. In particular this is a signed Fourier identity
+with the positive sign fixed by \sect{measures}.
+
+For later use consider one irreducible constituent at \(37\) on
+\(Y\), with a contributing exponent \(\mu\), stabilizer of order
+\(e_0\) in \(W_Y\), and Jacquet multiplicity \(m'\).
+Its multiplicity is constant on the \(W_Y\)-orbit. Indeed, by
+transitivity pass to the rank-one Levi of a simple reflection.
+In a constituent containing such a weight the character occurs
+as a quotient of its torus Jacquet module, by taking the generalized
+eigenspace. Reciprocity embeds that constituent in the unitary
+rank-one induction. When the reflection moves the weight this
+induction is irreducible, with both exponents once. If it fixes the
+weight there is nothing to compare. Now use Jacquet exactness
+and simple reflections. This also shows why reducibility in the
+smaller group causes no loss.
+
+There are \(C_\lambda/e_0\) matching chambers, by counting
+transporters modulo \(W_Y\). The weight of this constituent in
+\(T_{Y,\lambda}/C_\lambda\) is consequently
+\begin{equation}\label{fraction}
+                              m'/e_0 .
+\end{equation}
+Equivalently sum over the entire compact character orbit and divide
+by \(|W_Y|\). The latter prescription is the one that appears after
+cyclic transfer.
+
+\section{Excluding proper inducing groups}\label{levi}
+
+Over \(K\) the given parameter is a torus character. To exploit this
+fact without assuming a global correspondence we need a way to
+recognize torus contributions from almost all their local classes.
+We begin with a restriction on possible cuspidal supports.
+
+\begin{proposition}\label{obstruct}
+Let \(M\) be a proper Levi of split \(E_8\) with nonempty root
+system over a totally real field \(D'\), and \(F'/D'\) cyclic of
+any degree \(b\). There is no unitary cuspidal representation of
+\(M\), spherical tempered at infinity, whose Satake classes are
+compact almost everywhere and equal to the identity at almost
+every completely split prime of \(F'/D'\).
+The same exclusions hold if the conditions are imposed after
+inclusion into the dual \(E_8\).
+\end{proposition}
+
+\begin{proof}
+The inclusion uses the same torus, and Weyl conjugacy preserves
+compactness and the identity. All Euler products in the proof omit
+a fixed finite set containing the ramified and exceptional places.
+The following elementary estimate will be used twice:
+\begin{equation}\label{split}
+ b\sum_{v\ {\rm split}} q_v^{-z}=
+       \log\frac{1}{z-1}+O(1),\qquad z\downarrow1 .
+\end{equation}
+Expand the logarithm of \(\zeta_{F'}(z)\). Outside the split primes
+all residue degrees are at least two, and the higher powers are
+summable.
+
+\smallskip
+\noindent\emph{A linear factor.}
+If a component has type \(A_{a-1}\), \(a\ge2\), restrict through
+the product of the simply connected factors with the connected
+center, and take the \(\SL_a\) factor. Then lift along
+\(\SL_a\hookrightarrow\GL_a\). The two directions are respectively
+Theorems 5.2.1 and 5.2.2 of Labesse--Schwermer \cite{LS}.
+Injectivity in the second direction is important. We need a
+cuspidal constituent only. Choose the linear cusp \(\pi\) unitary.
+At good places restriction of unramified induction identifies its
+projective class. Compact eigenvalue ratios and the unitary central
+character give compact eigenvalues, scalar at split places.
+
+For each of the \(b\) characters \(\eta\) through the cyclic group
+take the incomplete Rankin--Selberg product of \(\pi\) with
+\(\pi^\vee\otimes\eta\). Sum the logarithms of the absolute values.
+For the first powers of primes, orthogonality leaves just the split
+places, with coefficient \(b a^2\). Compactness bounds the remaining
+sum. Hence by \eqref{split} the coefficient of \(\log(1/(z-1))\)
+is \(a^2\). Each product has at most a simple pole, possible only
+for a self-twist \cite[Proposition~3.6]{JS}, \cite{JPS}. Comparing
+central characters gives \(\eta^a=1\). There are at most
+\(\gcd(a,b)\) such twists, a contradiction.
+
+\smallskip
+\noindent\emph{Adding one root.}
+The remaining groups have no linear factor to use in this argument.
+Instead we add a node and use the scalar of an intertwining operator
+in the larger group. The pole bound now comes from positivity of a
+truncated inner product.
+
+Write \(I\) for the nodes of \(M\). Adjoin an adjacent node \(i\)
+to obtain a Levi \(L'\) in which \(M\) is maximal. For each positive
+radical root \(\beta\) put \(j_\beta=\langle\omega_i,\beta^\vee\rangle\),
+where \(\omega_i\) is the ambient fundamental weight. Write \(d\)
+for the number of roots of grade \(j_\beta=1\). In the span of
+the simple coroots of \(L'\), let \(y\) be the primitive integral
+cocharacter perpendicular to \(I\), with \(r=\langle\omega_i,y\rangle>0\).
+The weight \(\omega_i\) is an algebraic character of \(M\) since
+the \(E_8\) lattice is unimodular.
+
+Twist the given cusp by \(\eta\circ\omega_i\) and induce with
+complex parameter \(z\omega_i\), projecting away the split center
+of \(L'\) in the complex direction. This does not change the
+grades. For dual torus representatives \(t_v\), the unramified
+scalar of the standard intertwiner outside the omitted places is
+\cite[Ch.~5]{Euler}
+\[
+ C_\eta(z)=\prod_{v,\beta}
+ \frac{1-\beta^\vee(t_v)\eta_v(\varpi_v)^{j_\beta}q_v^{-1-j_\beta z}}
+      {1-\beta^\vee(t_v)\eta_v(\varpi_v)^{j_\beta}q_v^{-j_\beta z}} .
+\]
+The coroot is a character of the dual torus. The product converges
+absolutely for \(\Re z>1\). Only the first powers at grade one can
+contribute an unbounded logarithm. Orthogonality and \eqref{split}
+give
+\begin{equation}\label{divergence}
+             \sum_\eta\log|C_\eta(z)|=d\log\frac1{z-1}+O(1).
+\end{equation}
+
+We justify the upper bound on this divergence. Apply the exact
+rank-one truncated inner product formula \cite[Proposition~15.3,
+(15.11)]{Arthur} to a fixed flat section \(f\) at \(z=1+it\)
+with \(t\to0\), keeping a sufficiently regular truncation fixed.
+For the global operator \(A(z)\) the identity square has denominator
+proportional to \(2\Re z\), the reflected square to \(-2\Re z\).
+The latter is a negative coefficient bounded away from zero times
+\(\|A(z)f\|^2\). Mixed terms have denominators proportional to
+\(\pm2it\). They vanish unless the parabolic is self-associate
+and the returning reflection preserves the twisted cusp on the
+norm-one Levi. Thus positivity gives
+\[
+  c_f\|A(z)f\|^2\le C_f+
+        C'_f |t|^{-1}\|A(z)f\|,\qquad c_f>0,
+\]
+with \(C'_f=0\) in the absence of a mixed term. By meromorphy there
+is at most a simple pole, and none without a mixed term.
+
+This bound passes to the partial scalar. At each omitted finite
+place use a section supported on a compact open part of the open
+Bruhat cell. In coordinates \(\dot v^{-1}u\) take a fixed nonzero
+vector times the indicator of a small compact open subgroup in
+the integration variable. The opposite evaluation of the integral
+is then nonzero and holomorphic at one. The section can be flat by
+taking integral representatives and small support. At infinity the
+spherical tempered gamma ratios are nonzero and finite there.
+Factorization in the convergence region and continuation now extract
+\(C_\eta\) without a cancelling local zero. Conjugation on the
+cuspidal space is invertible, including in the presence of multiplicity.
+
+If two twists admit a mixed term, their central character ratio
+on \(y\) must be invariant under inversion, the action of the
+reflection. Thus \((\eta/\eta')^{2r}=1\) on norm-one id\`eles and
+hence everywhere, since the norm quotient is connected and the
+characters are finite. At most \(\gcd(2r,b)\) factors in
+\eqref{divergence} have a pole. Zeros can only reduce the divergence.
+We conclude \(d\le 2r\).
+
+There is only one branching node. After excluding all \(A\) factors
+the remaining diagram is connected and contains the branch and
+its three neighbors. Number the chain \(1,3,4,5,6,7,8\) with \(2\)
+attached to \(4\). The seven proper possibilities, with intervals
+in numerical order, are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(I\)&\(2\)--\(5\)&\(2\)--\(6\)&\(2\)--\(7\)&\(2\)--\(8\)&\(1\)--\(5\)&\(1\)--\(6\)&\(1\)--\(7\)\\
+Node added&1&1&1&1&6&7&8\\
+\(r\)&2&4&2&4&4&3&2\\
+\(d\)&8&16&32&64&16&27&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each column one obtains \(y\) by taking the \(i\)-th column
+of the inverse Cartan matrix on the enlarged diagram and clearing
+denominators primitively. Count the positive roots with coefficient
+one at \(i\). The file \texttt{verify.py} does both calculations.
+In all seven cases \(d>2r\).
+\end{proof}
+
+The need to adjoin a node explains the limitation of the argument.
+It excludes all non-toral proper Levis. There is no larger finite
+irreducible diagram in which to apply it to \(E_8\) itself.
+
+\section{Cyclic transfer at the marked primes}\label{cyclic}
+
+In \eqref{positive} all the quantities to be bounded are cuspidal
+traces on \(H\) or \(J\). To compare such traces over \(K\) we will
+enlarge the center first. This allows one calculation to serve both
+groups. The marked tests have two jobs. They remove every proper
+twisted datum and then distinguish the torus characters in the
+remaining trace. We treat these jobs separately.
+
+\subsection{The central extension}\label{enlarge}
+
+For \(Y=H,J\) identify the kernel of \(Y_{\rm sc}\to Y\) with
+\(\mu_3\). Put
+\[
+ X=X_Y=(Y_{\rm sc}\times\Gm)/\{(a',a'^{-1}):a'\in\mu_3\},
+ \qquad p_X:X\to Y,\qquad D_X([g,z])=z^3 .
+\]
+The kernel \(Z_1\) of \(p_X\) is a split torus of dimension one.
+The derived group is simply connected and \(D_X\) restricts to
+cubing on \(Z_1\). For \(H\) one may use the concrete model
+\(\{(g,t')\in\GL_9\times\Gm:\det g=(t')^3\}\), via
+\([g_0,z]\mapsto(zg_0,z^3)\). Dually \(\wh X\) has connected
+center, derived group \(\wh Y\) and quotient \(\wh Z_1\).
+
+Take \(R_X=\Res_{K/\Q} X_K\) with the cyclic shift. We also use
+\(R_G\) defined in the same way. A twisted dual element is a tuple
+followed by the shift. Conjugating successively puts the product
+\(s_0\) of its components in the first position and ones elsewhere.
+The centralizer identifies by first projection with
+\(C_{\wh X}(s_0)\). For the full norm datum \(s_0\) is central.
+In \(\wh Y\) a central element need not have a central ninth root.
+In \(\wh X\) it always does. Thus we can take a constant central tuple
+and remove it by the invariant center. The centralizer is diagonal
+with the direct Weil section, and its normalizer preserving the
+datum acts by inner automorphisms. Here a locally trivial central
+cocycle is trivializable by Shapiro and the character theorem for a
+split torus. This gives a unique full norm datum. For \(G\) the
+dual center is already trivial.
+
+\begin{lemma}\label{scalar}
+The coefficients of the full norm data for \(X\) and \(G\) are
+\(1/9\) and one, respectively.
+\end{lemma}
+\begin{proof}
+Use the first formula of \cite[\S5.1, p.~88]{MWVI}.
+For \(X\) both fixed dual centers are connected. The locally trivial
+kernels vanish by Shapiro and Hilbert 90. The shift fixes the rational
+split center and the intersection of the connected invariant center
+with the connected fixed torus is connected. The remaining denominator is
+\[
+      \left|\pi_0\left(
+       ((\C^\times)^9/\Delta\C^\times)^{C_9}
+                        \right)\right|=9 .
+\]
+Indeed the ratio of consecutive coordinates is a common ninth root
+of unity. This quotient is taken \emph{before} fixed points.
+We work modulo the positive real split center as in
+\sect{stabilization}. Its character is fixed at zero and norm
+transfer is already in the real convolution. There is no further
+index for this line. For a split one-dimensional torus the same
+factor converts the nine characters through \(K/\Q\) below to the
+single trivial character above. For \(G\) the central quotient is
+trivial as well.
+\end{proof}
+
+Lift the three test measures of \lrf{projection} to \(X\) by
+pulling back their finite characters and using hyperspecial probability
+at each translate. Reduction is surjective with split torus kernel,
+by the root groups and Hilbert 90. The three changes are exactly
+the rational changes on \(X\). Indeed, for \(w'=xwx^{-1}\),
+\[
+ \wh T_X^{w'}=\wh T_Y^{w'} Z(\wh X),\qquad
+ \pi_0(\wh T_X^{w'})=\wh T_Y^{w'}/Z(\wh Y).
+\]
+The first equality follows since the central torus maps onto
+\(\wh Z_1\) by the cube. The second group has order three and its
+dual is the subgroup of changes of \sect{two}. Equivalently,
+\(H^1(T_{X,w'})\) injects into \(H^1(T_{Y,w'})\) by the split
+kernel, and these are precisely the adjoint translates already
+constructed. The common finite inertia character is included by
+\(\wh Y\hookrightarrow\wh X\).
+
+\subsection{An orbital comparison before taking stable classes}\label{flags}
+
+Let \(A\) be the local field at a mark, \(B'/A\) unramified of
+degree nine, and \(\varphi\) arithmetic Frobenius on \(\breve A\),
+the completed maximal unramified extension. Its restriction to
+\(B'\) is the chosen generator at \emph{every} mark. In this
+subsection \(L'\) denotes \(X\) or \(G\). On a vertex quotient
+take the finite Shintani pullback of a class function, then inflate
+against the upper parahoric probability. On finite points this means
+evaluating the lower function at \(\varphi^9(y)y^{-1}\) for input
+\(y^{-1}\varphi(y)\). Lang's theorem gives the bijection of classes
+and identifies the centralizers \cite[\S8]{DM}.
+
+\begin{lemma}\label{localmatch}
+The average of these upper tests over the three changes on \(X\),
+or all nine changes on \(G\), transfers to the lower average for
+the full norm datum. All its proper twisted transfers vanish.
+The stable trace of the lower average is its ordinary cuspidal trace.
+\end{lemma}
+
+\begin{proof}
+First we compare individual orbital integrals. For a bounded regular
+semisimple element \(\gamma\) over \(A\) solve
+\[
+       \varphi^9(x')=\gamma x',\qquad
+       \delta=(x')^{-1}\varphi(x')\in L'(B').
+\]
+This is Lang lifting at a fixed vertex. For \(X\) boundedness gives
+valuation zero under \(D_X\), hence trivial component in the extended
+affine Weyl group modulo the affine group, since the derived group
+is simply connected. For \(G\) there is no component. The action
+preserves types, so a bounded subgroup considered here fixes a
+vertex in the semisimple building. Conversely a contributing twisted
+element can be conjugated into a parahoric and the reverse Lang
+equation solved there. The choices differ by right \(L'(B')\) or
+left \(L'(A)\), respectively. This gives the same class correspondence
+for every vertex.
+
+Let \(P\) denote the vertex parahoric over \(\breve A\). On
+\(L'(\breve A)/P\), multiplication by \(x'\) identifies
+\[
+ \{C:\varphi^9 C=C,\ \delta\varphi C=C\}
+       \longleftrightarrow
+ \{D':\varphi D'=D',\ \gamma D'=D'\}.
+\]
+Indeed both equations follow by substitution. Take rational coset
+representatives \(h,g\) by Lang lifting. Then \(z=g^{-1}x'h\in P\)
+satisfies
+\[
+ z^{-1}\varphi z=h^{-1}\delta\varphi(h),\qquad
+ \varphi^9(z)z^{-1}=g^{-1}\gamma g .
+\]
+The two test values agree on reduction. The bijection intertwines
+centralizer actions, so summing over centralizer orbits with inverse
+stabilizer volumes gives equality of the raw orbital integrals.
+This proves full norm matching by \sect{measures}.
+
+For proper data we need the weights of rational classes within a
+stable class. We give the cocycle check because a stable equality
+would lose precisely this information. In its centralizing torus
+write \(\gamma=\gamma_0\gamma_+\) with finite prime-to-\(p\) and
+pro-\(p\) parts. Put \(a_+=\gamma_+^{1/9}\) in the latter group.
+Solve \(\varphi^9 x=\gamma_0 x\) as before. This time \(x\) belongs
+to a finite unramified extension, since \(\gamma_0\) has finite
+order. We may represent the twisted class by \(x^{-1}a_+\varphi x\).
+Indeed solve \(\varphi(y)=a_+y\) in the connected torus parahoric
+and take \(x'=yx\). The pro-\(p\) part lies there since torsion in
+the inertia coinvariants is killed by the inertia image order,
+which divides the Weyl order and is prime to \(p\).
+Equivalently, solve by successive additive Lang equations on the
+congruence subgroup over a splitting field, take the inertia norm
+and then the unique root of that prime-to-\(p\) degree.
+
+For \(\gamma'=g\gamma g^{-1}\) stably conjugate, use the
+corresponding solution \(x_1\). In the nine factors over an algebraic
+closure a conjugator is
+\[
+             z_i=(\varphi^i x_1)^{-1}g\varphi^i x,\qquad 0\le i<9 .
+\]
+At the wrap the relation \(g\gamma_0g^{-1}=\gamma'_0\) gives the
+same formula. The centralizer identification sends \(t'\) to
+\(((\varphi^i x)^{-1}t'\varphi^i x)_i\). For a Galois element
+\(\eta\), its permutation of factors cancels the shift of the
+powers of Frobenius up to the wrap, which is central on this torus.
+Consequently \(z^{-1}\eta(z)\) corresponds to \(g^{-1}\eta(g)\).
+Every class in a bounded stable class is bounded. The relative
+transfer character on these classes is therefore given by the
+product \(s_0\) of the dual components, by restriction to the
+diagonal torus \cite[Appendix A.1]{KottAppendix}, \cite[\S5.6]{KS}.
+
+To apply ordinary transfer one must allow disconnected centralizers
+in \(\wh X\). In the representative \((s_0,1,\ldots,1)\rtimes\tau\),
+divide a Weil lift by the corresponding power of this twisted
+element to remove its permutation part. Its first coordinate then
+lies in \(C_{\wh X}(s_0)\). The ambiguity is a power of \(s_0\)
+in the identity component. Since the twisted element acts trivially
+on its centralizer, the component actions compose. They give the
+ordinary endoscopic extension by \(C_{\wh X}(s_0)^\circ\) and
+the same relative character. The identical description holds for
+\(\wh G\). The remaining factor is common on the stable class.
+
+Now apply \cite[Theorem~2.2.5]{KV} to this ordinary weighted sum.
+Ramified data give zero. A proper unramified match transports a
+noncentral \(s_0\) to a fixed torus element. The connected fixed
+part is central, so it pairs nontrivially with the changes. Their
+average gives zero. Applying the same argument to ordinary
+stabilization downstairs leaves the identity datum, and the mark
+kills proper induction. This proves the last assertion.
+\end{proof}
+
+\subsection{Which finite principal series survives?}\label{finite}
+
+The orbital argument tells us what the twisted test transfers to.
+We now compute its trace upstairs. We need an odd power of Frobenius.
+The split power displayed in Digne--Michel \cite[\S10.6, p.~154]{DM}
+is \(F_0^{2m}\). We give the fixed-point calculation for the
+power nine to specify both the character and the sign.
+
+Let \(L'\) now denote a split finite reductive quotient used at a
+mark, with Frobenius \(\varphi\), upper Frobenius \(\varphi'=\varphi^9\)
+and upper field size \(Q=q^9\). Write \(w'\) for the Weyl element
+of its marked torus, \(P=w'\varphi\) on the split torus \(T\),
+and \(\theta\) for the character of \(T^P\).
+Set
+\[
+   N_P(\tau)=\prod_{i=0}^8P^i(\tau),\qquad
+   \beta=\theta\circ N_P\quad\text{on } T^{\varphi'} .
+\]
+The norm maps onto \(T^P\). Given \(a'\in T^P\), solve
+\(c/\varphi'(c)=a'\) by Lang. Then \(c/P(c)\) is
+\(\varphi'\)-fixed and has norm \(a'\). Also
+\(\ker N_P=(1-P)T^{\varphi'}\), by counting. This proves the
+factorization used in \sect{markings}. Throughout \(\beta\) has
+order prime to six, is Weyl regular and is nontrivial on all
+coroots. The last two assertions hold even in the ambient root
+system by \sect{roots}.
+
+Use left translation in the finite principal series \(I_f(\beta)\),
+with right transformation \(f(xtu)=\beta(t)^{-1}f(x)\) for
+\(u\in U\), the positive unipotent group. Define
+\[
+  \Sigma f(x)=f(\varphi^{-1}x),\quad
+  (M_{w'}f)(xU)=\sum_{zU:\ x^{-1}z\in U\dot w' U} f(zU),\quad
+  A_f=Q^{-\ell(w')/2}M_{w'}\Sigma .
+\]
+The sum is on upper rational points. Length is in this quotient.
+
+\begin{lemma}\label{finitelemma}
+The operator \(A_f\) implements \(\varphi\) unitarily, \(A_f^9=1\),
+and for \(\delta=y^{-1}\varphi(y)\) fixed by \(\varphi'\) and
+\(\gamma=\varphi'(y)y^{-1}\) one has
+\[
+       \tr(I_f(\beta)(\delta)A_f)=R_{T_{w'}}^\theta(\gamma).
+\]
+\end{lemma}
+\begin{proof}
+In a reduced product of simple sums the open root-cell coordinates
+are unique, giving the braid relations. In the square of a simple
+sum the \(Q\) diagonal terms have torus sign \(\alpha^\vee(-1)\),
+trivial on this character. The other terms cancel by summing the
+nontrivial coroot character over the multiplicative group.
+Thus the normalized simple maps have square one on the direct
+sum of the Weyl translates, and their inverses are their adjoints.
+Field pullback commutes with the sums. As \(\beta\circ P=\beta\)
+and \((w')^9=1\), the operator returns to the chosen summand
+and has ninth power one.
+
+A diagonal contribution on the flag \(xB\) requires
+\(x^{-1}\delta\varphi(x)\in U\tau\dot w'U\). The contributing coset
+is \(\varphi(x)(w')^{-1}(\tau^{-1})U\). The inverse field pullback
+and right covariance give weight \(\beta(\tau)\).
+Passing from \(xB\) to \(xU\) gives, before the factor
+\(Q^{-\ell(w')/2}\),
+\begin{equation}\label{countflags}
+ \frac{1}{|T^{\varphi'}|}\sum_{\tau\in T^{\varphi'}}
+ \theta(N_P\tau)\,
+ \#\{xU\in(L'/U)^{\varphi'}:
+              x^{-1}\delta\varphi(x)\in U\tau\dot w' U\}.
+\end{equation}
+Solve \(c/P(c)=\tau\). The map \(xU\mapsto gU=yxcU\)
+identifies this set with
+\[
+ \{gU:g^{-1}\varphi(g)\in U\dot w'U,\quad
+                 \varphi'(gU)=\gamma g(N_P\tau)^{-1}U\}.
+\]
+Indeed \(c/\varphi'(c)=N_P\tau\) gives the second equation and
+the first follows by moving \(c\) past the Weyl representative.
+Both computations reverse.
+
+These are fixed points on the Deligne--Lusztig cover for the
+composition of \(\varphi'\) with left \(\gamma^{-1}\) and right
+\(N_P\tau\). Apply the Frobenius trace formula. Since the norm has
+equal fibers, \eqref{countflags} projects to the right pullback
+eigenspace of character \(\theta^{-1}\) with left action by inverse
+pullback. This is the convention giving \(I_f(\theta)\) for
+\(w'=1\). By \cite[Theorem~9.7 and Corollary~9.9]{DL}, using
+\(q>30\) and nonsingularity, its compactly supported cohomology is
+concentrated in degree \(\ell(w')\). This is even since \(w'\) has
+odd order. General position gives one irreducible, so \(\varphi'\),
+which commutes with both actions, contributes a scalar. Thus the
+claimed trace identity holds up to a constant \(c_0\). It has
+modulus one by finite character orthogonality and the isometry
+of the class correspondence.
+
+At \(\delta=1\) the trace belongs to \(\Q(\mu_n)\) by the matrix
+formula, and to \(\Q(\mu_9)\) by the power identity. Hence it is
+rational and \(c_0=\pm1\). For a rational regular unipotent \(u\)
+the norm is geometrically conjugate to \(u^9\), still regular since
+\(p\nmid9\). Its Deligne--Lusztig value is one
+\cite[Theorem~9.16]{DL}. The operator \(I_f(\beta)(u)A_f\) has
+finite order and its ninth power is \(I_f(\beta)(u^9)\).
+Reducing the eigenvalue sum modulo a prime above three gives
+\(c_0^9\equiv\tr I_f(\beta)(u^9)=1\), the last equality by the
+unique fixed flag and trivial diagonal. This fixes the sign.
+\end{proof}
+
+For the conjugate test, twisted character orthogonality now selects
+just this finite principal series. On its isotypic space the
+integral of the conjugate twisted character acts on the finite
+factor by \(A_f^{-1}/\dim I_f(\beta)\). Taking the twisted trace
+therefore reads the trace on the multiplicity space relative to
+\(A_f\). At a hyperspecial vertex the pro-unipotent invariants in
+a local principal series are exactly the corresponding finite
+induction by Iwasawa decomposition. An adjoint torus translate
+preserves its angular character, though it can change the scalar
+of the intertwiner. In particular a compatible irreducible finite
+type contributes at most one in modulus to a unitary twisted trace.
+
+\section{Determining all differences of multiplicities}\label{bound}
+
+\subsection{A lower bound from three lifts}
+
+Fix a nontrivial tuple of common type \(Y\). On \(X=X_Y\) use the
+lifted mean at each mark, with the inertia transported according
+to that entry of the tuple. Compare over \(K/\Q\) by \eqref{stab}.
+At the marks use the Shintani pullbacks. At \(37\) use the upper
+test of \lrf{ramlemma} with trivial angular character and take the
+constant coefficient divided by \(|W_Y|\). This uses all nine
+lattice directions, eight root directions and one central direction.
+At the real places take spherical type and parameter zero.
+
+At ordinary places keep all upper systems with classes in
+\(\wh Y\subset\wh X\) whose images in \(\wh G\) are the restrictions
+of \(R\). In other words the image at a place over \(p\) must be
+\([R(\Frob_p)^{f_p}]\). Let \(D_X^{\rm tr}\) be the resulting
+\emph{lower} ordinary trace, with every preimage and the full
+norm condition at \(37\), before multiplication by \(\iota\).
+By Lemmas \ref{scalar} and \ref{localmatch} the twisted discrete
+trace upstairs equals \(D_X^{\rm tr}/9\). The latter is nonnegative
+because the lower tests count cuspidal types and Jacquet
+multiplicities.
+
+We claim
+\begin{equation}\label{lower}
+     \sum_\lambda\wh m_\lambda(\boldsymbol\kappa)
+       =\sum_\lambda\frac{T_{Y,\lambda}(\boldsymbol\kappa)}{3C_\lambda}
+       \ \le\ \frac{D_X^{\rm tr}}9 .
+\end{equation}
+Pull back cusps from \(Y\) to \(X\). The map is onto on rational and
+adelic points by Hilbert 90, and the kernel quotient is compact
+modulo the positive real center. The unipotent constant terms agree.
+Thus every copy injects. At \(37\) the unipotent radicals agree,
+and the full sum over the norm-trivial angular characters counts
+its exponent orbit with weight
+\((|W_Y|/e_0)m'/|W_Y|=m'/e_0\), just \eqref{fraction}.
+Distinct lower \(G\)-systems used here are disjoint by their good
+images or their \(37\)-orbits.
+
+Now take a primitive Hecke character \(\eta\) through \(K/\Q\).
+Twist each pullback by \(\eta^j\circ D_X\) for \(j=0,1,2\).
+Their restrictions \(\eta^{3j}\) to \(Z_1\) are distinct. The
+twists are unramified at the marks, preserve the complete sum at
+\(37\) with its norm uniformizer, and disappear after powering at
+the ordinary places. Their real characters are trivial. We have
+therefore found three disjoint lifts with identical weights, proving
+\eqref{lower}. The three lifts
+compensate for the change from \(1/3\) in
+\eqref{positive} to \(1/9\) in the cyclic comparison.
+
+\subsection{An upper bound from a single orbit}\label{orbit}
+
+We compute the same expression from above. First the central
+character on \(Z_1\) of any inducing datum is trivial at almost
+all places since the prescribed dual classes lie in \(\wh Y\).
+Hence it is trivial globally by weak approximation. Cusps in the
+inducing Levi descend modulo \(Z_1\), again by Hilbert 90. Their
+classes are compact almost everywhere and equal to one at primes
+split in \(F/K\), by the dual inclusion into \(\wh G\).
+
+For \(H\), every nonempty root support has a linear factor, and
+the Rankin--Selberg argument in \prf{obstruct} applies even to
+the whole group. For \(J\), if any root of the \(A_2\) factor is
+present the same argument applies with rank two or three on the
+linear group. Otherwise the Levi is a Levi of \(G\). Indeed the
+centralizer of the connected \(A_2\) torus in \(G\) has just the
+\(E_6\) roots described in \sect{roots} and the full torus.
+Apply \prf{obstruct} in this case. Thus only toral terms of
+\eqref{weyl} can remain.
+
+Any such Hecke character of the split torus has \(n\)-th power
+trivial at almost all places, hence everywhere. It factors through
+\(N\), since it is trivial at almost all split primes of \(F/K\)
+and we can apply Chebotarev to the compositum of the finite
+abelian extensions in question. Its value on \(u\) must be
+\(x(t)\) for some \(x\in W_G\), by considering primes of Frobenius
+\(u\). The \(W_Y\)-orbit is invariant under the field action if
+and only if
+\[
+                  xwx^{-1}\in W_Y ,
+\]
+since \(t\) has trivial stabilizer. Equivalently,
+\(x^{-1}\epsilon_Y\in\wh T^w\). Thus returning orbits correspond
+bijectively to the six or two characters of the indicated type.
+Each orbit has \(|W_Y|\) members, with a unique returning Weyl
+element per member. On the quotient by the central direction this
+element acts as a conjugate of \(w\) or its inverse, so its
+determinant factor in \eqref{weyl} is \(1/9\).
+
+For clarity, all the finite local toral inductions in this calculation
+are irreducible. The cyclic image has order prime to three. Lift
+a generator through the simply connected covering of \(\wh Y\)
+with unchanged order. This lift is unique among lifts of that
+order, since the kernel has order three. The connected centralizer
+upstairs therefore maps onto the full centralizer. Adding the
+connected center of \(\wh X\) preserves connectedness. Apply the
+unitary criterion as in \sect{ordinary}. At the real places only
+the spherical line is used.
+
+At a mark with entry \(\kappa_i\), \lrf{finitelemma} selects the
+finite principal series whose angular orbit is obtained by
+transporting the defining inertia by \(x_i\) with
+\(x_i^{-1}\epsilon_Y=\kappa_i\). The character on units sees
+the generator \(u\) because inertia is full. If the orbit
+represented by \(x\) contributes there, then \(x(t)\) and
+\(x_i(t)\) are \(W_Y\)-conjugate. Regularity in \(G\) forces
+\(W_Yx=W_Yx_i\). This applies to each hyperspecial translate
+because adjoint torus translation transports the Borel and fixes
+the split torus. Consequently
+\[
+                 x^{-1}\epsilon_Y=\kappa_i\quad\text{for every }i .
+\]
+This is where the common orientation at the marks is used.
+It leaves one possible orbit when all the frequencies agree,
+and none otherwise.
+
+The global standard intertwiner is unitary at the unitary point
+\cite[Theorem~7.2]{Arthur}. Relative to local unitary
+intertwiners it contributes a scalar of modulus one on the
+spherical real part. Each marked trace has modulus at most one
+by the end of \sect{finite}. At \(37\) the torus character is
+trivial and the divided Iwahori trace has modulus one. All
+remaining tests use spherical lines. The reciprocal Weyl order
+in \eqref{weyl} cancels the number of orbit members. Therefore
+\[
+       0\le D_X^{\rm tr}/9
+       \le \tfrac19\one_{\{\kappa_1=\cdots=\kappa_k\}} .
+\]
+Together with \eqref{lower} and \lrf{projection} this proves
+\eqref{goal}.
+
+\subsection{One nonzero linear contribution}\label{witness}
+
+For \(\lambda_0\) we show
+\(\wh m_{\lambda_0}(a,\ldots,a)>0\).
+By \eqref{positive} we need a single cusp on \(H\) with a nonzero
+local contribution at every place. In the three-term mean at each
+mark it suffices to use the reference term.
+
+Let \(\chi\) be the Hecke character of \(K\) through \(N\)
+sending \(u\) to \(\zeta_n\). By cyclic automorphic induction
+\cite{AC}, \cite[Theorems~1--5]{Hen},
+\(\Pi=\operatorname{AI}_{K/\Q}\chi\) is a cusp on \(\GL_9\) because the orbit
+has size nine. Its determinant is trivial by \eqref{tw} and the
+even permutation. It thus gives a cusp on \(P=\PGL_9\).
+At ordinary primes the projected Satake classes have the required
+images, and infinity is split with trivial characters.
+At \(37\) the full list of angular characters is the permutation
+spectrum of the cyclic group, with trivial value on the norm
+uniformizer. The Jacquet module has an exponent mapping to the
+required one on the common torus. We can choose its order in
+the orbit, since all Weyl translates occur.
+
+At a mark the inducing extension is unramified and the character
+has regular residue orbit. The level-zero correspondence
+\cite[Theorem~2]{BH}, \cite[Proposition~4.3]{Yang} gives the finite
+cuspidal type with this orbit, since its correction is unramified.
+For the compatibility with the reference type, both cubes and
+ninth powers are automorphisms on units since \(p\equiv2\bmod3\).
+Thus \(\GL_9(\Z_p)=\Z_p^\times\SL_9(\Z_p)\) and the central
+coverings induce isomorphisms on the finite special and projective
+groups in question. Under such a covering a lift in the
+Deligne--Lusztig variety satisfies the defining Lang condition up
+to a central element. There is a unique correction in the kernel,
+since \(z\mapsto z^{-1}\varphi(z)\) is bijective there. This
+identifies the finite types, with scalar units acting trivially.
+In Green's parametrization the label is the same Frobenius orbit.
+Indeed on regular elliptic elements both descriptions give its
+orbit sum \cite[Theorem~4.2]{DL}. Two distinct regular orbits
+would give a difference of squared norm \(18(p^9-1)\) for counting
+measure on \(\F_{p^9}^{\times}\). The exceptional subfield
+\(\F_{p^3}\) could account for at most \(324(p^3-1)\).
+See also \cite[\S7.2]{E6}.
+
+There is a global issue with restricting the chosen vectors to
+\(H\). The image of \(H(\A_\Q)\) in \(P(\A_\Q)\) consists of
+projective matrices with locally cubic determinant. Take level
+\(V\) on \(P\) given by the reference pro-unipotent kernels at
+the marks, the pro-unipotent Iwahori at \(37\), ordinary hyperspecials
+and the real maximal compact. Determinant divides the quotient
+into three parts, indexed by
+\[
+ \A_\Q^\times/(\Q^\times\A_\Q^{\times3}\det V)
+       \simeq \Z_{37}^\times/(\Z_{37}^\times)^3 .
+\]
+Indeed clear valuations rationally. All ordinary unit determinants
+are available and the marked units are cubes. The principal units
+at \(37\) are cubes as well. A remaining rational multiplier has
+all valuations divisible by three and is itself a cube.
+
+Choose a nonzero vector in the indicated type spaces and the
+generalized exponent space at \(37\), using \lrf{jacquet}.
+It has a nonzero value on one part of this quotient. Right
+translation by a suitable diagonal unit at \(37\) moves this to
+the identity part. Such translations normalize the level and
+commute with the compact torus projections and the translations
+\eqref{translation}. Restrict the resulting function to \(H\).
+It is nonzero since each point of the identity part has a representative
+in the image. Cuspidality persists because the unipotent radicals
+identify.
+
+For the local conditions under restriction, at ordinary primes
+restriction of the spherical induction gives the restriction of
+its torus parameter. Concretely the extra compact cosets have
+diagonal unit representatives commuting with the Cartan element.
+Thus each right coset in a Cartan double coset from \(H\) has
+a representative in the image and the normalized coset actions
+agree. At \(37\) the pro-unipotent subgroups identify up to the
+central kernel, and the normalized translations for cocharacters
+of \(H\) act by the corresponding translations before restriction.
+This preserves the required exponent on a nonzero image. Projecting
+onto the cuspidal summands now gives a positive contribution to
+\(T_{H,\lambda_0}\). This proves positivity without a multiplicity formula for
+restriction.
+
+\subsection{The congruence}\label{congruence}
+
+By \eqref{positive} and \eqref{goal} every individual Fourier
+coefficient off the diagonal vanishes. The annihilator of the
+diagonal is the kernel of the sum map \(D^k\to D\). Thus
+\(m_\lambda(\mathbf d)=M_\lambda(\sum_i d_i)\) for an integer-valued
+function on \(D\). For \(\kappa\ne1\),
+\[
+  B_{\lambda,\kappa}:=\sum_{d\in D}M_\lambda(d)\langle d,\kappa\rangle
+    =9\wh m_\lambda(\kappa,\ldots,\kappa)\in[0,1]\cap\Z[\zeta_3].
+\]
+Each of these values is zero or one. Their reductions modulo
+\(1-\zeta_3\) all equal the table total in \(\F_3\).
+By \sect{witness} one of them for \(\lambda_0\) is one. Hence
+all eight are one. This exhausts the bound in \eqref{goal} for
+each diagonal, so every other system has all eight coefficients zero.
+
+The point mass at zero has all eight coefficients one. Subtracting
+it from \(M_{\lambda_0}\) leaves a constant, necessarily a
+nonnegative integer by evaluation away from zero. This proves
+\thf{main}. For the next comparison we record the average over
+all the systems, including the companions that have the same
+powers over \(K\). It is
+\begin{equation}\label{mass}
+    \sum_\lambda 9^{-k}\sum_{\mathbf d}m_\lambda(\mathbf d)
+           =\frac19+s+\sum_{\lambda\ne\lambda_0}s_\lambda ,
+    \qquad M_\lambda\equiv s_\lambda\in\Z_{\ge0}
+                       \quad(\lambda\ne\lambda_0).
+\end{equation}
+
+\section{The possible excess over the degree-nine field}\label{degree9}
+
+We now put an equal weight on every entry. Apply the cyclic
+comparison to \(G\) itself over \(K/\Q\), using the average of
+the nine Shintani pullbacks at each mark. At \(37\) take the
+upper Iwahori translation and the constant coefficient divided by
+\(|W_G|\). Elsewhere require the upper classes of the restricted
+parameter and the spherical real condition. By Lemmas
+\ref{scalar}, \ref{localmatch} and \ref{ramlemma}, the twisted
+discrete trace equals the left side of \eqref{mass}. There is no
+central extension or factor \(1/9\) in this equality.
+
+To interpret the trace we must show that the local average
+upstairs keeps a \emph{single} principal series. The finite
+character only determines the restriction of its inducing
+character to units. The nine vertices distinguish the possible
+values on a uniformizer.
+
+\subsection{The value at a vertex}\label{vertex}
+
+At a mark let \(B'/A\), \(\varphi\) be as in \sect{flags}, with
+upper cardinality \(Q\). Keep the uniformizer \(\varpi\) of \(A\)
+and write \(\beta\) for the upper angular character of \sect{finite}.
+For \(z\in\wh T^w\) extend it to \(\chi_z\) by putting \(z\)
+on the uniformizer lattice. Let \(I_z\) be normalized induction.
+Write \(\wt f_d\) for the twisted test from the vertex \(v\)
+of \sect{markings}.
+
+\begin{lemma}\label{vertexlemma}
+Every field-invariant irreducible contributing to a marked test
+is an \(I_z\). For a single unitary field operator \(A_z\) on \(I_z\)
+of ninth power one, independent of the vertex, one has
+\[
+                   \tr\big(I_z(\wt f_d) A_z\big)=z(d).
+\]
+Thus averaging over \(D\) has trace one for the trivial \(z\)
+and zero otherwise.
+\end{lemma}
+\begin{proof}
+By \lrf{finitelemma} a contributor has the finite principal-series
+type on its \(P_v^+\)-invariants. In particular it has pro-unipotent
+Iwahori invariants with weight \(\beta\), using the alcove at \(v\)
+given by the positive integral roots. By the Jacquet isomorphism
+in \lrf{jacquet} its support contains an extension of \(\beta\).
+Field transport on \(\beta\) is \(w\) up to the action convention,
+and this Weyl identification is unique by regularity. The field
+fixes \(\varpi\), so the unramified part is fixed by \(w\). The
+nine possibilities are unitary and the inductions are irreducible
+by the trivial stabilizer.
+
+Use functions with
+\(f(xtu)=\delta_B(t)^{-1/2}\chi_z(t)^{-1} f(x)\)
+and left translation. With \(\bar U\) opposite to \(U\) put
+\(U_w=U\cap{}^w\bar U\). Use the field operator
+\begin{equation}\label{Afield}
+ A_z f(x)=Q^{\ell(w)/2}\int_{U_w(B')}
+                   (\Sigma f)(xu\dot w)\,du,\qquad
+ \Sigma f(x)=f(\varphi^{-1}x).
+\end{equation}
+The integral is the continued standard intertwiner. There is no
+singularity here. In each rank-one integral of a reduced expression
+the tail on sufficiently large shells integrates a nontrivial
+character on units against a function constant near the limiting
+flag, so vanishes. One can also deform the individual exponents
+from the convergence chamber. The power of \(Q\) in \eqref{Afield}
+is positive because integral root groups have volume one. In the
+finite sum of \sect{finite} each point had counting mass one.
+
+On \(P_v^+\)-invariants the decomposition by
+\(P_v\backslash G(B')/B(B')\) gives finite principal series
+indexed by \(W_{L_v}\backslash W_G\). Indeed start with the
+Iwahori double cosets, indexed by \(W_G\) since the split torus
+on the right absorbs translations. The vertex reflections combine
+them into the indicated left cosets. On each piece restriction
+to \(P_v\) gives induction from the reduced Borel with the
+transported character, by root subgroup reduction. Regularity
+makes these finite constituents distinct. Only the copy on
+\(P_v B\) is selected. On it the operator is a scalar multiple
+of \(A_f\) for the quotient.
+
+To compute the scalar take the finite Bruhat vector equal to one
+on \(U_v\dot w_v U_v\), with \(U_v\) the positive quotient
+unipotent. Extend it with Borel covariance, supported on
+\(I_v n_v B\) for the adjacent Iwahori \(I_v\). Evaluate
+\eqref{Afield} at one. The support condition on \(u\) is
+\(u\in I_v\,{}^wB\), hence \(u\in I_v\cap U_w\) by factorization
+of \(I_v\) relative to \({}^wB\) and uniqueness in the open cell.
+Its reduction acts on the left by a positive unipotent. Replacing
+\(\dot w\) by \(n_v\) gives the right covariance factor
+\[
+   \delta_B^{1/2}(\varpi^{w^{-1}d})z(w^{-1}d)
+       =Q^{-\langle\rho,v-w^{-1}v\rangle}z(d).
+\]
+All signs of Chevalley representatives are invisible to \(\beta\).
+For \(\Phi(w)=\{\alpha>0:w^{-1}\alpha<0\}\), the volume is
+\(Q^{-\sum_{\Phi(w)}\lceil-\alpha(v)\rceil}\).
+Since \(\rho-w\rho=\sum_{\Phi(w)}\alpha\), the net exponent is
+\begin{equation}\label{frac}
+        \frac{\ell(w)}2-\sum_{\Phi(w)}\{\alpha(v)\}
+                  =\frac{\ell_v(w)}2 ,
+\end{equation}
+where braces denote fractional part and \(\ell_v\) counts integral
+inversions. Indeed \(wv-v\in L\). The sum of fractional parts
+over all positive roots is therefore the same for \(v\) and \(wv\).
+Cancelling the common positive roots leaves equal sums of
+\(\{\alpha(v)\}\) and \(\{-\alpha(v)\}\) on the inversions.
+Together these count the nonintegral inversions.
+
+The finite normalized operator on this vector has value
+\(Q^{\ell_v(w)/2}\) at one by counting its cell. The ratio is
+\(z(d)\), as asserted. At zero the ratio is one. By irreducibility
+the ninth power and the product with the adjoint are scalars,
+hence both the identity by restriction at zero. Twisted character
+orthogonality now gives the trace. Finally the \(z\)'s are exactly
+the characters of \(D\).
+\end{proof}
+
+The surviving unramified part is the one in \(\chi_T\).
+A uniformizer from the base is fixed under the local field action,
+so its value in the inertia quotient is fixed by the \(h\)-power
+action and hence trivial. The length identity \eqref{frac} is
+checked at the nine vertices for all six generating powers in
+\texttt{checks/vertices.py}.
+
+\subsection{Separating the cuspidal contribution}\label{recover}
+
+By \prf{obstruct} with \(F/K\), the proper inducing supports of
+the upper trace are toral. The argument of \sect{orbit} with the
+full Weyl group leaves a single free orbit, that of \(\chi_T\).
+Each return has determinant factor \(1/9\). The reciprocal Weyl
+factor averages over the orbit. All the selected local traces
+have modulus one in their chosen normalizations. Thus the total
+toral contribution is \(\epsilon/9\), with
+\(|\epsilon|\le1\).
+
+On the cuspidal spectrum a cycle of inequivalent representations
+has trace zero. For a returning representation the preceding lemma
+at every mark forces the prescribed local components. At \(37\)
+the upper constant coefficient selects the full trivial-parameter
+induction and the field action fixes its Iwahori flag basis. At all
+other finite places the spherical data are fixed. Thus the surviving
+cuspidal trace is on precisely \(U_1\). Remove from the field action
+the local operators of \lrf{vertexlemma}, the natural action at
+\(37\), and the transports preserving the spherical vectors
+elsewhere, including the real permutations. Their product has ninth
+power one. Denote the remaining operator on \(U_1\) by \(A\).
+It satisfies \(A^9=1\). By \eqref{mass},
+\begin{equation}\label{trace1}
+     \tfrac19+s+\sum_{\lambda\ne\lambda_0}s_\lambda
+        =\tr(A\mid U_1)+\tfrac{\epsilon}9 .
+\end{equation}
+Taking absolute values already gives \(\dim U_1\ge s\).
+
+In fact \(U_1\) has at least \(s\) invariant vectors for this
+normalization. The scalar of each toral return after the same
+local identifications is a ninth root of unity. Indeed nine
+applications give the identity by the global intertwining
+cocycle \cite[Theorem~7.2(a), (7.4)]{Arthur}, covariance under the
+field automorphism, and triviality of rational torus changes of
+representative. Thus every conjugate of their mean \(\epsilon\)
+has modulus at most one. By \eqref{trace1},
+\((\epsilon-1)/9\in\Z[\zeta_9]\), with every conjugate of modulus
+at most \(2/9\). Taking its norm gives \(\epsilon=1\).
+Writing \(S=s+\sum_{\lambda\ne\lambda_0}s_\lambda\), we have
+\(\tr A=S\). If \(a_j\) is the multiplicity of \(\zeta_9^j\),
+then \(\sum a_j X^j-S\) is divisible by \(X^6+X^3+1\).
+Hence \(a_0-S=a_3=a_6\), proving the assertion.
+
+\section{Comparison after the marked types disappear}\label{secondcyc}
+
+Over \(K\) all the local components in question are principal series.
+An average killing the proper endoscopic terms, as in
+\lrf{localmatch}, is no longer available. We exploit instead the
+fact that \(n\) is prime to \(30\). This condition allows us to
+pair every elliptic datum in the cyclic problem with a datum in
+the ordinary problem, with the same coefficient and the same stable
+trace. The prime seven dividing the Weyl order is allowed.
+
+\subsection{Matching the whole endoscopic side}\label{alldata}
+
+Let \(E/D'\) be a cyclic extension of totally real fields of
+degree \(c\) prime to \(30\), totally tamely ramified at its
+ramified finite primes. Write \(\tau\) for a generator.
+
+\begin{proposition}\label{secondcompare}
+Compare the twisted discrete distribution for
+\(\Res_{E/D'}G_E\rtimes\tau\) with the ordinary discrete distribution
+for \(G_{D'}\). Use spherical zero parameter at infinity and a
+specified field-invariant spherical system outside ramification.
+At each ramified prime use the twisted translations of \lrf{ramlemma},
+allowing sums of the indicated unit characters. On the ordinary
+side use their full norm transfers and sum over all preimages of
+the spherical system. The two distributions agree, including after
+constant coefficient extraction.
+\end{proposition}
+
+\begin{proof}
+Write a defining twisted element as a tuple followed by the shift
+and let \(s_0\) be the ordered product, up to conjugacy.
+Projection identifies its centralizer with \(C_{\wh G}(s_0)\).
+The latter is connected. The dual ambient center is trivial. As in
+the Weil lift calculation of \sect{flags}, after removing a shift
+power the lift acts by an element of this centralizer. Thus the
+action on its center is trivial. Ellipticity is equivalent to
+finiteness of that center, or to full rank of the roots trivial
+on \(s_0\). The connected centralizer together with the specified
+Weil cosets determines the datum.
+
+Represent \(s_0\) in the closed fundamental alcove. This is
+possible since it lies in the finite center of its centralizer.
+The affine walls through the point span its trivial-root subsystem.
+Full rank therefore puts it at a vertex. The origin gives one and
+the other vertices have orders dividing the respective highest-root
+coefficients
+\[
+                         2,3,4,6,5,4,3,2
+\]
+in the numbering of \sect{levi}, since the coweight lattice is
+the coroot lattice. In particular there is a unique \(t_0\) in
+\(\langle s_0\rangle\) with \(t_0^c=s_0\), and
+\(C_{\wh G}(t_0)=C_{\wh G}(s_0)\).
+
+Conjugate the twisted element to \(\Delta(t_0)\rtimes\tau\)
+by successive powers of \(t_0\), central in the common centralizer.
+All field permutations commute with this representative, and the
+diagonal embedding with direct Weil section is available. Pair it
+with the ordinary datum labelled by the \emph{product} \(s_0\),
+as in \cite[Appendix A.1.3--4]{KottAppendix}. This is a bijection.
+An equivalence conjugates products and conversely a conjugator of
+the products conjugates the chosen roots. The same argument identifies
+the self-equivalences modulo inner automorphisms. The two
+coefficients in \cite[\S5.1]{MWVI} agree because the ambient centers
+and split central spaces vanish and the receiving group is identical.
+
+We check the test functions for each paired datum, say of group \(Y'\).
+\begin{itemize}
+\item At ordinary primes the two Satake operations commute. At a
+prime of residue degree \(f\), restriction along the diagonal
+embedding uses the product around a cycle. This is ordinary dual
+inclusion followed by the \(f\)-th power. Each lower \(Y'\)-system
+has one image in \(G\), so summing over all preimages on \(G\)
+counts it once, even when several preimages have the same power.
+The same assertion applies to systems occurring only on the
+endoscopic side of \eqref{stab}.
+\item At a real place the cycle splits. Conjugating the constant
+tuple back to \((s_0,1,\ldots,1)\) fixes the diagonal centralizer
+and commutes with the local Weil action. Convolution leaves
+ordinary transfer for \(s_0\). No comparison of the real factors
+for two different labels is needed.
+\item At a ramified place the translation forces the norm
+centralizer to be split and regular. The extra pairing in cyclic
+transfer is one. In the notation of \cite[Appendix A.1.6--10]{KottAppendix}
+the invariant for a split norm pair can be represented by
+\((1,\delta)\) with \(\delta\) in the split torus upstairs.
+The direct section and constant representative give
+\((1,\Delta(t_0))\) on the dual side. Its component in the fixed
+split dual torus is trivial because that torus is connected.
+Equivalently the conjugating cocycle is trivial and the section has
+trivial character. This remains one in the corrected pairing
+\cite[\S5.6]{KS}. The discriminants and transported densities
+therefore give exactly \lrf{ramlemma} followed by the ordinary
+chamber sum with the \(Y'\)-lengths.
+\end{itemize}
+
+The common rational normalization of \sect{measures} applies to
+each of these pairs. Thus the stable summands agree individually.
+Applying \eqref{stab} on both sides gives the proposition. No
+vanishing of proper stable spectra is required.
+\end{proof}
+
+\subsection{Following a prescribed representation up the tower}\label{follow}
+
+Take \(E=D_j\), \(D'=D_i\), \(i\mid j\mid n\).
+The ramification for a nontrivial step is just at the marks above
+the original rational primes. At each choose \(\Pi_F\) and in
+every lower field use its norm as uniformizer. In particular the
+prescribed characters are trivial there.
+
+Here is the action in \thf{fieldsresult}. On \(I(\chi_j)\)
+use transport preserving the spherical vectors at the ordinary
+places. On ramified inductions use field pullback in the compact
+picture. Each inducing character is invariant under the field
+group over \(K\) by abelian reciprocity. The group acts trivially
+on the pro-unipotent Iwahori invariants, since those functions
+are determined by residue flags and the extension is totally
+ramified. These maps compose, giving an action on the model.
+On \(U_j\) take field pullback on automorphic functions and
+remove this model action, that is, act by conjugation on the
+space of maps. This is an honest action of \(\Gal(D_j/K)\).
+
+\begin{proposition}\label{inequality}
+For \(i\mid j\) and every generator \(\tau\) of
+\(\Gal(D_j/D_i)\) one has
+\[
+                      \tr(\tau\mid U_j)\ge\dim U_i .
+\]
+\end{proposition}
+
+\begin{proof}
+For \(i=j\) this is equality. Otherwise keep the \emph{single}
+upper good system of \(\chi_j\). At each ramified prime sum the
+upper translations over the distinct members of the Weyl orbit
+of the compact character of \(\chi_j\). Apply \prf{secondcompare}
+and take the constant coefficient divided by \(|W_G|\) at each
+such place. Each upper character factors through the local
+\(\Gal(F/D_j)\) on units. It extends to \(\Gal(F/D_i)\)
+coordinate by coordinate, since the latter is cyclic. Pullback
+on characters by norm corresponds to restriction to the subgroup.
+All extensions occur in \lrf{ramlemma}, and different upper
+characters have disjoint sets of extensions. The union downstairs
+is Weyl invariant and contains the character of \(\chi_i\).
+
+Together with the uniformizer conditions, this selects on both
+sides full irreducible inductions with cyclic unitary parameter.
+By \eqref{jac} every allowed induction has total weight one,
+including for a singular compact character. The normalization
+counts repeated Jacquet weights while the tests use just the
+distinct characters. Upstairs the field action on the finite
+flag model is trivial, so the surviving cuspidal contribution is
+exactly \(\tr(\tau\mid U_j)\). Downstairs it is a sum of ordinary
+cuspidal multiplicities including \(\dim U_i\).
+
+It remains to compare the noncuspidal contributions. On both
+sides all good classes have finite order, and those at primes
+splitting completely in \(F\) are trivial. For the lower side this
+uses that the residue degree for the step is one at such a prime.
+Apply \prf{obstruct} using the \emph{whole} extension from each
+field to \(F\). Only toral inducing data need consideration.
+As in \sect{orbit}, the toral characters on either side factor
+through the respective cyclic groups up to \(F\), by the power
+condition and Chebotarev. In particular they are invariant under
+field transport over \(K\).
+
+For a nontrivial such character, the image of a generator has
+order prime to \(30\). The alcove calculation in \sect{alldata}
+shows that its trivial roots have rank less than eight. Its Weyl
+stabilizer is generated by reflections in these roots, hence has
+a common nonzero fixed direction. Thus no return is regular.
+If \(j<n\), the prescribed upper character has nontrivial
+generator image \(t^j\), detected also at good places by Chebotarev.
+Consequently the trivial toral character contributes on neither side.
+
+For \(j=n\) the trivial toral terms do occur and must cancel.
+The rational Weyl and determinant factors \eqref{weyl} are the
+same. For a simple inversion the scalar on the global spherical
+line is the value at zero of the ratio
+\(\Lambda_{D'}(z)/\Lambda_{D'}(1+z)\), namely \(-1\)
+by the opposite residues of the completed Dedekind zeta function.
+This is the spherical intertwining calculation
+\cite[Ch.~5]{Euler} with the archimedean factors included.
+A discriminant power proportional in the exponent to \(z\)
+has limit one. The same calculation holds over \(E\).
+Taking a regular approach to zero in a reduced product gives
+\(\det(v)\) on both sides. After separating field transport the
+operator is scalar also on the finite Iwahori spaces by local
+irreducibility, and the spherical real lines are unchanged.
+The extracted translation weights agree. Thus the trivial toral
+terms cancel return by return, leaving the asserted inequality.
+\end{proof}
+
+For a nongenerator take its fixed intermediate field and apply
+\prf{inequality} there. Dimensions are nondecreasing up a chain
+because a unitary trace has modulus at most the dimension.
+Averaging over the group now gives
+\(\dim U_j^{\Gal(D_j/D_i)}\ge\dim U_i\).
+Together with \sect{recover} this proves \thf{fieldsresult}.
+The argument compares multiplicities without constructing a
+base change map on the vector spaces.
+
+\subsection{What the pole orders measure}\label{polesend}
+
+Let \(S\) contain the archimedean and ramified places, using its
+inverse image in higher fields. The incomplete adjoint product of
+\(I(\chi_j)\) is a product of finite-order Hecke \(L\)-functions.
+The zero weight accounts for eight trivial characters. Each root
+\(\alpha\) contributes the character taking a generator to
+\(\alpha(t^j)\). Nontrivial characters have finite nonzero value
+at one, equivalently by the factorization of the Dedekind zeta
+function of the cyclic extension and holomorphy. Hence
+\[
+              \operatorname{poleord}_{1} L^S(z,I(\chi_j),\Ad)
+                     = 8+\#\{\alpha:\alpha(t^j)=1\}.
+\]
+For \(n=133\) the nonzero exponents at \(j=7\) occur 13 times
+each modulo 19, and those at \(j=19\) occur 28 times each modulo
+seven. Indeed the exponents are \(h^a-h^b\) for ordered distinct
+indices and \(\pm(h^a+h^b+h^c)\) for unordered triples, reduced
+modulo \(n/j\). Counting them gives the following identities,
+also checked by \texttt{verify.py}:
+\[
+\begin{array}{c|c|c}
+ j&L^S(z,I(\chi_j),\Ad)&\text{pole order}\\ \hline
+ 7   &\zeta^S_{D_7}(z)\,\zeta^S_F(z)^{13} & 14\\
+ 19  &\zeta^S_{D_{19}}(z)^{52}\,\zeta^S_F(z)^{28} &80\\
+ 133 &\zeta^S_F(z)^{248} &248
+\end{array}
+\]
+For \(n=247\) the indices \(1,13,19,247\) give the same orders
+\(8,14,80,248\). At order thirteen the nontrivial characters
+come in two groups of six with multiplicities one and 27, so the
+middle zeta factorization changes.
+
+These implications pinpoint the remaining difficulty. The local
+Euler products are exactly the ones for the inducing data whether
+or not those same local representations occur cuspidally.
+A pole computation alone cannot distinguish the two possibilities.
+Even the trace inequalities allow the same extra trivial field
+representation at every stage. An independent bound on a cuspidal
+multiplicity or on one of these poles would supply information
+which the differences of multiplicities cannot see.
+
+\section*{Verification}
+
+The accompanying \texttt{checks/} directory contains the programs
+and expected output. From that directory run \texttt{python3 -IB verify.py}.
+The script checks the field examples, the two root models, the
+seven columns of \sect{levi}, the Fourier calculation and the
+adjoint exponents. It runs \texttt{vertices.py} for \eqref{frac}
+and \texttt{flags.py} for a small test of the norm direction in
+\lrf{finitelemma}. The latter uses all 657 flags for
+\(\GL_3(\F_8)\) over \(\F_2\) and representatives of six norm
+classes. This tests the convention outside the sufficient
+large-characteristic range of the proof. No computation counts
+automorphic representations.
+
+An independent AI review of the research notes dated 30 December
+2026 examined the mathematics and repeated the finite calculations.
+It proposed the common enlargement for both proper groups, the
+seven-diagram reduction and the individual intermediate-field
+comparison used here. The review preceded this manuscript and did
+not cover its exposition. The external stabilization results,
+including the geometric proof underlying \cite{HD}, were taken as
+inputs. There is no formal verification of the theorems here.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\small
+
+\bibitem{Arthur} J.~Arthur,
+\href{https://www.claymath.org/library/cw/arthur/pdf/62.pdf}{An introduction to the trace formula},
+\emph{Clay Math. Proc.} \textbf{4} (2005), 1--263.
+
+\bibitem{AI} J.~Arthur,
+\href{https://www.math.toronto.edu/arthur/pdf/54.pdf}{A stable trace formula I. General expansions},
+\emph{J. Inst. Math. Jussieu} \textbf{1} (2002), 175--277.
+
+\bibitem{AIII} J.~Arthur,
+\href{https://www.claymath.org/library/cw/arthur/pdf/55.pdf}{A stable trace formula III. Proof of the main theorems},
+\emph{Ann. of Math.} \textbf{158} (2003), 769--873.
+
+\bibitem{AC} J.~Arthur and L.~Clozel,
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}{\emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}},
+Ann. of Math. Stud. \textbf{120}, Princeton University Press, 1989.
+
+\bibitem{BZ} I.~N.~Bernstein and A.~V.~Zelevinsky,
+\href{https://doi.org/10.24033/asens.1333}{Induced representations of reductive \(p\)-adic groups. I},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{10} (1977), 441--472.
+
+\bibitem{BH} C.~J.~Bushnell and G.~Henniart,
+\href{https://doi.org/10.1016/j.jnt.2010.09.003}{Explicit functorial correspondences for level zero representations of \(p\)-adic linear groups},
+\emph{J. Number Theory} \textbf{131} (2011), 309--331.
+
+\bibitem{DR} S.~DeBacker and M.~Reeder,
+\href{https://www.math.utah.edu/~ptrapa/math-library/reeder/debacker-reeer-depth-zero-L-packets-Annals.pdf}{Depth-zero supercuspidal \(L\)-packets and their stability},
+\emph{Ann. of Math.} \textbf{169} (2009), 795--901.
+
+\bibitem{DL} P.~Deligne and G.~Lusztig,
+\href{https://publications.ias.edu/sites/default/files/Number27.pdf}{Representations of reductive groups over finite fields},
+\emph{Ann. of Math.} \textbf{103} (1976), 103--161.
+
+\bibitem{DM} F.~Digne and J.~Michel,
+\href{https://www.numdam.org/article/AST_1990__181-182__113_0.pdf}{On Lusztig's parametrization of characters of finite groups of Lie type},
+\emph{Ast\'erisque} \textbf{181--182} (1990), 113--156.
+
+\bibitem{GST} W.~T.~Gan, S.~W.~Shin and Y.~Takanashi,
+\href{https://arxiv.org/abs/2612.41383v1}{Twisted endoscopy and triality},
+arXiv:2612.41383v1.
+
+\bibitem{HD} C.~Halleck-Dub\'e,
+\href{https://arxiv.org/abs/2611.26750v1}{The weighted fundamental lemma for non-split groups},
+arXiv:2611.26750v1, 2026.
+
+\bibitem{Hen} G.~Henniart,
+\href{https://www.numdam.org/article/BSMF_2012__140_1_1_0.pdf}{Induction automorphe globale pour les corps de nombres},
+\emph{Bull. Soc. Math. France} \textbf{140} (2012), 1--17.
+
+\bibitem{JPS} H.~Jacquet, I.~I.~Piatetski-Shapiro and J.~A.~Shalika,
+\href{https://www.math.columbia.edu/~hj/Rankin\%20Selberg\%20convolutions.pdf}{Rankin--Selberg convolutions},
+\emph{Amer. J. Math.} \textbf{105} (1983), 367--464.
+
+\bibitem{JS} H.~Jacquet and J.~A.~Shalika,
+\href{https://doi.org/10.2307/2374050}{On Euler products and the classification of automorphic forms II},
+\emph{Amer. J. Math.} \textbf{103} (1981), 777--815.
+\href{https://www.math.columbia.edu/~hj/On\%20Euler\%20products\%20II.pdf\#page=27}{Proposition~(3.6), p.~802}.
+
+\bibitem{KV} D.~Kazhdan and Y.~Varshavsky,
+\href{https://arxiv.org/abs/0902.3426v1}{On endoscopic transfer of Deligne--Lusztig functions},
+arXiv:0902.3426v1.
+
+\bibitem{Keys} C.~D.~Keys,
+\href{https://msp.org/pjm/1982/101-2/pjm-v101-n2-p07-p.pdf}{On the decomposition of reducible principal series representations of \(p\)-adic Chevalley groups},
+\emph{Pacific J. Math.} \textbf{101} (1982), 351--388.
+
+\bibitem{KottAppendix} R.~E.~Kottwitz,
+\href{https://web.math.princeton.edu/~smorel/stabilisation.pdf\#page=213}{Comparison of two versions of twisted transfer factors},
+Appendix~A in S.~Morel, \emph{On the Cohomology of Certain Noncompact Shimura Varieties}, Princeton University Press, 2010.
+
+\bibitem{KShe} R.~E.~Kottwitz and D.~Shelstad,
+\href{https://www.numdam.org/item/AST_1999__255__R3_0/}{Foundations of twisted endoscopy},
+\emph{Ast\'erisque} \textbf{255} (1999).
+
+\bibitem{KS} R.~E.~Kottwitz and D.~Shelstad,
+\href{https://arxiv.org/abs/1201.5658v1}{On splitting invariants and sign conventions in endoscopic transfer},
+arXiv:1201.5658v1.
+
+\bibitem{Labesse} J.-P.~Labesse,
+\href{https://www.numdam.org/item/AST_1999__257__R1_0/}{Cohomologie, stabilisation et changement de base},
+\emph{Ast\'erisque} \textbf{257} (1999).
+
+\bibitem{LS} J.-P.~Labesse and J.~Schwermer,
+\href{https://arxiv.org/abs/1812.03033v2}{Central morphisms and cuspidal automorphic representations},
+arXiv:1812.03033v2.
+
+\bibitem{LW} J.-P.~Labesse and J.-L.~Waldspurger,
+\href{https://arxiv.org/pdf/1204.2888v3\#page=254}{La formule des traces tordue d'apr\`es le Friday Morning Seminar},
+arXiv:1204.2888v3, Proposition~14.3.2, printed p.~228.
+
+\bibitem{Euler} R.~P.~Langlands,
+\href{https://publications.ias.edu/sites/default/files/euler-products_rpl_7.pdf}{\emph{Euler Products}},
+Yale Mathematical Monographs \textbf{1}, Yale University Press, 1971.
+
+\bibitem{LM} B.~Lemaire and M.~Mishra,
+\href{https://arxiv.org/pdf/1711.01098v3\#page=55}{Matching of orbital integrals (transfer) and Roche Hecke algebra isomorphisms},
+arXiv:1711.01098v3, 2019.
+
+\bibitem{LMW} B.~Lemaire, C.~M\oe glin and J.-L.~Waldspurger,
+\href{https://doi.org/10.24033/asens.2357}{Le lemme fondamental pour l'endoscopie tordue. R\'eduction aux \'el\'ements unit\'es},
+\emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{51} (2018).
+\href{https://arxiv.org/abs/1506.03383v1}{Author version}.
+
+\bibitem{LWT} B.~Lemaire and J.-L.~Waldspurger,
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/LW-13012016.pdf}{Le lemme fondamental pour l'endoscopie tordue. Le cas o\`u le groupe endoscopique elliptique non ramifi\'e est un tore}, author version, 2016.
+
+\bibitem{MWVI} C.~M\oe glin and J.-L.~Waldspurger,
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationVIfinal.pdf\#page=88}{Stabilisation de la formule des traces tordue VI. La partie g\'eom\'etrique de cette formule},
+author version, \S5.1.
+
+\bibitem{MWX} C.~M\oe glin and J.-L.~Waldspurger,
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationXfinal.pdf\#page=107}{Stabilisation de la formule des traces tordue X. Stabilisation spectrale},
+author version, \S\S4.1.2, 5.1, 8.1.
+
+\bibitem{ShelII} D.~Shelstad,
+\href{https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend2.pdf}{Tempered endoscopy for real groups II. Spectral transfer factors},
+\S5.
+
+\bibitem{ShelIII} D.~Shelstad,
+\href{https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/10/shelstadtempend3.pdf}{Tempered endoscopy for real groups III. Inversion of transfer and \(L\)-packet structure},
+\S11.
+
+\bibitem{Shin} S.~W.~Shin,
+\href{https://math.berkeley.edu/~swshin/weak_transfer.pdf}{Weak transfer from classical groups to general linear groups},
+author version of 9 May 2024, hypothesis (H1).
+
+\bibitem{St} R.~Steinberg,
+\href{https://doi.org/10.1007/BF02684397}{Regular elements of semi-simple algebraic groups},
+\emph{Publ. Math. IH\'ES} \textbf{25} (1965), 49--80.
+
+\bibitem{Tak} Y.~Takanashi,
+\href{https://arxiv.org/abs/2609.19439v5}{Endoscopic description of the local Langlands correspondence for \(G_2\)},
+arXiv:2609.19439v5.
+
+\bibitem{E6} twinheterodox,
+\href{https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/main/e6-reciprocity}{Forcing automorphy by congruences between endoscopic groups},
+2026, \S\S2, 4--8 and Appendix~A.
+
+\bibitem{Vig} M.-F.~Vign\'eras,
+\href{https://perso.imj-prg.fr/wp-content/uploads/vigneras-pub/rv2013-10-07.pdf}{The pro-\(p\)-Iwahori Hecke algebra of a reductive \(p\)-adic group I},
+author version of 13 November 2013, Theorem~2.3.
+
+\bibitem{WalChange} J.-L.~Waldspurger,
+\href{https://doi.org/10.5802/aif.2476}{Endoscopie et changement de caract\'eristique. Int\'egrales orbitales pond\'er\'ees},
+\emph{Ann. Inst. Fourier} \textbf{59} (2009), 1753--1818.
+
+\bibitem{MWI} J.-L.~Waldspurger,
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationIfinal.pdf\#page=29}{Stabilisation de la formule des traces tordue I. Endoscopie tordue sur un corps local},
+author version, \S2.4.
+
+\bibitem{MWII} J.-L.~Waldspurger,
+\href{https://webusers.imj-prg.fr/~jean-loup.waldspurger/stabilisationIIfinal.pdf}{Stabilisation de la formule des traces tordue II. Int\'egrales orbitales et endoscopie sur un corps local non-archim\'edien, d\'efinitions et \'enonc\'es des r\'esultats},
+author version, \S4.4 and reference~15, which identifies
+\href{https://doi.org/10.1007/s00208-008-0267-7}{\`A propos du lemme fondamental pond\'er\'e tordu}, \emph{Math. Ann.} \textbf{343} (2009), 103--174.
+
+\bibitem{Yang} C.~Yang,
+\href{https://arxiv.org/abs/1903.11497v1}{Gamma factors of level zero supercuspidal representations},
+arXiv:1903.11497v1.
+\end{thebibliography}
+\end{document}

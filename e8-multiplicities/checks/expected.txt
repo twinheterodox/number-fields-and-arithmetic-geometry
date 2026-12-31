@@ -1,0 +1,100 @@
+Minkowski bound 8396241280/4782969 prime norms 31
+p   norm   coefficients on periods 0 through 8
+2 512 -2 -2 -2 -2 -2 -2 -2 -2 -2
+11 1331 1 1 1 0 1 -1 1 1 -1
+31 31 1 1 1 1 1 1 1 1 0
+37 37 1 1 1 -1 0 -1 0 0 -1
+43 43 1 1 1 1 1 0 0 1 0
+73 73 1 1 1 1 1 0 1 1 0
+149 149 1 1 1 0 1 0 0 1 -1
+179 179 1 1 1 1 0 1 1 1 -1
+191 191 1 1 1 1 0 0 1 0 0
+223 223 1 1 1 1 1 1 1 0 0
+401 401 1 1 1 1 1 1 0 0 0
+443 443 1 1 1 0 -1 1 0 1 0
+487 487 1 1 1 1 1 1 -1 0 0
+593 593 1 1 1 0 -1 -1 0 0 0
+709 709 1 1 1 0 1 -1 0 -1 0
+739 739 1 1 1 1 0 0 1 0 -1
+857 857 1 1 1 1 0 0 1 1 -1
+887 887 1 1 1 1 1 1 0 1 0
+919 919 1 1 1 1 1 1 0 -1 0
+1109 1109 1 1 0 1 -1 0 1 -1 -1
+1153 1153 1 1 0 -1 -1 1 0 1 0
+1259 1259 1 1 1 0 0 0 1 0 0
+1289 1289 1 1 1 0 -1 -1 1 0 0
+1301 1301 1 1 1 0 0 0 0 -1 0
+1481 1481 1 1 1 0 1 -1 1 0 0
+1511 1511 1 1 1 1 0 -1 1 -1 -1
+1523 1523 1 1 0 0 0 0 1 0 -1
+1553 1553 1 1 1 0 -1 1 1 1 -1
+1597 1597 1 1 0 1 1 -1 0 -1 0
+1627 1627 1 1 1 0 0 0 0 0 0
+1733 1733 1 1 1 -1 -1 0 1 0 0
+821 7 power residue, first four coefficients: 138 0 646 630
+821 19 power residue, first four coefficients: 437 0 820 491
+30347 7 power residue, first four coefficients: 9761 0 21417 6251
+30347 19 power residue, first four coefficients: 27011 0 29213 16345
+89399 7 power residue, first four coefficients: 29083 0 88823 54202
+89399 19 power residue, first four coefficients: 42171 0 35326 5886
+frequency 0 1 components [6, 72]
+frequency 0 2 components [6, 72]
+frequency 1 0 components [72]
+frequency 1 1 components [72]
+frequency 1 2 components [72]
+frequency 2 0 components [72]
+frequency 2 1 components [72]
+frequency 2 2 components [72]
+37 centralizer components [2, 6, 6, 6] Weyl order 432
+n, j, pole order, nonzero weight histogram 133 1 8 [(1, 60), (2, 54), (4, 18)]
+n, j, pole order, nonzero weight histogram 133 7 14 [(13, 18)]
+n, j, pole order, nonzero weight histogram 133 19 80 [(28, 6)]
+n, j, pole order, nonzero weight histogram 133 133 248 []
+n, j, pole order, nonzero weight histogram 247 1 8 [(0, 114), (1, 60), (2, 54), (4, 18)]
+n, j, pole order, nonzero weight histogram 247 13 14 [(13, 18)]
+n, j, pole order, nonzero weight histogram 247 19 80 [(1, 6), (27, 6)]
+n, j, pole order, nonzero weight histogram 247 247 248 []
+Highest root (2, 3, 4, 6, 5, 4, 3, 2)
+nodes 2 5 add 1 r,d 2 8
+nodes 2 6 add 1 r,d 4 16
+nodes 2 7 add 1 r,d 2 32
+nodes 2 8 add 1 r,d 4 64
+nodes 1 5 add 6 r,d 4 16
+nodes 1 6 add 7 r,d 3 27
+nodes 1 7 add 8 r,d 2 56
+possible spectra and total modulo nine [((0, 0, 0, 0), 0), ((1, 1, 1, 1), 1)]
+formal example k, s, total 1 0 1
+formal example k, s, total 1 1 10
+formal example k, s, total 1 2 19
+formal example k, s, total 2 0 9
+formal example k, s, total 2 1 90
+formal example k, s, total 2 2 171
+formal example k, s, total 3 0 81
+formal example k, s, total 3 1 810
+formal example k, s, total 3 2 1539
+d (0, 0) vertex roots 240 length 50 integral length 50 fractional loss 0
+d (0, 1) vertex roots 72 length 50 integral length 8 fractional loss 21
+d (0, 2) vertex roots 72 length 50 integral length 8 fractional loss 21
+d (1, 0) vertex roots 78 length 50 integral length 16 fractional loss 17
+d (1, 1) vertex roots 72 length 50 integral length 16 fractional loss 17
+d (1, 2) vertex roots 72 length 50 integral length 16 fractional loss 17
+d (2, 0) vertex roots 78 length 50 integral length 16 fractional loss 17
+d (2, 1) vertex roots 72 length 50 integral length 16 fractional loss 17
+d (2, 2) vertex roots 72 length 50 integral length 16 fractional loss 17
+w power 1 length 50 all 9 phases checked
+w power 2 length 56 all 9 phases checked
+w power 4 length 62 all 9 phases checked
+w power 5 length 62 all 9 phases checked
+w power 7 length 56 all 9 phases checked
+w power 8 length 50 all 9 phases checked
+E8 marks [2, 2, 3, 3, 4, 4, 5, 6]
+degree 133 powering bijective at every vertex
+degree 247 powering bijective at every vertex
+norm order 1 trace (3, 0, 0, 0, 0, 0)
+norm order 2 trace (-1, 0, 0, 0, 0, 0)
+norm order 3 trace (0, 0, 0, 0, 0, 0)
+norm order 4 trace (1, 0, 0, 0, 0, 0)
+norm order 7 trace (-1, -1, -1, 0, -1, 0)
+norm order 7 trace (0, 1, 1, 0, 1, 0)
+657 flags, 6 norm classes, 18 trace evaluations matched
+All finite checks passed.

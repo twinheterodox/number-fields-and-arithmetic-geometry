@@ -1,0 +1,23 @@
+{
+  "edition_date_utc": "2026-12-30",
+  "author": "twinheterodox",
+  "pages": 26,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "reportlab": "4.4.9",
+  "python": "3.12.14",
+  "entry_point": "paper/e8-multiplicities.tex",
+  "clean_builds_byte_identical": true,
+  "archived_checks_replayed": true,
+  "clean_archive_reproduced": true,
+  "sha256": {
+    "paper/e8-multiplicities.tex": "36752bb515353adbbf74a8f8dab4fd80e266a81695a438e0b0273e032b4de411",
+    "output/pdf/e8-multiplicities.pdf": "b95065682dda4f122905266209928236b1d970174dfd65fe51d11b2c3753a531",
+    "output/e8-multiplicities-verification.zip": "bfa09e87c03462e87d8340648123ef99d5e67c8ca0c25971ac3ad5b0766a2203",
+    "tools/diagram.py": "8b984f2cd86d76dd2bb1d3f1dfff9a185186f4a721826dd3792c1d0c3631c8a3",
+    "tools/build_paper.py": "1bdb4e78bc17c7ebe67da8b243bd239f4db4ba538a165e2cd730a13a443d1c38",
+    "checks/verify.py": "8e65efdcea9a7c5c45d2ec1107a193f65370b67260c01f94a4216f922cfb0084",
+    "checks/expected.txt": "03b2903107ff1378ea8b15f0ad81061713a44a1a222ac07d3e02fdad0f66fd8a",
+    "checks/vertices.py": "14201eab1aa293039beafeadaa1b3b5fda214480a016d9bc06fd0c78dd28380d",
+    "checks/flags.py": "cda3d73effac2c1d86c609779538752d4425289b73f81d3a8c1839ffe94282dd"
+  }
+}
