@@ -23,9 +23,9 @@ We use [OpenAI’s theorem on the zeros of elliptic curve $L$-functions](https:/
 
 ## Lean
 
-The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/2cd01a2b180bc51207f46bc640e513178f282f5d/elliptic-prime-products/lean) proves **Theorems 1, 2 and 10 and Proposition 7 conditionally**. It derives the quantitative crossings, trace recovery, translated product estimate and dyadic means from explicit local and analytic hypotheses. They include the zero data and kernel bound, integrated explicit formula, two prime number theorems and qualitative convergence outside an exceptional set. The guide explains where the inputs come from and which steps Lean checks. Supplying them for elliptic curves remains external.
+The [Lean formalization](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/tree/2cd01a2b180bc51207f46bc640e513178f282f5d/elliptic-prime-products/lean) proves **Theorems 1, 2 and 10 and Proposition 7 conditionally**. It derives the quantitative crossings, trace recovery, translated product estimate and dyadic means from explicit local and analytic inputs. They include the zero data and kernel bound, integrated explicit formula, two prime number theorems and qualitative convergence outside an exceptional set. The guide explains where the inputs come from and which steps Lean checks. Supplying them for elliptic curves remains external.
 
-Three finite estimates in Section 4 are also proved as stated. The conductor comparison, frequency result, limiting law and numerical examples are outside the Lean selection.
+Lean also proves the three finite estimates in Section 4. The [guide](lean/README.md) explains why every center used in the product ratios is positive and distinguishes the coefficient conditions at primes and their squares. The conductor comparison, frequency result, limiting law and numerical examples are outside the Lean selection.
 
 ## Reproduce
 

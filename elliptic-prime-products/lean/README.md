@@ -2,7 +2,7 @@
 
 [Paper on Hexagon](https://hexagonmath.org/2612.04721v1) · [Source manuscript](https://github.com/twinheterodox/number-fields-and-arithmetic-geometry/blob/516ded1472104c3b135bdcc252803666c8158a4c/elliptic-prime-products/paper/elliptic-prime-products.tex) · [Seven statements](PrimeBandsChallenge.lean) · [Definitions](PrimeBandsDefinitions.lean) · [Comparison targets](comparator.json) · [Scope and credits](formalization.yaml)
 
-**Conditional formalization of Theorems 1, 2 and 10 and Proposition 7.** Lean derives the four conclusions for data satisfying the explicit hypotheses in `PrimeBands.Inputs`. Instantiating the data from an elliptic curve over the rationals remains external. Three finite statements from Section 4 are proved with their original hypotheses. The conductor comparison, Proposition 8 on frequency, Corollary 9 on the limiting law and numerical examples are outside this selection. The [numerical checks](../checks/README.md) are separate.
+**Conditional formalization of Theorems 1, 2 and 10 and Proposition 7.** Lean derives the four conclusions for data satisfying the explicit conditions in `PrimeBands.Inputs`. Instantiating the data from an elliptic curve over the rationals remains external. Three finite statements from Section 4 are proved with their original conditions. The conductor comparison, Proposition 8 on frequency, Corollary 9 on the limiting law and numerical examples are outside this selection. The [numerical checks](../checks/README.md) are separate.
 
 ## What Lean proves
 
@@ -37,7 +37,7 @@ C=\frac{\sqrt2\,e^{r\gamma_{\rm E}}}{L^*\prod_{p\mid N}(1-a(p)/p)},\qquad
 B_E=\gamma_{\rm E}-\log\frac{\sqrt N}{2\pi}.
 $$
 
-Here $\gamma_{\rm E}$ is Euler's constant. `Inputs` asks for the following facts in this normalization. The specializations in this list are hypotheses. The package does not construct a modular form or its zeros from a Weierstrass equation, verify the cited elliptic RH theorem or identify the analytic and algebraic ranks.
+Here $\gamma_{\rm E}$ is Euler's constant. `Inputs` asks for the following facts in this normalization. The project takes the specialized estimates below as inputs. The package does not construct a modular form or its zeros from a Weierstrass equation, verify the cited elliptic RH theorem or identify the analytic and algebraic ranks.
 
 1. **Local coefficients.** The conductor and $C$ are positive. The integer traces obey Hasse's bound at good primes. For $L'/L(E,1+z)$, `Euler` takes prime-power support, $c(p)=-a(p)\log p/p$ at every prime, $c(p^2)=(2-a(p)^2/p)\log p/p$ at good primes and $|c(n)|\le2\log n/\sqrt n$ for $n\ge2$. See [Sheth, §1](https://arxiv.org/abs/2312.05236v4) and the paper's definition of $S$.
 2. **Zeros.** `Ordinates` gives a positive sequence and exact finite sets of indices with $\gamma_j\le e^x$. For every finite set of indices and real $u$ it requires $\sum_j(1+(u-\gamma_j)^2)^{-1}\le\log(2+|u|)+C_0$ for a fixed $C_0\ge0$. This is the real-part bound from the centered Hadamard logarithmic derivative under elliptic RH. At $2+iu$ in the original normalization, the Euler term is bounded by absolute convergence and the gamma derivative contributes $\log(2+|u|)+O(1)$ by Stirling's formula. The omitted zero terms are nonnegative. See [Suzuki, (2.5)](https://arxiv.org/abs/2209.12832v2) and the completion in Section 2. [Poisson](Poisson.lean) integrates the bound to obtain the leading upper coefficient $1/\pi$ for the count of positive ordinates.
@@ -77,6 +77,10 @@ S_{\lfloor\exp t\rfloor}-B_E-\log(1-\exp(-t)).
 $$
 
 Their difference is `residual`. The sign in front reflects the negative side back to positive coordinates. In Lean, `true` selects the positive side. Below, $B$ bounds an integral of the squared residual. It is distinct from the constant $B_E$ in the profile.
+
+**Which centers count?** For the product ratio, take $Q$ with $q>0$ for every $q\in Q$. Then `Data.norm_pos` gives $N(q)>0$. The general estimate `common_offsets` also accepts a set containing zero. At $q=0$ the factor $q$ makes `observed` zero in Lean, even when $N(0)=0$ and the usual ratio is undefined. The paper uses only the positive-center case.
+
+In [`joint_readings`](Geometry.lean#L119-L146), every original center satisfies $q\ge 2T$ with $T>0$. Thus every center is positive before we select the offset. The retained centers form a subset of $Q$, so they also satisfy the positivity condition in `common_width`.
 
 ### The finite estimates
 
